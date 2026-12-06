@@ -1,0 +1,48 @@
+{
+  "name": "dev-with-ai",
+  "date": "2026-12-08",
+  "sourceLanguage": "fr",
+  "topics": ["webmcp", "prompt-api", "ai-agents", "browser-apis"],
+  "locales": {
+    "en": {
+      "id": "17330c85-940d-422c-bbfc-5367ac5013fd",
+      "title": "The future of web navigation: website as a search bar",
+      "description": ""
+    },
+    "fr": {
+      "id": "56032a66-0068-4f64-a0d4-8ec6b440d1ac",
+      "title": "Le futur de la navigation web : website as a search bar",
+      "description": ""
+    }
+  },
+  "type": "module",
+  "event": {
+    "name": "Dev With AI Meetup #26",
+    "url": "https://devw.ai/meetups/43/meetup-26-wescale-paris-08-decembre-2026",
+    "location": {
+      "city": "Paris",
+      "country": "France",
+      "latitude": 48.8566,
+      "longitude": 2.3522
+    }
+  },
+  "private": true,
+  "scripts": {
+    "dev": "slidev",
+    "build": "slidev build --base /2026-12-08/dev-with-ai/ --out ../../dist/2026-12-08/dev-with-ai",
+    "export": "slidev export --per-slide --output ../2026-12-08-dev-with-ai.pdf",
+    "thumbnail:cp": "ffmpeg -y -i slides-export/01.png -vf scale=-1:720 -compression_level 100 ./public/thumbnail.png",
+    "thumbnail": "slidev export --per-slide --range 1 --format png",
+    "thumbnail:dark": "slidev export --per-slide --range 1 --dark --format png",
+    "thumbnail:cp:dark": "ffmpeg -y -i slides-export/01.png -vf scale=-1:720 -compression_level 100 ./public/thumbnail-dark.png",
+    "optimize:thumbnails": "optipng -o2 -quiet ./public/thumbnail*.png"
+  },
+  "dependencies": {
+    "slidev-addon-inalia": "catalog:slidev",
+    "slidev-theme-personal": "workspace:*"
+  },
+  "devDependencies": {
+    "@slidev/cli": "catalog:build",
+    "vite": "catalog:build"
+  }
+}

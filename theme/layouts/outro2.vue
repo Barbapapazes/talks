@@ -1,15 +1,19 @@
 <script lang="ts" setup>
 import { useSlideContext } from '@slidev/client'
+import { computed } from 'vue'
+import outroBackground from '../assets/outro-background.webp'
 import inaliaFavicon from '../assets/projects/inalia.svg'
 import mnemorioFavicon from '../assets/projects/mnemorio.png'
 import AdditionalContent from '../components/AdditionalContent.vue'
 import BackgroundImage from '../components/BackgroundImage.vue'
 import Card from '../components/Card.vue'
 import Feedback from '../components/Feedback.vue'
-import Footer from '../components/Footer.vue'
+import { useTheme } from '../composables/useTheme'
 import { socials, website } from '../contants'
 
 const { $frontmatter } = useSlideContext()
+const { resolveThemeValue } = useTheme()
+const background = computed(() => resolveThemeValue($frontmatter.img ?? outroBackground))
 const followLinks = socials
   .filter(link => ['GitHub', 'LinkedIn'].includes(link.label))
   .map(link => ({ ...link, username: `@${link.href.split('/').pop()}` }))
@@ -17,12 +21,12 @@ const followLinks = socials
 
 <template>
   <div class="relative h-full slidev-layout outro2">
-    <template v-if="$frontmatter.speakerProfile && $frontmatter.img">
-      <BackgroundImage :img="$frontmatter.img" />
+    <template v-if="background">
+      <BackgroundImage :img="background" />
       <div class="closing-photo-shade absolute inset-0" aria-hidden="true" />
     </template>
-    <div v-if="$frontmatter.speakerProfile" class="speaker-closing relative h-full grid grid-cols-[1fr_1.15fr] items-center gap-10">
-      <section class="speaker-profile relative space-y-7" :class="{ 'speaker-profile-on-photo': $frontmatter.img }" aria-label="About the speaker">
+    <div class="speaker-closing relative h-full grid grid-cols-[1fr_1.15fr] items-center gap-10">
+      <section class="speaker-profile relative space-y-7" :class="{ 'speaker-profile-on-photo': background }" aria-label="About the speaker">
         <div class="flex items-center gap-4">
           <img src="https://github.com/barbapapazes.png" alt="" class="size-18 rounded-2xl">
           <div>
@@ -66,7 +70,10 @@ const followLinks = socials
       <Card class="relative text-black">
         <section class="text-center" aria-label="Stay in touch">
           <div class="flex flex-row items-start justify-center gap-7">
-            <AdditionalContent :label="$frontmatter.additionalContentLabel ?? 'Subscribe to the newsletter'" />
+            <AdditionalContent
+              :url="$frontmatter.additionalContentUrl ?? 'https://beta.soubiran.dev/newsletter'"
+              :label="$frontmatter.additionalContentLabel ?? 'Subscribe to the newsletter'"
+            />
             <Feedback
               v-if="$frontmatter.feedback !== false"
               :enable-placeholder="$frontmatter.feedbackPlaceholder !== false"
@@ -77,37 +84,6 @@ const followLinks = socials
         </section>
       </Card>
     </div>
-
-    <div v-else class="h-full flex flex-col items-center justify-center gap-10 pb-8 text-center">
-      <div>
-        <h1 class="!mb-4 !text-6xl font-mono">
-          Thank you!
-        </h1>
-        <div class="flex items-center justify-center gap-2 text-xl font-medium">
-          <img src="https://github.com/barbapapazes.png" alt="" class="size-6 rounded-full">
-          Estéban Soubiran
-        </div>
-        <div class="theme-muted-text mt-1 text-base">
-          Agent Builder at Takima
-        </div>
-      </div>
-
-      <div class="flex flex-row items-start justify-center gap-12">
-        <Feedback
-          v-if="$frontmatter.feedback !== false"
-          :enable-placeholder="$frontmatter.feedbackPlaceholder !== false"
-          :custom-feedback-url="$frontmatter.customFeedbackUrl"
-          :label="$frontmatter.customFeedbackLabel ?? 'Share your feedback'"
-        />
-        <AdditionalContent :label="$frontmatter.additionalContentLabel ?? 'Get the next episodes'" />
-      </div>
-    </div>
-
-    <Footer v-if="!$frontmatter.speakerProfile">
-      <a :href="website.href" target="_blank" rel="noopener noreferrer" class="text-sm">
-        {{ website.text }}
-      </a>
-    </Footer>
   </div>
 </template>
 

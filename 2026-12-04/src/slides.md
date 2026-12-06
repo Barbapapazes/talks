@@ -787,10 +787,6 @@ C'est ce que je voudrais que vous gardiez de cette présentation. Derrière la m
 ---
 name: Outro
 layout: outro2
-img: ./assets/outro-background.webp
-speakerProfile: true
-additionalContentUrl: https://beta.soubiran.dev/newsletter
-additionalContentLabel: Subscribe to the newsletter
 ready: true
 feedbackPlaceholder: false
 customFeedbackUrl: https://api.inalia.app/f/oqlrKd

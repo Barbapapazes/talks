@@ -38,6 +38,41 @@ describe('additional content QR', () => {
     expect(wrapper.getComponent({ name: 'InaliaShortUrl' }).props('url')).toBe('https://beta.soubiran.dev/newsletter')
   })
 
+  it('accepts a URL prop without needing slide frontmatter', () => {
+    const wrapper = shallowMount(AdditionalContent, {
+      props: { url: 'https://beta.soubiran.dev/newsletter', label: 'Subscribe' },
+    })
+
+    expect(wrapper.text()).toContain('Subscribe')
+    expect(wrapper.getComponent({ name: 'InaliaQR' }).props('url')).toBe('https://beta.soubiran.dev/newsletter')
+    expect(wrapper.getComponent({ name: 'InaliaShortUrl' }).props('url')).toBe('https://beta.soubiran.dev/newsletter')
+    expect(state.$frontmatter).toEqual({})
+  })
+
+  it('prefers the URL prop over frontmatter and updates it reactively', async () => {
+    state.$frontmatter.additionalContentUrl = 'https://example.com/deck'
+    const wrapper = shallowMount(AdditionalContent, {
+      props: { url: 'https://example.com/override' },
+    })
+
+    expect(wrapper.getComponent({ name: 'InaliaQR' }).props('url')).toBe('https://example.com/override')
+
+    await wrapper.setProps({ url: 'https://example.com/updated' })
+    expect(wrapper.getComponent({ name: 'InaliaQR' }).props('url')).toBe('https://example.com/updated')
+    expect(wrapper.getComponent({ name: 'InaliaShortUrl' }).props('url')).toBe('https://example.com/updated')
+
+    await wrapper.setProps({ url: undefined })
+    expect(wrapper.getComponent({ name: 'InaliaQR' }).props('url')).toBe('https://example.com/deck')
+  })
+
+  it('can explicitly hide the QR with an empty URL prop', () => {
+    state.$frontmatter.additionalContentUrl = 'https://example.com/deck'
+    const wrapper = shallowMount(AdditionalContent, { props: { url: '' } })
+
+    expect(wrapper.findComponent({ name: 'InaliaQR' }).exists()).toBe(false)
+    expect(wrapper.findComponent({ name: 'InaliaShortUrl' }).exists()).toBe(false)
+  })
+
   it('keeps the default label', () => {
     state.$frontmatter.additionalContentUrl = 'https://example.com'
     const wrapper = shallowMount(AdditionalContent)
