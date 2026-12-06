@@ -683,15 +683,15 @@ ready: true
 ---
 
 ```ts
-currentConsumer = getOrBorrowReactiveLViewConsumer(lView);
-prevConsumer = consumerBeforeComputation(currentConsumer);
+currentConsumer = getOrBorrowReactiveLViewConsumer(lView)
+prevConsumer = consumerBeforeComputation(currentConsumer)
 
 // ...
 
-executeTemplate(tView, lView, templateFn, RenderFlags.Update, context);
+executeTemplate(tView, lView, templateFn, RenderFlags.Update, context)
 
 // ... in finally
-consumerAfterComputation(currentConsumer, prevConsumer);
+consumerAfterComputation(currentConsumer, prevConsumer)
 ```
 
 <!--
@@ -722,11 +722,11 @@ ready: true
 ---
 
 ```ts
-const root = enqueueConcurrentHookUpdate(fiber, queue, update, lane);
+const root = enqueueConcurrentHookUpdate(fiber, queue, update, lane)
 if (root !== null) {
-  scheduleUpdateOnFiber(root, fiber, lane);
-  entangleTransitionUpdate(root, queue, lane);
-  return true;
+  scheduleUpdateOnFiber(root, fiber, lane)
+  entangleTransitionUpdate(root, queue, lane)
+  return true
 }
 ```
 
