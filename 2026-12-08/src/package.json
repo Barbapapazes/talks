@@ -2,7 +2,12 @@
   "name": "dev-with-ai",
   "date": "2026-12-08",
   "sourceLanguage": "fr",
-  "topics": ["webmcp", "prompt-api", "ai-agents", "browser-apis"],
+  "topics": [
+    "webmcp",
+    "prompt-api",
+    "ai-agents",
+    "browser-apis"
+  ],
   "locales": {
     "en": {
       "id": "17330c85-940d-422c-bbfc-5367ac5013fd",

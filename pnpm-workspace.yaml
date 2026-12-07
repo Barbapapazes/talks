@@ -13,6 +13,12 @@ packages:
 patchedDependencies:
   slidev-addon-graph: patches/slidev-addon-graph.patch
 
+# The addon imports @slidev/types at runtime but does not declare it.
+packageExtensions:
+  slidev-addon-inalia@0.2.11:
+    dependencies:
+      '@slidev/types': 52.19.0
+
 allowBuilds:
   '@tsparticles/engine': false
   maplibre-gl: false

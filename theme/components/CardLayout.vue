@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { MaybeThemedValue } from '../composables/useTheme'
 import BackgroundImage from './BackgroundImage.vue'
 import Card from './Card.vue'
 
@@ -6,7 +7,7 @@ export type CardPosition = 'top-left' | 'top-center' | 'top-right' | 'center-lef
 
 interface CardLayoutProps {
   position: CardPosition
-  img?: string
+  img?: MaybeThemedValue<string>
   imgClass?: string
   positionClass?: string
 }
