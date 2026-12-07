@@ -3,7 +3,7 @@
     "cloudflare": {
       "url": "https://mcp.cloudflare.com/mcp"
     },
-     "inalia": {
+    "inalia": {
       "url": "https://api.inalia.app/mcp"
     },
     "soubiran-admin": {
