@@ -283,6 +283,25 @@ describe('footerLink', () => {
 })
 
 describe('cardLayout', () => {
+  it('supports themed images while preserving the outside slot', () => {
+    useTheme().setCurrentTheme('vite')
+    const wrapper = mount(CardLayout, {
+      props: {
+        position: 'center',
+        img: { default: '/default.jpg', vite: '/vite.jpg' },
+        imgClass: 'object-bottom',
+      },
+      slots: {
+        default: '<p>Card content</p>',
+        outside: '<div class="outside-content">Outside</div>',
+      },
+    })
+
+    expect(wrapper.get('img').attributes('src')).toBe('/vite.jpg')
+    expect(wrapper.get('img').classes()).toContain('object-bottom')
+    expect(wrapper.get('.outside-content').text()).toBe('Outside')
+  })
+
   it.each([
     'top-left',
     'top-center',

@@ -107,3 +107,8 @@ catalogs:
   vite-talk:
     vite-plugin-info: ^0.4.1
     vite-plugin-inspect: 11.3.3
+# The addon imports @slidev/types at runtime but does not declare it.
+packageExtensions:
+  slidev-addon-inalia@0.2.11:
+    dependencies:
+      '@slidev/types': 52.19.0

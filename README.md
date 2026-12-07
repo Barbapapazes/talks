@@ -6,6 +6,8 @@ Slides from my [talks](https://soubiran.dev/talks).
 
 ### 2026
 
+- `fr` [Website as a search bar : le web apprend à agir](./2026-12-08) - Dev With AI Meetup #26
+- `fr` [La réactivité et les signaux : démystifions la magie du frontend](./2026-12-04) - DevFest Lyon 2026
 - `fr` [Au cœur d'une pipeline : démystifions Vite et ses plugins](./2026-10-29) - BDX I/O
 - `en` [A Component Library, Some Markdown, and a Deadline](./2026-09-29) - PragVue
 - `fr` [La réactivité et les signaux : démystifions la magie du frontend](./2026-06-27-1) - Asynconf
@@ -62,6 +64,8 @@ Slides from my [talks](https://soubiran.dev/talks).
 <summary>Copy talks list as text</summary>
 
 ```
+2026-12-08 - Website as a search bar : le web apprend à agir - Dev With AI Meetup #26 - Paris, France
+2026-12-04 - La réactivité et les signaux : démystifions la magie du frontend - DevFest Lyon 2026 - Lyon, France
 2026-10-29 - Au cœur d'une pipeline : démystifions Vite et ses plugins - BDX I/O - Talence, France
 2026-09-29 - A Component Library, Some Markdown, and a Deadline - PragVue - Prague, Czech Republic
 2026-06-27 - La réactivité et les signaux : démystifions la magie du frontend - Asynconf - Paris, France
@@ -112,9 +116,10 @@ Slides from my [talks](https://soubiran.dev/talks).
 <summary>Copy talks grouped by title as text</summary>
 
 ```
+Website as a search bar : le web apprend à agir, Dev With AI Meetup #26 (2026-12-08)
+La réactivité et les signaux : démystifions la magie du frontend, DevFest Lyon 2026 (2026-12-04), Asynconf (2026-06-27), Touraine Tech (2026-02-12), DevFest Dijon (2025-12-05), DevFest Toulouse (2025-11-13), BDX I/O (2025-11-07), StrasbourgJS (2025-10-21), Paris TypeScript (2025-10-14), BreizhCamp (2025-06-25), MiXiT (2025-04-30), Devoxx France (2025-04-17)
 Au cœur d'une pipeline : démystifions Vite et ses plugins, BDX I/O (2026-10-29), Asynconf (2026-06-27), Voxxed Days Luxembourg (2026-06-18), DevLille (2026-06-12), Paris TypeScript (2026-06-09), Devoxx France (2026-04-23), MiXiT (2026-04-16), Takima (2026-04-13), L'Atelier (2026-04-09)
 A Component Library, Some Markdown, and a Deadline, PragVue (2026-09-29)
-La réactivité et les signaux : démystifions la magie du frontend, Asynconf (2026-06-27), Touraine Tech (2026-02-12), DevFest Dijon (2025-12-05), DevFest Toulouse (2025-11-13), BDX I/O (2025-11-07), StrasbourgJS (2025-10-21), Paris TypeScript (2025-10-14), BreizhCamp (2025-06-25), MiXiT (2025-04-30), Devoxx France (2025-04-17)
 Rester en mouvement dans un monde instable : l'agentivité comme levier, NCL Days (2026-06-16)
 Le futur du développeur : IA, compétences et obsolescence, MiXiT (2026-04-17)
 En JavaScript, il y a un paquet pour tout... et souvent pour rien., Touraine Tech (2026-02-13), Paris TypeScript (2025-12-09), BDX I/O (2025-11-07), Devfest Nantes (2025-10-17), BreizhCamp (2025-06-26), MiXiT (2025-04-29), Devoxx France (2025-04-18)
@@ -138,11 +143,11 @@ Unpoly pour reprendre le contrôle !, Devoxx France (2023-04-12)
 
 | Year | Number of Talks |
 |------|-----------------|
-| 2026 | 16 |
+| 2026 | 18 |
 | 2025 | 19 |
 | 2024 | 6 |
 | 2023 | 1 |
-| **Total** | **42** |
+| **Total** | **44** |
 
 ### Talks per Event
 
@@ -151,7 +156,9 @@ Unpoly pour reprendre le contrôle !, Devoxx France (2023-04-12)
 | Asynconf | 2 | 2 | 0 | 0 | 0 |
 | BDX I/O | 3 | 1 | 2 | 0 | 0 |
 | BreizhCamp | 2 | 0 | 2 | 0 | 0 |
+| Dev With AI Meetup #26 | 1 | 1 | 0 | 0 | 0 |
 | DevFest Dijon | 1 | 0 | 1 | 0 | 0 |
+| DevFest Lyon 2026 | 1 | 1 | 0 | 0 | 0 |
 | Devfest Nantes | 1 | 0 | 1 | 0 | 0 |
 | DevFest Toulouse | 1 | 0 | 1 | 0 | 0 |
 | DevLille | 1 | 1 | 0 | 0 | 0 |
@@ -182,7 +189,7 @@ Unpoly pour reprendre le contrôle !, Devoxx France (2023-04-12)
 | En JavaScript, il y a un paquet pour tout... et souvent pour rien. | 7 | 1 | 6 | 0 | 0 |
 | Fluidifier l'expérience utilisateur | 1 | 0 | 0 | 1 | 0 |
 | Inertia: Un Anneau pour les gouverner tous | 3 | 1 | 2 | 0 | 0 |
-| La réactivité et les signaux : démystifions la magie du frontend | 10 | 2 | 8 | 0 | 0 |
+| La réactivité et les signaux : démystifions la magie du frontend | 11 | 3 | 8 | 0 | 0 |
 | Le futur du développeur : IA, compétences et obsolescence | 1 | 1 | 0 | 0 | 0 |
 | Nuxt, NuxtHub et le full-stack | 1 | 0 | 0 | 1 | 0 |
 | Rester en mouvement dans un monde instable : l'agentivité comme levier | 1 | 1 | 0 | 0 | 0 |
@@ -190,17 +197,18 @@ Unpoly pour reprendre le contrôle !, Devoxx France (2023-04-12)
 | Unifié et Universel, le JavaScript avec UnJS | 1 | 0 | 0 | 1 | 0 |
 | Unpoly pour reprendre le contrôle ! | 1 | 0 | 0 | 0 | 1 |
 | Vous n'avez pas besoin de ces nouvelles API Node.js | 1 | 0 | 1 | 0 | 0 |
+| Website as a search bar : le web apprend à agir | 1 | 1 | 0 | 0 | 0 |
 | You've dreamed it? Create full-stack apps with Nuxt! | 1 | 0 | 0 | 1 | 0 |
 
 ### Talks with Recording
 
 | Year | With Recording | Without Recording | Coverage |
 |------|----------------|-------------------|----------|
-| 2026 | 7 | 9 | 44% |
+| 2026 | 7 | 11 | 39% |
 | 2025 | 6 | 13 | 32% |
 | 2024 | 3 | 3 | 50% |
 | 2023 | 1 | 0 | 100% |
-| **Total** | **17** | **25** | **40%** |
+| **Total** | **17** | **27** | **39%** |
 
 ### Talks per City
 
@@ -210,10 +218,10 @@ Unpoly pour reprendre le contrôle !, Devoxx France (2023-04-12)
 | Dijon | 1 | 0 | 1 | 0 | 0 |
 | Lille | 1 | 1 | 0 | 0 | 0 |
 | Luxembourg | 1 | 1 | 0 | 0 | 0 |
-| Lyon | 4 | 2 | 2 | 0 | 0 |
+| Lyon | 5 | 3 | 2 | 0 | 0 |
 | Nantes | 1 | 0 | 1 | 0 | 0 |
 | Online | 2 | 1 | 0 | 1 | 0 |
-| Paris | 20 | 7 | 9 | 3 | 1 |
+| Paris | 21 | 8 | 9 | 3 | 1 |
 | Prague | 2 | 1 | 0 | 1 | 0 |
 | Rennes | 2 | 0 | 2 | 0 | 0 |
 | Strasbourg | 2 | 0 | 1 | 1 | 0 |

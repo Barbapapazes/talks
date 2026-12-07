@@ -1,0 +1,25 @@
+.devw-structure-code {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  background: var(--slidev-code-background);
+}
+
+.devw-structure-code:focus-visible {
+  outline: 2px solid #0284c7;
+  outline-offset: -2px;
+}
+
+.devw-structure-code .slidev-code.shiki {
+  border-radius: 0;
+  padding: 24px !important;
+  font-size: 18px !important;
+  line-height: 24px !important;
+}
+
+.dark .devw-structure-code .shiki span,
+.dark .prompt-api-code .shiki span {
+  color: var(--shiki-dark);
+}
