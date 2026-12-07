@@ -4,6 +4,28 @@ import { computed, ref, watch } from 'vue'
 
 type FlagValue = 'Default' | 'Enabled' | 'Disabled'
 
+const props = withDefaults(defineProps<{
+  experiment?: 'webmcp' | 'prompt-api'
+}>(), { experiment: 'webmcp' })
+
+const flag = computed(() => props.experiment === 'prompt-api'
+  ? {
+      search: 'Prompt API',
+      name: 'Prompt API Tool Use',
+      description: 'Extends the Prompt API with tool use (function calling) capabilities. – Mac, Windows, Linux, ChromeOS',
+      id: 'prompt-api-tool-use',
+      notice: 'Tool use enabled — check model availability before starting.',
+      options: ['Default', 'Enabled'] as FlagValue[],
+    }
+  : {
+      search: 'WebMCP',
+      name: 'WebMCP for testing',
+      description: 'Enables the WebMCP API. – Mac, Windows, Linux, ChromeOS',
+      id: 'enable-webmcp-testing',
+      notice: 'WebMCP enabled — ready to inspect tools.',
+      options: ['Default', 'Enabled', 'Disabled'] as FlagValue[],
+    })
+
 const slideActive = useIsSlideActive()
 const selected = ref<FlagValue>('Default')
 const applied = ref<FlagValue>('Default')
@@ -14,7 +36,7 @@ function reset() {
   applied.value = 'Default'
 }
 
-watch(slideActive, reset)
+watch([slideActive, () => props.experiment], reset)
 </script>
 
 <template>
@@ -26,7 +48,7 @@ watch(slideActive, reset)
         </div>
         <div class="search-field" role="search" aria-label="Flags search">
           <span class="i-ph-magnifying-glass" aria-hidden="true" />
-          <span>WebMCP</span>
+          <span>{{ flag.search }}</span>
         </div>
         <button type="button" class="outline-button" @click="reset">
           Reset all
@@ -41,18 +63,18 @@ watch(slideActive, reset)
           <span class="selected-tab">Available</span><span>Unavailable</span>
         </div>
 
-        <section class="flag-entry" aria-label="WebMCP for testing flag">
+        <section class="flag-entry" :aria-label="`${flag.name} flag`">
           <div class="flag-details">
             <div class="flag-name">
-              WebMCP for testing<span v-if="selected !== 'Default'" class="modified-dot" aria-label="Modified" />
+              {{ flag.name }}<span v-if="selected !== 'Default'" class="modified-dot" aria-label="Modified" />
             </div>
-            <p>Enables WebMCP APIs for testing. – Mac, Windows, Linux, ChromeOS</p>
-            <span class="flag-id">#enable-webmcp-testing</span>
+            <p>{{ flag.description }}</p>
+            <span class="flag-id">#{{ flag.id }}</span>
           </div>
-          <select v-model="selected" aria-label="WebMCP for testing" :class="{ modified: selected !== 'Default' }">
-            <option>Default</option>
-            <option>Enabled</option>
-            <option>Disabled</option>
+          <select v-model="selected" :aria-label="flag.name" :class="{ modified: selected !== 'Default' }">
+            <option v-for="option in flag.options" :key="option">
+              {{ option }}
+            </option>
           </select>
         </section>
       </div>
@@ -65,7 +87,7 @@ watch(slideActive, reset)
       </div>
       <div v-else-if="applied === 'Enabled'" class="enabled-notice" role="status">
         <span class="i-ph-check-circle" aria-hidden="true" />
-        WebMCP enabled — ready to inspect tools.
+        {{ flag.notice }}
       </div>
     </div>
   </div>

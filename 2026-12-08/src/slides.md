@@ -13,21 +13,41 @@ transition: fade-out
 theme: slidev-theme-personal
 addons:
   - slidev-addon-inalia
-title: WebMCP and Prompt API
+title: 'Website as a search bar: the web learns to act'
+info: >-
+  What if using the web meant asking for an outcome instead of navigating every step?
+  Explore delegation and human–agent collaboration through accessible HTML,
+  WebMCP tools, and the Prompt API, with remote or local inference and
+  explicit safeguards for sensitive actions.
 titleTemplate: '%s - Estéban Soubiran'
 author: Estéban Soubiran
-keywords: webmcp,prompt-api,ai-agents,browser-apis
-event: 'Dev With AI'
+keywords: webmcp,prompt-api,ai-agents,browser-apis,accessibility,local-inference
+event: 'Dev With AI Meetup #26'
 date: December 8, 2026
-ready: false
+name: Website as a search bar
+group: From browsing to asking
+ready: true
+timing: 1.3
 ---
 
-# The future of web navigation:<br>website as a search bar
+# Website as a search bar:<br>the web learns to act
+
+<!--
+Bonjour à tous ! Je suis trop content d'être avec vous ce soir à Dev With AI. C'est mon premier passage ici en tant que speaker.
+
+Ce soir, on va prendre un petit peu de recul. Le sujet est peut-être un peu moins technique que d'habitude : on va parler du futur de la navigation web.
+
+Cette idée, je l'ai appelée « website as a search bar » dans un article en octobre 2025. On pourrait aussi dire « web as a search bar ». L'idée derrière le nom, c'est qu'on demande de plus en plus au web de faire les choses, plutôt que de les faire nous-mêmes.
+
+On va partir de quelques usages que vous connaissez probablement déjà, puis regarder les briques qui permettent d'aller plus loin.
+-->
 
 ---
 name: Ask the documentation
 group: From browsing to asking
+ready: true
 layout: full
+timing: 1.1
 ---
 
 <h2 class="sr-only">Ask the documentation</h2>
@@ -39,10 +59,24 @@ layout: full
   <p>Build your next web application with Harbor.<br>A familiar foundation, from your first route to production.</p>
 </DocumentationMockup>
 
+<!--
+Ça, c'est une documentation. Je sais qu'avec nos agents, on y va peut-être moins souvent, mais moi, j'y vais encore de temps en temps.
+
+Sur les documentations récentes, on trouve de plus en plus une barre dans laquelle on peut poser une question. Parfois en bas de la page, parfois à côté de la recherche classique.
+
+Ici, par exemple : comment est-ce que je déploie mon application ?
+
+L'agent cherche dans la documentation, lit les pages pertinentes, puis me répond. Je pourrais chercher et lire ces pages moi-même, mais je lui demande de le faire.
+
+Ce n'est déjà plus tout à fait une recherche de mots-clés : je formule ce que je veux comprendre.
+-->
+
 ---
 name: Organize a workspace
 group: From browsing to asking
+ready: true
 layout: full
+timing: 1.2
 ---
 
 <h2 class="sr-only">From a pile of pages to an organized workspace</h2>
@@ -54,59 +88,190 @@ layout: full
   <p>Everything we’ve been collecting.<br>We should probably organize this.</p>
 </NotionWorkspace>
 
+<!--
+Quand je travaille, j'utilise aussi Notion. Et comme je crée beaucoup de pages, ça devient très vite le bazar.
+
+Là, je peux demander à un agent : prends toutes ces pages, mets-les dans un tableau, donne-leur un titre clair, puis trie-les par sujet et par ordre alphabétique.
+
+Tout ça, je pourrais le faire moi-même. Lire les pages, créer la table, renommer les éléments, les déplacer. Mais je ne le fais pas : je demande à l'agent de le faire.
+
+Je n'ai pas besoin de cliquer, de scroller et de naviguer dans chaque page. Je décris le résultat attendu, et l'interface change devant moi.
+
+On passe de « je fais les actions » à « je demande qu'on fasse les actions ».
+-->
+
 ---
 name: Ask Google, skip the results
 group: From browsing to asking
+ready: true
 layout: full
+timing: 1.7
 ---
 
 <h2 class="sr-only">Ask Google, skip the results</h2>
 
 <GoogleSearchDemo />
 
+<!--
+Et ça va même plus loin. Quand j'allais sur Google il y a quinze ans, il m'arrivait d'aller en page deux ou trois. Ensuite, on a pris l'habitude de s'arrêter à la première page.
+
+Maintenant, si je demande pourquoi les phares ont des séquences de flashs différentes, je peux obtenir directement une réponse générée par l'IA.
+
+Dans ce cas-là, je n'ai même plus besoin de parcourir la liste des résultats. Je pose littéralement ma question et j'ai une réponse. Ça ne dispense évidemment pas de vérifier les sources quand c'est important.
+
+Et ce mouvement ne concerne pas que la recherche. Dans Google Maps, on peut décrire ce qu'on cherche ou le trajet qu'on veut préparer : demain, je dois être à sept heures à Montparnasse, aide-moi à trouver mon itinéraire depuis la maison. On voit aussi arriver des interactions conversationnelles autour des vidéos YouTube.
+
+Le point commun, c'est qu'on exprime une intention plutôt qu'une suite de gestes. Avant de parler de la suite, regardons ce qu'il y a généralement derrière ces interfaces.
+-->
+
+---
+name: A remote agentic loop
+group: From browsing to asking
+layout: center
+timing: 1.6
+---
+
+<AgenticArchitecture stage="remote-mcp" />
+
+<!--
+Prenons une architecture simplifiée d'un agent intégré à un site, comme celui qu'on vient de voir dans un espace de travail. Ce n'est pas le schéma interne de Notion ou de Google : c'est un modèle pour raisonner.
+
+Dans le navigateur, j'ai une interface avec laquelle je discute. Mais la boucle agentique tourne sur un serveur.
+
+Cette boucle interroge un modèle distant, exécute des outils, puis renvoie leurs résultats au modèle pour décider de la suite.
+
+Ici, j'ai dessiné un serveur MCP. Ce n'est pas obligatoire : les outils pourraient aussi appeler directement des API ou la logique de l'application. L'important, c'est l'emplacement de la boucle, pas le protocole choisi.
+
+Quand les données changent côté serveur, il faut que l'interface se mette à jour. Ça peut passer par du polling, des WebSockets, des événements SSE, ou une autre stratégie de synchronisation.
+
+Retenez surtout ça : avoir un agent dans la page ne veut pas dire que l'agent tourne dans le navigateur.
+-->
+
 ---
 name: A vision
-group: Introduction
+group: Two ways to use the web
+ready: true
 layout: full
 clicks: 1
+timing: 1.4
 ---
 
 <ImpactReveal :visible="$clicks >= 1">
   <h2 class="m-0 text-[340px] font-bold leading-none tracking-[-0.02em]">Vision</h2>
 </ImpactReveal>
 
+<!--
+Avec ces exemples, on voit déjà qu'une partie de la navigation se transforme en conversation. Est-ce que demain, on aura encore besoin de toutes ces interfaces ? Est-ce qu'on aura un mélange des deux ?
+
+[click] Ce que je vais vous présenter maintenant, c'est une vision. Pas une prédiction certaine.
+
+Elle est peut-être fausse. Dans trois semaines, trois mois ou trois ans, on pourra peut-être me dire que j'étais complètement à côté de la plaque. Et ce n'est pas grave : c'est le risque quand on essaie de se projeter.
+
+En revanche, les éléments qui m'amènent à cette vision sont intéressants indépendamment les uns des autres. Même si la destination n'est pas exactement celle-là, ils nous donnent des pistes pour nos produits, nos entreprises et nos clients.
+
+Alors, quelles formes pourraient prendre ces interactions ?
+-->
+
 ---
 name: Two ways to interact with the web
-group: Humans, agents, and the web
+group: Two ways to use the web
+ready: true
 clicks: 1
+timing: 1.7
 ---
 
 <AgentWebVisions />
 
----
-name: A remote agentic loop
-group: Humans, agents, and the web
-layout: full
----
+<!--
+Je vois deux grandes familles qui se construisent en parallèle.
 
-<!-- TODO: Diagram of the agentic loop on the website's server, using a server-side MCP and bypassing the website UI entirely. -->
+La première : un humain demande quelque chose à un agent, et c'est l'agent qui interagit avec le web. Je lui délègue une tâche. Je lui donne une intention et j'attends un résultat, avec les validations nécessaires.
+
+[click] La deuxième : l'humain continue d'utiliser le web, avec un agent sur son épaule. Un compagnon, un copilote qui m'aide en temps réel, dans le contexte où je suis déjà en train de travailler.
+
+C'est le tandem humain-agent. Je reste dans mon application, je vois ce qui se passe, et l'agent peut m'aider à comprendre ou à agir.
+
+Ces deux visions ne s'opposent pas. Elles dépendent de la personne, de la tâche et du niveau de délégation souhaité. Moi-même, j'utilise les deux : parfois je délègue, parfois je veux travailler avec l'agent.
+
+Et surtout, ce sont des modes d'interaction, pas des architectures techniques. Un tandem peut utiliser un modèle distant ; un assistant peut utiliser des outils dans une page.
+-->
 
 ---
 name: Reach vs. control
-group: Humans, agents, and the web
-layout: full
+group: Two ways to use the web
+layout: center
+timing: 1.9
 ---
 
-<!-- TODO: Illustrate the trade-off between reach and control for agents embedded in the website, in the browser, or running externally. -->
+<h2 class="sr-only">Reach vs. control</h2>
+
+<AgentReachControl />
+
+<!--
+Il y a un compromis intéressant à regarder : la portée de l'agent et son intégration à l'application.
+
+Un agent intégré à votre site connaît très bien les actions et l'état de cette application. Vous pouvez concevoir une expérience très précise, mais sa portée reste souvent limitée à votre produit.
+
+Un agent dans le navigateur peut accompagner la navigation à travers plusieurs pages ou onglets. Il gagne en portée, mais il faut coordonner des contextes différents.
+
+Un assistant externe peut aller encore plus loin, entre plusieurs applications et services. En contrepartie, il faut lui transmettre le bon contexte et organiser les passages d'un outil à l'autre.
+
+Ce n'est pas un classement universel. Je parle ici de la maîtrise de l'intégration par l'application, pas d'une règle qui dirait qu'un assistant externe retire forcément le contrôle à l'utilisateur.
+
+Le contrôle de l'utilisateur, lui, se construit partout : permissions, aperçu des changements, confirmation avant une action sensible. L'emplacement de l'agent ne remplace pas ces garde-fous.
+
+Ces approches peuvent donc se compléter. La question suivante, c'est : que doit fournir notre site pour être utilisable par ces agents ?
+-->
+
+---
+name: 'Recap: from browsing to asking'
+group: Two ways to use the web
+ready: true
+layout: recap
+clicks: 4
+timing: 0.9
+---
+
+<RecapList
+  title="From browsing to asking"
+  :items='[
+    {
+      title: "Express an intent",
+      description: "Ask for an outcome instead of performing every step.",
+    },
+    {
+      title: "Delegate or collaborate",
+      description: "An assistant can act for you, or work alongside you.",
+    },
+    {
+      title: "Separate interface from execution",
+      description: "An agent in the page can still run its loop on a server.",
+    },
+  ]'
+/>
+
+<!--
+[click] Si on fait une première pause, qu'est-ce qu'on a vu ?
+
+[click] D'abord, on exprime de plus en plus une intention. On demande un résultat au lieu d'effectuer nous-mêmes toutes les étapes.
+
+[click] Ensuite, on peut déléguer à un agent ou travailler en tandem avec lui. Les deux sont complémentaires, avec des compromis de portée et d'intégration.
+
+[click] Enfin, l'interface ne nous dit pas où tourne la boucle. Aujourd'hui, elle est souvent distante.
+
+Pour aller plus loin, il faut maintenant donner à l'agent de quoi comprendre le site, puis de quoi agir dessus.
+-->
 
 ---
 name: How agents see the web
-group: Humans, agents, and the web
+group: Giving agents eyes
+ready: true
 layout: bottom-left-card
 positionClass: w-112
 clicks: 4
 img: ./assets/lighthouse-ile-yeu-unsplash.webp
 imgClass: object-bottom
+timing: 1.7
 ---
 
 <ProgressiveList class="text-neutral-950" :items="[
@@ -115,10 +280,26 @@ imgClass: object-bottom
   { label: 'Accessibility tree', icon: 'i-ph-tree-structure' },
 ]" />
 
+<!--
+Si on veut un agent en tandem avec nous, il faut lui donner des yeux. Il y a plusieurs représentations possibles du web, et les outils peuvent les combiner.
+
+[click] Première possibilité : une capture d'écran. Elle donne le contexte visuel, mais il faut interpréter l'image et repérer les éléments. Selon le modèle, ça peut être plus lent ou plus coûteux, et un bouton peut être difficile à identifier.
+
+[click] Deuxième possibilité : le DOM. On récupère la structure HTML de la page. Il y a beaucoup d'informations, mais aussi du bruit : des conteneurs, des classes CSS, des détails qui ne servent pas forcément à la tâche.
+
+[click] Troisième possibilité : l'arbre d'accessibilité. On donne à l'agent les rôles, les noms et les états des éléments exposés aux technologies d'assistance.
+
+[click] Ce n'est pas la seule technique utilisée, ni une solution magique. Mais pour des tâches sémantiques, cette représentation est souvent plus compacte et plus directe.
+
+Regardons la différence sur une page que vous connaissez.
+-->
+
 ---
 name: The HTML
-group: Humans, agents, and the web
+group: Giving agents eyes
+ready: true
 layout: full
+timing: 1.4
 ---
 
 <div class="devw-structure-code not-content" role="region" aria-label="Scrollable homepage HTML" tabindex="0" @wheel.stop>
@@ -236,10 +417,26 @@ layout: full
 
 </div>
 
+<!--
+Ça, c'est le HTML de la page d'accueil de Dev With AI. Je peux scroller dedans pour retrouver les éléments qu'on connaît.
+
+On a les liens de navigation : la communauté, Slack, les meetups, les lives, la conférence, les formations. On a le bouton pour rejoindre le Slack.
+
+Plus bas, on retrouve le H1 : « La communauté des développeurs à l'ère de l'IA. » Puis la présentation de la communauté et les liens vers les événements.
+
+Qu'est-ce que je viens de vous lire ? Les liens, leurs libellés, les titres et leur contenu.
+
+Pour comprendre les actions possibles sur cette page, les classes CSS, les détails de mise en page et les nombreux conteneurs ne sont pas forcément utiles. Ils prennent pourtant de la place dans le contexte.
+
+On voudrait pouvoir conserver le sens sans embarquer tout ce bruit.
+-->
+
 ---
 name: The accessibility tree
-group: Humans, agents, and the web
+group: Giving agents eyes
+ready: true
 layout: full
+timing: 2
 ---
 
 <div class="devw-structure-code not-content" role="region" aria-label="Scrollable homepage accessibility tree" tabindex="0" @wheel.stop>
@@ -281,24 +478,63 @@ layout: full
 
 </div>
 
+<!--
+Et c'est justement ce que permet cette représentation de l'arbre d'accessibilité.
+
+On retrouve les mêmes liens de navigation. On retrouve le titre principal, avec son niveau un, et les liens pour rejoindre le Slack ou voir les événements.
+
+Mais cette fois, les rôles et les noms sont explicites. L'agent n'a pas besoin de deviner qu'un élément est un lien ou qu'un texte est un titre. On a retiré beaucoup de détails de présentation.
+
+Un HTML sémantique et des noms accessibles corrects servent d'abord aux personnes, notamment à celles qui utilisent des technologies d'assistance. Ce besoin ne dépend pas de l'arrivée des agents.
+
+Ce qui change, c'est que cette qualité aide aussi les agents à comprendre nos interfaces. Ça renforce encore l'intérêt de bien structurer nos pages, sans remplacer un véritable travail d'accessibilité.
+
+Maintenant, notre agent comprend mieux le site. Il peut aussi essayer d'agir en repérant les champs et en les remplissant un par un. Mais ce chemin reste une suite d'étapes à interpréter.
+
+Sur Dev With AI, par exemple, on peut proposer un talk avec un formulaire. Est-ce qu'on pourrait exposer directement cette action, au lieu de demander à l'agent de reconstruire tout le parcours ?
+-->
+
 ---
 name: WebMCP
-group: The building blocks
+group: Giving agents actions
+ready: true
 layout: bottom-left-card
 positionClass: w-136
 img: ./assets/lighthouse-mean-ruz-unsplash.webp
+timing: 1.7
 ---
 
 <div class="text-xl font-bold leading-relaxed text-neutral-950">
   A browser API proposal that lets web applications expose <span class="text-sky-700">structured tools to AI agents</span> in the context of a page.
 </div>
 
+<!--
+C'est là qu'arrive WebMCP : une proposition d'API du navigateur pour exposer des outils structurés aux agents, dans le contexte d'une page.
+
+« Structured tools to AI agents » : ça ne vous rappelle rien ? C'est aussi l'idée qu'on connaît avec MCP.
+
+Mais attention à l'analogie : ce n'est pas simplement un serveur MCP qui aurait déménagé dans le navigateur. WebMCP expose les capacités de l'application web dans son contexte d'utilisation, avec son état et sa session.
+
+Le site peut annoncer : je sais rechercher des produits, afficher leurs détails, ajouter un article au panier, proposer un talk.
+
+L'agent peut appeler cette action au lieu de deviner quel bouton cliquer et quelle page parcourir. Il doit toujours comprendre la demande et les outils, mais on lui évite de reconstruire le fonctionnement de l'interface.
+
+Ça ne fournit ni modèle, ni boucle agentique, ni transport vers un serveur distant. Ça fournit la surface d'actions de la page.
+
+Il y a deux manières de l'exposer : déclarative et impérative.
+
+Référence :
+https://developer.chrome.com/docs/ai/webmcp
+-->
+
 ---
 name: 'WebMCP: declarative API'
-group: The building blocks
+group: Giving agents actions
+ready: true
 layout: bottom-left-card
 positionClass: w-148
 img: ./assets/lighthouse-petit-minou-unsplash.webp
+timing: 2.3
 ---
 
 ````md magic-move
@@ -335,22 +571,47 @@ img: ./assets/lighthouse-petit-minou-unsplash.webp
   form.addEventListener('submit', (event) => {
     event.preventDefault()
 
-    const result = submitTalk(new FormData(form))
+    const resultPromise = submitTalk(new FormData(form))
 
     if (event.agentInvoked) {
-      event.respondWith(result)
+      event.respondWith(resultPromise)
     }
   })
 </script>
 ```
 ````
 
+<!--
+La première manière est déclarative : on part d'un formulaire HTML classique.
+
+On ajoute toolname, le nom de l'outil, et tooldescription, sa description. Ici, l'action consiste à proposer un talk à Dev With AI.
+
+Les champs gardent leurs labels, leurs noms et leurs contraintes HTML. Le navigateur peut s'appuyer dessus pour décrire les paramètres de l'outil. toolparamdescription permet d'ajouter une description destinée à l'agent.
+
+Par exemple, pour le titre et l'abstract, on conserve les contraintes de longueur et on précise que le contenu attendu est en français.
+
+Sans toolautosubmit, l'agent remplit le formulaire et l'utilisateur le vérifie puis le soumet. On garde donc un parcours humain.
+
+[click] Avec toolautosubmit, on autorise aussi la soumission par l'agent. C'est un choix à faire selon l'action et ses conséquences, pas un attribut à ajouter systématiquement.
+
+Côté JavaScript, on garde notre gestionnaire submit, notre preventDefault et notre logique métier. Ici, submitTalk représente la fonction asynchrone existante qui envoie le formulaire et renvoie une promesse.
+
+Si la soumission vient de l'agent, event.agentInvoked permet de le savoir. On appelle respondWith avec cette promesse, pendant le traitement de l'événement. Son résultat sera transmis à l'agent.
+
+Ce n'est pas nécessairement une enveloppe MCP avec un tableau content : on suit le format attendu par l'API déclarative. Le point important, c'est de retourner un résultat utile à l'agent, sans réécrire l'application.
+
+Référence :
+https://github.com/webmachinelearning/webmcp/blob/main/declarative-api-explainer.md
+-->
+
 ---
 name: 'WebMCP: imperative API'
-group: The building blocks
+group: Giving agents actions
+ready: true
 layout: bottom-left-card
 positionClass: w-148
 img: ./assets/lighthouse-kermorvan-unsplash.webp
+timing: 1.6
 ---
 
 ````md magic-move
@@ -372,7 +633,7 @@ await document.modelContext.registerTool({
 })
 ```
 ```js {*}{lines:true}
-  await document.modelContext.registerTool({
+await document.modelContext.registerTool({
   name: 'add_to_cart',
   description: 'Add a product to the current cart.',
   inputSchema: {
@@ -390,85 +651,236 @@ await document.modelContext.registerTool({
 ```
 ````
 
+<!--
+La deuxième manière est impérative, avec document.modelContext.registerTool.
+
+Imaginons une marketplace. On expose get_product_details pour récupérer le prix, le stock et les caractéristiques d'un produit.
+
+On décrit les paramètres avec un schéma JSON. Et dans execute, on appelle la logique qui existe déjà dans l'application. Ici, shop.getProduct est un exemple de service métier.
+
+L'annotation readOnlyHint indique que l'outil est prévu pour lire des informations. C'est une indication pour l'agent, pas un mécanisme d'autorisation.
+
+[click] Ensuite, on peut exposer add_to_cart, avec un identifiant produit et une quantité.
+
+Là encore, execute appelle la logique du panier. Le site et l'agent utilisent les mêmes capacités, dans la session de l'utilisateur.
+
+C'est ça que je trouve intéressant : on ne réinvente pas le métier. On enveloppe des actions existantes et on les rend explicites pour l'agent.
+
+Les contrôles d'autorisation et la validation restent nécessaires côté application et côté serveur. Un schéma ou une annotation ne remplace pas la sécurité.
+
+Référence :
+https://webmachinelearning.github.io/webmcp/
+-->
+
 ---
 name: 'WebMCP: enable the experiment'
-group: The building blocks
+group: Giving agents actions
+ready: true
 layout: full
+timing: 1.6
 ---
 
 <h2 class="sr-only">Enable WebMCP in Chrome</h2>
 
-<WebMcpFlags />
+<BrowserFlags />
 
 <!--
-WebMCP is still experimental: enable it before trying the API.
-This is a simulation of chrome://flags/#enable-webmcp-testing.
-Choose Enabled, then Relaunch. For the live demo, enable the flag in the actual browser too.
+Tout ça est intéressant, mais le support reste expérimental.
+
+Pour tester localement dans Chrome, on va dans chrome://flags/#enable-webmcp-testing, on choisit Enabled, puis on relance le navigateur. Ce que vous voyez ici est une simulation : il faut aussi le faire dans le vrai navigateur pour la démo.
+
+Il ne faut pas en conclure que tout est inutilisable hors de notre machine. Chrome propose aussi un origin trial pour WebMCP, et certains clients savent déjà exploiter les outils.
+
+La documentation OpenAI décrit leur utilisation par des agents dans les environnements compatibles. Cloudflare Browser Run permet aussi de les tester avec Chrome Lab ou son backend Kitesurf, notamment via CDP et Chrome DevTools MCP.
+
+Mais ce n'est pas encore une fonctionnalité universelle qu'on peut supposer présente chez tous les visiteurs. On l'ajoute en amélioration progressive, on conserve le parcours humain, et on détecte la disponibilité.
+
+Autrement dit, on peut se préparer et expérimenter sans prétendre que le déploiement est déjà généralisé.
+
+Références :
+https://developer.chrome.com/docs/ai/webmcp
+https://learn.chatgpt.com/docs/webmcp
+https://developers.cloudflare.com/browser-run/features/webmcp/
 -->
 
 ---
 name: 'WebMCP: live demo'
-group: The building blocks
+group: Giving agents actions
+ready: false
 layout: center
+timing: 0
 ---
 
-<!-- TODO: Demo code.soubiran.dev with the WebMCP Model Context Tool Inspector extension. -->
+<h2 class="text-4xl font-semibold">WebMCP in action</h2>
+
+<p class="text-xl opacity-60">code.soubiran.dev · Model Context Tool Inspector</p>
 
 ---
-name: An in-page agent, a remote loop
-group: Bringing the loop into the browser
-layout: center
+name: 'Recap: give agents eyes and actions'
+group: Giving agents actions
+ready: true
+layout: recap
+clicks: 4
+timing: 1.9
 ---
 
-<AgenticArchitecture stage="remote-mcp" />
+<RecapList
+  title="Give agents eyes — and actions"
+  :items='[
+    {
+      title: "Make the page understandable",
+      description: "Semantic HTML and accessibility help people and agents.",
+    },
+    {
+      title: "Expose application actions",
+      description: "WebMCP tools reuse your forms and business logic.",
+    },
+    {
+      title: "Keep humans in the loop",
+      description: "Preserve the UI and confirm sensitive actions.",
+    },
+  ]'
+/>
 
 <!--
-Our starting point: an agent interface embedded in a website, as in Notion.
-This is a simplified architecture, not a diagram of Notion's actual implementation.
-The interface is in the page, but the orchestration and tool execution are on the server.
-The loop calls a remote model, executes tools through the application's MCP server,
-and feeds the results back into the next model call. The page reflects the server-side changes.
+[click] On a vu pas mal de choses, donc prenons une deuxième pause.
+
+[click] D'abord, on rend la page compréhensible. Le HTML sémantique et l'accessibilité sont utiles aux personnes et aux agents.
+
+[click] Ensuite, on expose des actions avec WebMCP. L'agent n'a plus systématiquement besoin de reconstruire une suite de clics pour utiliser le site. On réutilise les formulaires et la logique métier.
+
+[click] Enfin, on garde l'humain dans la boucle. L'interface reste utilisable, les changements restent visibles, et les actions sensibles demandent une validation adaptée.
+
+Vous vous dites peut-être : à qui ça sert si j'ai déjà un MCP ? Notamment aux visiteurs qui arrivent sur votre site sans avoir configuré votre MCP. Un client compatible peut découvrir les actions dans la page qu'il consulte.
+
+On peut aussi construire une passerelle qui réexpose certaines capacités d'un MCP à travers des outils WebMCP. Ce n'est pas automatique ni fourni par le protocole : il faut une intégration adaptée.
+
+Et tout ça sert aussi bien l'assistant à qui on délègue que le compagnon avec lequel on travaille en tandem. Il reste maintenant une question : où fait-on tourner la boucle ?
 -->
 
 ---
 name: Bring the tools into the browser
 group: Bringing the loop into the browser
 layout: center
+timing: 1.8
 ---
 
 <AgenticArchitecture stage="remote-webmcp" />
 
 <!--
-Keep the same remote model and server-side orchestration.
-Move tool execution into the page: the application exposes its actions through WebMCP.
-A browser-side bridge connects the remote loop to these tools and returns their results.
-WebMCP is not a network transport and does not provide that bridge or the agent loop itself.
-The tools operate in the live page context and can update the same state the user sees.
+Au début, on avait une boucle distante avec des outils côté serveur. Avec ce qu'on vient de voir, on peut déjà déplacer les actions dans la page.
+
+L'interface discute toujours avec une boucle sur le serveur et un modèle distant. Mais les outils s'exécutent dans le navigateur, avec WebMCP, dans le contexte vivant de l'application.
+
+Il faut une passerelle pour transporter les appels et les résultats entre la boucle distante et le navigateur. WebMCP ne fournit pas cette connexion réseau. C'est le rôle de l'application ou d'une intégration.
+
+Les outils peuvent mettre à jour le même état que celui que l'utilisateur voit.
+
+Ça fonctionne, mais il reste la question qu'on a déjà évoquée lors d'un précédent Dev With AI : qui paie la facture ?
+
+À chaque tour de boucle, il peut y avoir une inférence distante. Selon le produit, c'est vous, votre fournisseur ou l'utilisateur qui la paie.
+
+Il y a aussi la confidentialité des données envoyées, la latence et la dépendance à la connexion. Ce n'est pas une raison de bannir le distant, mais ça donne envie d'explorer une autre possibilité.
+-->
+
+---
+name: Prompt API
+group: Bringing the loop into the browser
+ready: true
+layout: bottom-right-card
+positionClass: w-136
+img: ./assets/lighthouse-cordouan-commons.webp
+timing: 1.9
+---
+
+<div class="text-xl font-bold leading-relaxed text-neutral-950">
+  A browser API for prompting a built-in language model, with <span class="text-sky-700">inference running on the device</span>.
+</div>
+
+<!--
+Cette autre possibilité, c'est de faire l'inférence directement sur l'appareil.
+
+La Prompt API permet d'envoyer des requêtes à un modèle intégré au navigateur. Le navigateur gère le modèle et son téléchargement ; l'application utilise une API JavaScript.
+
+Si vous étiez là lors de la présentation sur Gemini Nano et ML Kit dans Android, vous retrouvez une idée proche : rapprocher l'inférence de l'utilisateur. Ici, on explore ce principe dans Chrome.
+
+La documentation Chrome décrit Gemini Nano pour la Prompt API. Chromium propose aussi une expérimentation Gemma 4 pour les API d'IA intégrées.
+
+Je ne vais pas vous promettre un modèle précis à partir de l'âge de votre machine : ça dépend de la version de Chrome, de la plateforme, du matériel, des fonctionnalités activées et du déploiement du modèle. Une machine non compatible peut simplement ne pas avoir accès à l'API.
+
+L'inférence locale garde les entrées du modèle sur l'appareil et évite un appel à un fournisseur distant pour chaque génération. En revanche, il faut un téléchargement initial et les performances d'un petit modèle ne sont pas celles d'un gros modèle distant.
+
+Références :
+https://developer.chrome.com/docs/ai/prompt-api
+https://developer.chrome.com/docs/ai/get-started
+https://chromium.googlesource.com/chromium/src/+/main/chrome/browser/flag_descriptions.h
 -->
 
 ---
 name: Bring the whole loop into the browser
 group: Bringing the loop into the browser
 layout: center
+timing: 1.6
 ---
 
 <AgenticArchitecture stage="local-webmcp" />
 
 <!--
-Now move the orchestration and inference into the browser too.
-The agent loop exchanges messages with the built-in model through the Prompt API,
-executes WebMCP tools in the page, and feeds their results into the next model call.
-The loop is application code: neither the Prompt API nor WebMCP supplies it automatically.
-This is a potential architecture combining two experimental APIs, not a guarantee of support.
-Local inference does not mean every action is offline: page tools may still call a backend.
+Maintenant, on peut déplacer non seulement les outils, mais aussi l'orchestration et l'inférence dans le navigateur.
+
+L'utilisateur donne une intention. Notre boucle envoie des messages au modèle local à travers la Prompt API, appelle les outils de la page et remet les résultats dans le contexte du modèle.
+
+On obtient une architecture possible pour notre tandem : un agent local capable d'interagir avec le site qu'on utilise.
+
+Mais la boucle reste du code applicatif. Ni la Prompt API ni WebMCP ne fabriquent automatiquement cet agent pour nous.
+
+Et « local » ne signifie pas que tout le produit fonctionne hors ligne. Le modèle peut générer sans connexion une fois téléchargé, mais un outil qui charge un produit ou enregistre un panier peut toujours appeler un backend.
+
+Ce qu'on déplace ici, c'est l'inférence et l'orchestration. On peut donc éviter une facture d'inférence distante à chaque interaction, sans prétendre que l'application n'a plus aucun coût.
+
+Voyons comment activer le support expérimental utile à cette exploration.
+-->
+
+---
+name: 'Prompt API: enable tool use'
+group: Bringing the loop into the browser
+ready: true
+layout: full
+timing: 2.1
+---
+
+<h2 class="sr-only">Enable Prompt API tool use in Chrome</h2>
+
+<BrowserFlags experiment="prompt-api" />
+
+<!--
+Même principe que pour la page de flags WebMCP : ici, on active Prompt API Tool Use, à l'adresse chrome://flags/#prompt-api-tool-use, puis on relance Chrome.
+
+Il y a une nuance importante : la Prompt API texte de base est disponible sur le web à partir de Chrome 148, sur les appareils compatibles. Ce sont notamment ses extensions expérimentales, comme le tool calling natif, qui restent derrière des flags.
+
+Le nom et la description affichés ici viennent de Chromium : ce flag étend la Prompt API avec des capacités d'appel de fonctions. La configuration actuelle active aussi le backend de conversation et le modèle v4 associés.
+
+Il existe également chrome://flags/#gemma4-for-built-in-ai pour expérimenter Gemma 4 avec les API d'IA intégrées. Les flags et modèles peuvent changer selon le canal et la version de Chrome.
+
+Activer un flag ne garantit pas que le modèle est prêt. Il faut détecter LanguageModel, vérifier LanguageModel.availability(), prévoir le téléchargement avec une interaction utilisateur et gérer les cas indisponibles.
+
+Pour le code très court qui suit, ces étapes de préparation et de gestion d'erreur seront omises. Et un adaptateur peut implémenter son propre mécanisme de tool calling : il faut suivre les exigences de la version du provider qu'on utilise.
+
+Références :
+https://developer.chrome.com/docs/ai/prompt-api
+https://developer.chrome.com/docs/ai/webmcp
+https://chromium.googlesource.com/chromium/src/+/main/chrome/browser/flag_descriptions.h
+https://chromium.googlesource.com/chromium/src/+/main/chrome/browser/about_flags.cc
 -->
 
 ---
 name: 'Prompt API: from one-shot to agent loop'
-group: The building blocks
-layout: bottom-left-card
+group: Bringing the loop into the browser
+ready: true
+layout: bottom-right-card
 positionClass: w-148
 img: ./assets/lighthouse-biarritz-unsplash.webp
+timing: 2.5
 ---
 
 <div class="prompt-api-code">
@@ -515,36 +927,130 @@ console.log(text)
 </div>
 
 <!--
-First, a native Prompt API one-shot: create a session, prompt it, then release it.
-Availability checks, user activation, model download UI, and error handling are omitted here.
-Next, the community @browser-ai/core provider adapts the same browser model to AI SDK 7.
-Finally, ToolLoopAgent runs the model → tool → result loop, capped at five steps.
-pageTools is an application module exporting AI SDK tool definitions, with inputSchema and execute.
-It adapts or shares the page actions exposed through WebMCP; it is not an automatic WebMCP import.
-The provider and agent run client-side. No API key or remote inference is needed.
+Une fois le modèle disponible, on commence avec un nouvel objet : LanguageModel.
 
-References:
+On crée une session, on lui envoie un prompt et on récupère du texte. C'est l'équivalent d'un appel d'inférence simple, sauf qu'il se passe sur notre machine. Quand on a terminé, on libère la session.
+
+Ici, les tests de disponibilité, l'interface de téléchargement, l'activation utilisateur et la gestion des erreurs sont volontairement omis.
+
+[click] On peut aussi utiliser l'AI SDK de Vercel. Le provider communautaire @browser-ai/core adapte le modèle du navigateur au SDK. On utilise browserAI() comme modèle, puis generateText comme avec un provider distant.
+
+La syntaxe change peu, mais l'inférence reste locale.
+
+[click] Et puisqu'on a un modèle et des outils, rien ne nous interdit d'ajouter une boucle agentique.
+
+ToolLoopAgent gère les échanges modèle, appel d'outil, résultat, puis nouvel appel au modèle. Ici, on limite la boucle à cinq étapes.
+
+Attention à pageTools : c'est un module de notre application qui exporte des outils au format AI SDK, avec inputSchema et execute. Il partage ou adapte les actions exposées avec WebMCP ; cet import n'est pas une découverte automatique des outils du navigateur.
+
+En quelques lignes, on décrit donc un agent qui tourne côté client et qui peut utiliser les actions de la page. Il n'y a pas de clé d'API d'inférence distante à fournir pour ce modèle local.
+
+Ça ne transforme pas un petit modèle en modèle omniscient. Mais pour des actions bien délimitées, ça ouvre des possibilités très intéressantes.
+
+Références :
 https://developer.chrome.com/docs/ai/prompt-api
 https://www.built-in-ai.dev/docs/ai-sdk-v7/core/usage
 https://ai-sdk.dev/docs/agents/overview
 -->
 
 ---
+name: 'Prompt API: local agent demo'
+group: Bringing the loop into the browser
+ready: true
+layout: full
+timing: 1.5
+---
+
+<script setup>
+import demoVideo from './assets/prompt-api-demo.mp4'
+import demoPoster from './assets/prompt-api-demo-poster.webp'
+</script>
+
+<h2 class="sr-only">A local agent in the browser</h2>
+
+<SlidevVideo
+  autoplay
+  autoreset="slide"
+  controls
+  muted
+  playsinline
+  :poster="demoPoster"
+  class="h-full w-full bg-black object-contain"
+>
+  <source :src="demoVideo" type="video/mp4">
+</SlidevVideo>
+
+<!--
+Voilà une version concrète de cette idée sur code.soubiran.dev, dans une vidéo enregistrée.
+
+À gauche, l'outil de mise en forme d'un extrait de code ; à droite, l'assistant local. Il peut modifier le code avec set_code, changer la présentation avec set_code_options, puis déclencher le téléchargement de l'image avec capture_code.
+
+Regardez le lien entre la demande, l'outil appelé et le résultat dans l'interface. L'agent réutilise les actions que je pourrais effectuer moi-même avec les contrôles du site.
+
+Vous remarquerez aussi que les demandes sont très encadrées : je lui donne les noms des outils et je lui demande de s'arrêter après l'action. Un petit modèle local a des limites ; il faut concevoir les outils et les consignes en conséquence.
+
+Ce n'est pas la promesse d'un assistant universel disponible sur toutes les machines. Mais on a bien les briques d'un tandem, sans envoyer ces générations à un fournisseur d'inférence distant.
+-->
+
+---
+name: Final recap
+group: Closing
+ready: true
+layout: recap
+clicks: 4
+timing: 2
+---
+
+<RecapList
+  title="What to keep in mind"
+  :items='[
+    {
+      title: "The web is learning to act",
+      description: "Delegation and human–agent collaboration can coexist.",
+    },
+    {
+      title: "Expose meaning and capabilities",
+      description: "Accessible pages and WebMCP tools complement the human UI.",
+    },
+    {
+      title: "Choose where the loop runs",
+      description: "Remote or local inference: combine the building blocks for your use case.",
+    },
+  ]'
+/>
+
+<!--
+[click] On en a fait du chemin. Qu'est-ce qu'on garde en tête ?
+
+[click] Premièrement, on passe progressivement de « je navigue pour faire » à « je demande qu'on fasse ». Ça ne veut pas dire que toutes les interfaces vont disparaître. La délégation et le tandem humain-agent peuvent coexister.
+
+[click] Deuxièmement, on peut préparer nos applications : du sens avec un HTML accessible, et des capacités explicites avec WebMCP. On réutilise le métier existant et on garde une interface pensée pour les humains, avec des validations pour les actions sensibles.
+
+[click] Troisièmement, l'emplacement de la boucle est un choix. MCP côté serveur, outils WebMCP dans la page, modèle distant, modèle local : on peut combiner les briques selon les besoins de portée, de qualité, de confidentialité, de coût et de compatibilité.
+
+La Prompt API nous permet d'explorer l'inférence locale. WebMCP nous permet d'exposer les actions du site. Les réunir donne une piste pour ce compagnon qui travaille avec nous dans le navigateur.
+
+C'est une vision, pas une certitude. Mais même si le web de demain ne prend pas exactement cette forme, on peut déjà expérimenter ces briques et réfléchir à ce qu'elles changent pour nos produits.
+
+Références :
+https://beta.soubiran.dev/posts/ai-agents-will-deeply-transform-our-experience-with-the-web
+https://beta.soubiran.dev/posts/from-browsing-to-asking-the-web-learns-to-take-action
+-->
+
+---
 name: Outro
 group: Closing
+ready: true
 layout: outro2
+customFeedbackUrl: https://api.inalia.app/f/48Olu6
 feedbackPlaceholder: false
+timing: 0.5
 ---
 
 
----
-name: Prompt API
-group: The building blocks
-layout: bottom-right-card
-positionClass: w-136
-img: ./assets/lighthouse-biarritz-unsplash.webp
----
 
-<div class="text-xl font-bold leading-relaxed text-neutral-950">
-  A browser API for prompting a built-in language model, with <span class="text-sky-700">inference running on the device</span>.
-</div>
+<!--
+Merci beaucoup ! J'espère que ça vous donne envie d'expérimenter, de rendre vos sites plus compréhensibles et d'explorer les actions qu'on pourrait déléguer à un agent.
+
+Je suis curieux de savoir comment vous voyez cette évolution, et ce que vous avez déjà essayé dans vos produits. Est-ce que vous avez des questions ?
+-->

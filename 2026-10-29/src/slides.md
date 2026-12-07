@@ -56,7 +56,7 @@ ready: true
 timing: 0.8
 layout: center-card
 img:
-  default: ./vite-background.png
+  default: ./assets/vite-background.png
 transition: slide-up
 ---
 
@@ -184,7 +184,7 @@ ready: true
 timing: 0.8
 layout: center-card
 img:
-  default: ./vite-background.png
+  default: ./assets/vite-background.png
 clicks: 5
 ---
 
@@ -254,7 +254,7 @@ timing: 0
 layout: center-card
 ready: true
 img:
-  default: ./vite-background.png
+  default: ./assets/vite-background.png
 clicks: 6
 ---
 
@@ -306,7 +306,7 @@ timing: 2
 layout: image
 img:
   brutalism: false
-  default: ./vite-background.png
+  default: ./assets/vite-background.png
 chooseNextSlide: true
 ---
 
@@ -2142,7 +2142,7 @@ timing: 0.7
 layout: image
 img:
   brutalism: false
-  default: ./vite-background.png
+  default: ./assets/vite-background.png
 chooseNextSlide: true
 ---
 

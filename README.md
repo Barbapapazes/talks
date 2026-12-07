@@ -6,7 +6,7 @@ Slides from my [talks](https://soubiran.dev/talks).
 
 ### 2026
 
-- `fr` [Le futur de la navigation web : website as a search bar](./2026-12-08) - Dev With AI Meetup #26
+- `fr` [Website as a search bar : le web apprend à agir](./2026-12-08) - Dev With AI Meetup #26
 - `fr` [La réactivité et les signaux : démystifions la magie du frontend](./2026-12-04) - DevFest Lyon 2026
 - `fr` [Au cœur d'une pipeline : démystifions Vite et ses plugins](./2026-10-29) - BDX I/O
 - `en` [A Component Library, Some Markdown, and a Deadline](./2026-09-29) - PragVue
@@ -64,7 +64,7 @@ Slides from my [talks](https://soubiran.dev/talks).
 <summary>Copy talks list as text</summary>
 
 ```
-2026-12-08 - Le futur de la navigation web : website as a search bar - Dev With AI Meetup #26 - Paris, France
+2026-12-08 - Website as a search bar : le web apprend à agir - Dev With AI Meetup #26 - Paris, France
 2026-12-04 - La réactivité et les signaux : démystifions la magie du frontend - DevFest Lyon 2026 - Lyon, France
 2026-10-29 - Au cœur d'une pipeline : démystifions Vite et ses plugins - BDX I/O - Talence, France
 2026-09-29 - A Component Library, Some Markdown, and a Deadline - PragVue - Prague, Czech Republic
@@ -116,7 +116,7 @@ Slides from my [talks](https://soubiran.dev/talks).
 <summary>Copy talks grouped by title as text</summary>
 
 ```
-Le futur de la navigation web : website as a search bar, Dev With AI Meetup #26 (2026-12-08)
+Website as a search bar : le web apprend à agir, Dev With AI Meetup #26 (2026-12-08)
 La réactivité et les signaux : démystifions la magie du frontend, DevFest Lyon 2026 (2026-12-04), Asynconf (2026-06-27), Touraine Tech (2026-02-12), DevFest Dijon (2025-12-05), DevFest Toulouse (2025-11-13), BDX I/O (2025-11-07), StrasbourgJS (2025-10-21), Paris TypeScript (2025-10-14), BreizhCamp (2025-06-25), MiXiT (2025-04-30), Devoxx France (2025-04-17)
 Au cœur d'une pipeline : démystifions Vite et ses plugins, BDX I/O (2026-10-29), Asynconf (2026-06-27), Voxxed Days Luxembourg (2026-06-18), DevLille (2026-06-12), Paris TypeScript (2026-06-09), Devoxx France (2026-04-23), MiXiT (2026-04-16), Takima (2026-04-13), L'Atelier (2026-04-09)
 A Component Library, Some Markdown, and a Deadline, PragVue (2026-09-29)
@@ -190,7 +190,6 @@ Unpoly pour reprendre le contrôle !, Devoxx France (2023-04-12)
 | Fluidifier l'expérience utilisateur | 1 | 0 | 0 | 1 | 0 |
 | Inertia: Un Anneau pour les gouverner tous | 3 | 1 | 2 | 0 | 0 |
 | La réactivité et les signaux : démystifions la magie du frontend | 11 | 3 | 8 | 0 | 0 |
-| Le futur de la navigation web : website as a search bar | 1 | 1 | 0 | 0 | 0 |
 | Le futur du développeur : IA, compétences et obsolescence | 1 | 1 | 0 | 0 | 0 |
 | Nuxt, NuxtHub et le full-stack | 1 | 0 | 0 | 1 | 0 |
 | Rester en mouvement dans un monde instable : l'agentivité comme levier | 1 | 1 | 0 | 0 | 0 |
@@ -198,6 +197,7 @@ Unpoly pour reprendre le contrôle !, Devoxx France (2023-04-12)
 | Unifié et Universel, le JavaScript avec UnJS | 1 | 0 | 0 | 1 | 0 |
 | Unpoly pour reprendre le contrôle ! | 1 | 0 | 0 | 0 | 1 |
 | Vous n'avez pas besoin de ces nouvelles API Node.js | 1 | 0 | 1 | 0 | 0 |
+| Website as a search bar : le web apprend à agir | 1 | 1 | 0 | 0 | 0 |
 | You've dreamed it? Create full-stack apps with Nuxt! | 1 | 0 | 0 | 1 | 0 |
 
 ### Talks with Recording

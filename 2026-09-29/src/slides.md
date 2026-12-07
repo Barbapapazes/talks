@@ -24,7 +24,7 @@ date: September 29, 2026
 name: Nuxt UI
 ready: true
 layout: bottom-left-card
-img: ./prague-2.jpeg
+img: ./assets/prague-2.jpeg
 ---
 
 <div class="flex flex-row items-center gap-2 text-4xl font-bold">
@@ -44,7 +44,7 @@ name: UI props - Powerful and flexible
 ready: true
 layout: center-card
 transition: slide-up
-img: ./prague-4.jpeg
+img: ./assets/prague-4.jpeg
 imgClass: object-bottom
 ---
 
@@ -87,7 +87,7 @@ imgClass: object-bottom
 name: Slots for everything - Fully customizable
 ready: true
 layout: center-card
-img: ./prague-6.jpeg
+img: ./assets/prague-6.jpeg
 imgClass: object-bottom
 ---
 
@@ -112,7 +112,7 @@ name: My go-to UI library
 ready: true
 layout: center-card
 clicks: 4
-img: ./prague-12.jpeg
+img: ./assets/prague-12.jpeg
 ---
 
 <ProgressiveList :items="[
@@ -125,7 +125,7 @@ img: ./prague-12.jpeg
 name: Nuxt Content
 ready: true
 layout: bottom-right-card
-img: ./prague-7.jpeg
+img: ./assets/prague-7.jpeg
 ---
 
 <div class="flex flex-row items-center gap-2 text-4xl font-bold">
@@ -144,7 +144,7 @@ layout: ai
 name: Comark
 ready: true
 layout: bottom-left-card
-img: ./prague-1.jpeg
+img: ./assets/prague-1.jpeg
 ---
 
 <div class="flex flex-row items-center gap-2 text-4xl font-bold">
@@ -155,7 +155,7 @@ img: ./prague-1.jpeg
 name: Comark Syntax
 ready: true
 layout: center-card
-img: ./prague-3.jpeg
+img: ./assets/prague-3.jpeg
 ---
 
 ```mdc
@@ -176,7 +176,7 @@ Try the :button[Live demo]{color="primary"}!
 name: Comark Usage
 ready: true
 layout: center-card
-img: ./prague-6.jpeg
+img: ./assets/prague-6.jpeg
 ---
 
 ```vue
@@ -225,7 +225,7 @@ name: Hackathon tips
 ready: true
 layout: center-card
 clicks: 5
-img: ./prague-13.jpeg
+img: ./assets/prague-13.jpeg
 imgClass: object-bottom
 ---
 
