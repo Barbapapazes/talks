@@ -1,0 +1,5 @@
+Follow a prompt through an LLM to understand how fixed, learned parameters produce changing representations and next-token predictions. The presentation locates those parameters in embeddings, attention projections, MLPs and the vocabulary projection, and distinguishes weights from activations and neurons. It also compares dense models with mixture-of-experts architectures, including their compute, memory and infrastructure trade-offs.
+
+Using “The capital of France is” as a running example, the talk explores causal attention, queries, keys and values, and successive Transformer layers. Prefill, token-by-token decoding and the KV cache explain how inference reuses context, why caching consumes memory and what contributes to response latency.
+
+Finally, logits and softmax connect the model's output to token selection. Illustrative comparisons show how temperature, top-k and top-p reshape or filter a probability distribution without changing the model's weights or guaranteeing factual accuracy.

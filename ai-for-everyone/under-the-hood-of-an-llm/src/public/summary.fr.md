@@ -1,0 +1,5 @@
+Que se passe-t-il entre un prompt et le prochain token produit par un LLM ? Cette présentation situe les paramètres appris dans les embeddings, les projections d'attention, les MLP et la projection vers le vocabulaire. Elle distingue les poids, qui restent fixes pendant l'inférence ordinaire, des activations qui dépendent de l'entrée, puis précise ce que représente un neurone. La comparaison entre modèles denses et mixture of experts éclaire les compromis en calcul, mémoire et infrastructure.
+
+L'exemple « The capital of France is » sert de fil conducteur pour explorer l'attention causale, les requêtes, clés et valeurs, puis l'enchaînement des couches du Transformer. Le prefill, le décodage token par token et le KV cache permettent de comprendre la réutilisation du contexte, son coût mémoire et les facteurs qui contribuent à la latence.
+
+Les logits et softmax conduisent enfin à la sélection du prochain token. Des distributions illustratives montrent comment la température, top-k et top-p modifient les probabilités ou filtrent les candidats, sans changer les poids du modèle ni garantir l'exactitude des réponses.
