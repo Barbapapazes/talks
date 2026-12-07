@@ -226,10 +226,8 @@ onUnmounted(() => {
             </article>
           </div>
         </main>
-
       </div>
     </template>
-
   </div>
 </template>
 

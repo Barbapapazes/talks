@@ -246,37 +246,37 @@ layout: full
 
 ```yaml
 - banner:
-  - link "Logo Dev With AI":
-    - /url: /
-    - img "Logo"
-    - text: Dev With AI
-  - navigation:
-    - link "Communauté":
-      - /url: /
-    - link "Slack":
-      - /url: /slack
-    - link "Meetups":
-      - /url: /meetups
-    - link "Lives":
-      - /url: /lives
-    - link "Conférence":
-      - /url: /conference
-    - link "Formations":
-      - /url: /formations
-  - link "Rejoindre le Slack":
-    - /url: https://join.slack.com/t/devwithai/shared_invite/zt-4bel62evm-TZDaovKdjOBIZDTR~w46xA
+    - link "Logo Dev With AI":
+        - /url: /
+        - img "Logo"
+        - text: Dev With AI
+    - navigation:
+        - link "Communauté":
+            - /url: /
+        - link "Slack":
+            - /url: /slack
+        - link "Meetups":
+            - /url: /meetups
+        - link "Lives":
+            - /url: /lives
+        - link "Conférence":
+            - /url: /conference
+        - link "Formations":
+            - /url: /formations
+    - link "Rejoindre le Slack":
+        - /url: https://join.slack.com/t/devwithai/shared_invite/zt-4bel62evm-TZDaovKdjOBIZDTR~w46xA
 - main:
-  - text: Slack, Meetups, Lives et Conférence
-  - heading "La communauté des développeurs à l'ère de l'IA." [level=1]
-  - paragraph: Slack, meetups en présentiel, lives LinkedIn et conférence annuelle pour les développeuses et les développeurs qui veulent maîtriser l'IA dans leur quotidien.
-  - link "Rejoindre le Slack":
-    - /url: https://join.slack.com/t/devwithai/shared_invite/zt-4bel62evm-TZDaovKdjOBIZDTR~w46xA
-    - text: Rejoindre le Slack
-    - img
-  - link "Voir les événements":
-    - /url: "#events"
-    - text: Voir les événements
-    - img
+    - text: Slack, Meetups, Lives et Conférence
+    - heading "La communauté des développeurs à l'ère de l'IA." [level=1]
+    - paragraph: Slack, meetups en présentiel, lives LinkedIn et conférence annuelle pour les développeuses et les développeurs qui veulent maîtriser l'IA dans leur quotidien.
+    - link "Rejoindre le Slack":
+        - /url: https://join.slack.com/t/devwithai/shared_invite/zt-4bel62evm-TZDaovKdjOBIZDTR~w46xA
+        - text: Rejoindre le Slack
+        - img
+    - link "Voir les événements":
+        - /url: '#events'
+        - text: Voir les événements
+        - img
 ```
 
 </div>
