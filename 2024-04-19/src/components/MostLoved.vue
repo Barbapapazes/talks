@@ -17,10 +17,10 @@ const items = computed(() => {
 </script>
 
 <template>
-  <div ref="parent" flex="~ row wrap items-center justify-center gap-4">
+  <div ref="parent" flex="~ row wrap gap-4 justify-center items-center">
     <div v-for="item in items" :key="item.count" flex="~ col items-center" gap-1>
       <img :src="`https://unjs.io/assets/logos/${item.label}.svg`" h-6 w-6>
-      <div flex="~ row" gap-1 text="gray-400 xs">
+      <div flex="~ row" gap-1 text="xs gray-400">
         <span>{{ item.label }}</span>
         <span>({{ item.count }})</span>
       </div>
