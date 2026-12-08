@@ -1,0 +1,28 @@
+/* Recording-only typography. Do not replace content, responses, or tool behavior. */
+html {
+  font-size: 24px !important;
+}
+
+main p,
+main li,
+main [role='textbox'],
+main button,
+main input,
+[role='dialog'] p,
+[role='dialog'] button {
+  font-size: 24px !important;
+  line-height: 1.55 !important;
+}
+
+main h1 {
+  font-size: 40px !important;
+}
+
+main h2 {
+  font-size: 30px !important;
+}
+
+main dd,
+main dt {
+  font-size: 20px !important;
+}

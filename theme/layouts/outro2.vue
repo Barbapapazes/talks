@@ -4,6 +4,7 @@ import { computed } from 'vue'
 import outroBackground from '../assets/outro-background.webp'
 import inaliaFavicon from '../assets/projects/inalia.svg'
 import mnemorioFavicon from '../assets/projects/mnemorio.png'
+import oniraloFavicon from '../assets/projects/oniralo.svg'
 import AdditionalContent from '../components/AdditionalContent.vue'
 import BackgroundImage from '../components/BackgroundImage.vue'
 import Card from '../components/Card.vue'
@@ -51,6 +52,10 @@ const followLinks = socials
             <a href="https://mnemorio.app" target="_blank" rel="noopener noreferrer" class="project-badge !border-0">
               <img :src="mnemorioFavicon" alt="" class="size-5">
               Mnemorio
+            </a>
+            <a href="https://oniralo.app/" target="_blank" rel="noopener noreferrer" class="project-badge !border-0">
+              <img :src="oniraloFavicon" alt="" class="size-5">
+              Oniralo
             </a>
           </div>
         </div>

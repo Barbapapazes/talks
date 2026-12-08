@@ -97,7 +97,6 @@ const actions = ['Search', 'Navigate', 'Modify state']
       <span class="link-label remote-inference-label">Inference</span>
       <template v-if="webMcp">
         <span class="link-label page-label">Page state</span>
-        <span class="link-label bridge-label">Browser bridge</span>
         <span class="link-label result-label">Tool calls / results</span>
       </template>
       <template v-else>
@@ -142,9 +141,7 @@ const actions = ['Search', 'Navigate', 'Modify state']
 .tool-label { left: 672px; top: 277px; }
 .sync-label { left: 425px; top: 328px; transform: translateX(-50%); }
 .page-label { left: 214px; top: 277px; }
-.bridge-label, .result-label { left: 550px; transform: translateX(-50%); }
-.bridge-label { top: 327px; --at-apply: text-sky-700 dark:text-sky-300; }
-.result-label { top: 362px; }
+.result-label { left: 550px; top: 362px; transform: translateX(-50%); }
 .local .browser-boundary { width: 868px; }
 .local .intent-node { left: 269px; }
 .local .model-node { left: 32px; top: 164px; height: 92px; --at-apply: border-teal-200 bg-teal-50 dark:border-teal-800 dark:bg-teal-950/30; }

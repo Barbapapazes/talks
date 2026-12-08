@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import outroBackground from '../assets/outro-background.webp'
 import inaliaFavicon from '../assets/projects/inalia.svg'
 import mnemorioFavicon from '../assets/projects/mnemorio.png'
+import oniraloFavicon from '../assets/projects/oniralo.svg'
 import AdditionalContent from '../components/AdditionalContent.vue'
 import BackgroundImage from '../components/BackgroundImage.vue'
 import Card from '../components/Card.vue'
@@ -63,6 +64,9 @@ describe('outro2', () => {
     expect(wrapper.get('a[href="https://inalia.app"] img').attributes('src')).toBe(inaliaFavicon)
     expect(wrapper.get('a[href="https://mnemorio.app"]').text()).toContain('Mnemorio')
     expect(wrapper.get('a[href="https://mnemorio.app"] img').attributes('src')).toBe(mnemorioFavicon)
+    expect(wrapper.get('a[href="https://oniralo.app/"]').text()).toContain('Oniralo')
+    expect(wrapper.get('a[href="https://oniralo.app/"] img').attributes('src')).toBe(oniraloFavicon)
+    expect(wrapper.findAll('.project-badge').map(link => link.text())).toEqual(['Inalia', 'Mnemorio', 'Oniralo'])
     expect(wrapper.get('a[href="https://soubiran.dev"]').text()).toContain('soubiran.dev')
     expect(wrapper.get('a[href="https://github.com/barbapapazes"]').text()).toBe('@barbapapazes')
     expect(wrapper.get('a[href="https://linkedin.com/in/esteban25"]').text()).toBe('@esteban25')

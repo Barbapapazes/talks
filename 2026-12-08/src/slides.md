@@ -125,6 +125,32 @@ Le point commun, c'est qu'on exprime une intention plutôt qu'une suite de geste
 -->
 
 ---
+name: 'MCP: from browsing to asking'
+group: From browsing to asking
+ready: true
+layout: full
+timing: 1.7
+---
+
+<h2 class="sr-only">Ask a website from ChatGPT</h2>
+
+<ChatGPTDemo />
+
+<!--
+Voilà un exemple concret, enregistré dans ChatGPT avec le plugin public de mon site. Les temps morts ont été raccourcis, mais les demandes et les réponses sont réelles.
+
+Je commence par installer le plugin et confirmer la connexion. Il expose les contenus publics de mon site à travers un serveur MCP distant, en lecture seule.
+
+Première demande : retrouve deux articles en anglais sur les agents qui changent notre manière d'utiliser le web. ChatGPT me renvoie les titres, les liens et une idée à retenir pour chacun.
+
+Deuxième demande : retrouve la page de ce talk, avec sa date, son lien et le rapport avec les articles.
+
+Je n'ai pas ouvert mon site, parcouru le blog, puis cherché dans la liste des conférences. J'ai décrit ce que je voulais retrouver. L'assistant utilise les capacités exposées par le site et me présente les résultats.
+
+Ce n'est pas encore WebMCP, ni un modèle local. C'est un assistant externe avec un MCP distant. Mais on voit déjà le changement d'interaction : demander plutôt que naviguer.
+-->
+
+---
 name: A remote agentic loop
 group: From browsing to asking
 layout: center
