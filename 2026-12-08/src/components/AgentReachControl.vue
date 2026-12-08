@@ -43,7 +43,6 @@ const placements = [
         </div>
       </DiagramPanel>
     </div>
-
   </div>
 </template>
 
