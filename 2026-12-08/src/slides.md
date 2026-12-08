@@ -730,16 +730,43 @@ https://developers.cloudflare.com/browser-run/features/webmcp/
 -->
 
 ---
-name: 'WebMCP: live demo'
+name: 'WebMCP: browser agent demo'
 group: Giving agents actions
-ready: false
-layout: center
-timing: 0
+ready: true
+layout: full
+timing: 1.4
 ---
 
-<h2 class="text-4xl font-semibold">WebMCP in action</h2>
+<script setup>
+import webMcpDemoVideo from './assets/webmcp-demo.mp4'
+import webMcpDemoPoster from './assets/webmcp-demo-poster.webp'
+</script>
 
-<p class="text-xl opacity-60">code.soubiran.dev · Model Context Tool Inspector</p>
+<h2 class="sr-only">A browser agent using WebMCP</h2>
+
+<SlidevVideo
+  autoplay
+  autoreset="slide"
+  controls
+  muted
+  playsinline
+  :poster="webMcpDemoPoster"
+  class="h-full w-full bg-black object-contain"
+>
+  <source :src="webMcpDemoVideo" type="video/mp4">
+</SlidevVideo>
+
+<!--
+Voilà une première démonstration enregistrée sur code.soubiran.dev, dans le navigateur intégré à l'application ChatGPT. Les temps d'attente et de préparation ont été raccourcis au montage.
+
+Je commence par demander à l'agent de découvrir les outils WebMCP de la page, sans rien modifier. Il trouve set_code, set_code_options et capture_code.
+
+Ensuite, je lui demande de remplacer le code, de choisir TypeScript, de passer le dégradé en bleu et d'ajouter un titre. Regardez : la page change à droite, sans que je manipule ses contrôles.
+
+Enfin, l'agent appelle capture_code pour déclencher le téléchargement du PNG. Il utilise les actions exposées par la page, pas une reconstruction du parcours à coups de clics.
+
+Ici, c'est bien l'assistant externe qui pilote la page. Ce n'est pas encore la démonstration du modèle local : on verra cette autre architecture après la Prompt API.
+-->
 
 ---
 name: 'Recap: give agents eyes and actions'
