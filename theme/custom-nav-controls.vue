@@ -3,9 +3,7 @@ import { computed } from 'vue'
 import { useTheme } from './composables/useTheme'
 
 const {
-  activeTheme,
   isThemeSelectionBlocked,
-  syncThemeDocument,
   toggleThemeSelectionBlock,
 } = useTheme()
 
@@ -19,7 +17,6 @@ const title = computed(() => {
 
 function onClick() {
   toggleThemeSelectionBlock()
-  syncThemeDocument(activeTheme.value)
 }
 </script>
 

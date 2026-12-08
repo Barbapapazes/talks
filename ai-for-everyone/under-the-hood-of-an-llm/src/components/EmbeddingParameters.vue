@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useSlideContext } from '@slidev/client'
-import TokenChip from '@theme/components/ai/TokenChip.vue'
-import DiagramPanel from '@theme/components/DiagramPanel.vue'
+import TokenChip from 'slidev-theme-personal/components/ai/TokenChip.vue'
+import DiagramPanel from 'slidev-theme-personal/components/DiagramPanel.vue'
 
 const { $clicks } = useSlideContext()
 const values = [0.2, -0.7, 0.4, 0.8, -0.3, 0.6]

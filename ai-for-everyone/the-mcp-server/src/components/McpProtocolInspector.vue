@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import InspectRpc from '../../../../theme/components/Inspect/InspectRpc.vue'
+import InspectRpc from 'slidev-theme-personal/components/Inspect/InspectRpc.vue'
 import { mcpExchanges } from '../data/mcp-exchanges'
 
 defineProps<{

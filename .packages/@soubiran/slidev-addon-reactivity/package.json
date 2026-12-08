@@ -1,0 +1,26 @@
+{
+  "name": "@soubiran/slidev-addon-reactivity",
+  "type": "module",
+  "private": true,
+  "slidev": {
+    "addons": ["slidev-addon-graph"]
+  },
+  "exports": {
+    "./*": "./*"
+  },
+  "scripts": {
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@slidev/client": "catalog:slidev",
+    "slidev-addon-graph": "catalog:slidev",
+    "slidev-theme-personal": "workspace:*",
+    "vue": "catalog:test"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "catalog:build",
+    "@vue/test-utils": "catalog:test",
+    "happy-dom": "catalog:test",
+    "vitest": "catalog:test"
+  }
+}

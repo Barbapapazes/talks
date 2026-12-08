@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Markdown } from '@comark/vue'
-import ChatAnimation from '../../../theme/components/Chat/ChatAnimation.vue'
+import ChatAnimation from 'slidev-theme-personal/components/Chat/ChatAnimation.vue'
 import { mapFrames, weatherFrames } from './weather-demo-content'
 import WeatherCard from './WeatherCard.vue'
 import WeatherMap from './WeatherMap.vue'

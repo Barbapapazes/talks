@@ -35,20 +35,7 @@ function resolveAutoFireClicks(value: unknown) {
   if (typeof value === 'number' && Number.isFinite(value) && value >= 1)
     return Math.floor(value)
 
-  if (typeof value !== 'string')
-    return null
-
-  const normalizedValue = value.trim()
-
-  if (!normalizedValue)
-    return null
-
-  const parsedValue = Number(normalizedValue)
-
-  if (!Number.isFinite(parsedValue) || parsedValue < 1)
-    return null
-
-  return Math.floor(parsedValue)
+  return null
 }
 
 function getCleanupDelayMs(ticks: number) {

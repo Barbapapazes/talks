@@ -135,7 +135,7 @@ img: ./assets/prague-7.jpeg
 ---
 name: AI-generated UI
 ready: true
-layout: ai
+layout: full
 ---
 
 <WeatherWithComark />
@@ -202,8 +202,9 @@ ready: true
 layout: recap
 ---
 
+<h1 v-click class="mx-auto mb-8 w-full max-w-5xl px-6 text-3xl font-semibold tracking-tight text-balance text-white">What to remember</h1>
+
 <RecapList
-  title="What to remember"
   :items="[
     {
       title: 'Rely on a component library',
@@ -230,10 +231,10 @@ imgClass: object-bottom
 ---
 
 <ProgressiveList :items="[
-  'Raise the bar to explore new horizons',
-  'Prepare the field for AI',
-  'Vibe code as much as you can',
-  'Expect things to break',
+  { label: 'Raise the bar to explore new horizons' },
+  { label: 'Prepare the field for AI' },
+  { label: 'Vibe code as much as you can' },
+  { label: 'Expect things to break' },
 ]" />
 
 <!--
@@ -273,6 +274,6 @@ Unique opportunity to build, to try, to fail, and, more importantly, to learn
 ---
 name: Outro
 ready: true
-layout: outro2
+layout: outro
 feedback: false
 ---

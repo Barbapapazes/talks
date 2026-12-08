@@ -382,30 +382,6 @@ layout: outro
 feedback: false
 ---
 
-<h1 class="text-4xl font-serif">
-  Looking for more?
-</h1>
-
-<ul class="op-80">
-  <li>
-    Check out Inertia website <a href="https://inertiajs.com/" target="_blank">inertiajs.com</a>
-  </li>
-  <li>
-    Explore the <a href="https://inertiajs.com/demo-application" target="_blank">demo application</a>.
-  </li>
-    <li>
-    Learn more about <a href="https://inertiajs.com/the-protocol" target="_blank">the protocol</a>.
-  </li>
-  <li>
-    Join the community on <a href="https://discord.gg/inertiajs"  target="_blank">Discord</a>.
-  </li>
-</ul>
-
-<!--
-Je crois qu'il y a deux manières de terminer ce talk.
-
-Une traditionnelle et une alternative. Commençons par l'alternative.
--->
 
 ---
 name: Alternative Ending
@@ -413,58 +389,8 @@ layout: outro
 feedback: false
 ---
 
-<h1 class="text-4xl font-serif">
-  Alternative Ending
-</h1>
-
-<ul class="op-80">
-  <li>
-    Context is key
-  </li>
-  <li>
-    Failure is part of the process
-  </li>
-  <li>
-    Try, fail, learn, iterate
-  </li>
-</ul>
-
-<!--
-Inertia n'est pas magique et ne résoudra pas tous vos problèmes. Mais appliqué dans le bon context, ça peut devenir votre meilleur allié.
-
-Ensuite, avec un outil comme Inertia, tu délivres plus, tu accélères et donc inévitablement, tu échoues plus. Mais c'est ok.
--->
 
 ---
 name: Outro
 layout: outro
 ---
-
-<h1 class="text-4xl font-serif">
-  Looking for more?
-</h1>
-
-<ul class="op-80">
-  <li>
-    Check out Inertia website <a href="https://inertiajs.com/" target="_blank">inertiajs.com</a>
-  </li>
-  <li>
-    Explore the <a href="https://inertiajs.com/demo-application" target="_blank">demo application</a>.
-  </li>
-    <li>
-    Learn more about <a href="https://inertiajs.com/the-protocol" target="_blank">the protocol</a>.
-  </li>
-  <li>
-    Join the community on <a href="https://discord.gg/inertiajs"  target="_blank">Discord</a>.
-  </li>
-</ul>
-
-<!--
-Ce que vous venez de découvrir, ce n'est qu'un aperçu de tout ce qu'il est possible de faire avec Inertia. Je vous invite à aller lire la documentation et à explorer l'application de démonstration pour avoir une vision plus réaliste.
-
-Honnêtement, donnez-lui une chance, vous ne le regretterez pas.
-
-Merci à tous !
-
-C'était Estéban. Et pour laisser un feedback, c'est juste là.
--->

@@ -332,8 +332,9 @@ layout: recap
 timing: 0.1
 ---
 
+<h1 v-click class="mx-auto mb-8 w-full max-w-5xl px-6 text-3xl font-semibold tracking-tight text-balance text-white">What to remember</h1>
+
 <RecapList
-  title="What to remember"
   :items="[
     {
       title: 'An agent chooses actions toward a goal',
@@ -365,7 +366,7 @@ On l'a vu avec le code : on peut suivre le travail dans une conversation, ou con
 ---
 name: Thank you
 group: Closing
-layout: outro2
+layout: outro
 customFeedbackUrl: https://api.inalia.app/f/8cR0I7
 additionalContentUrl: https://beta.soubiran.dev/newsletter
 additionalContentLabel: Get the next episodes

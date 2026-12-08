@@ -258,8 +258,9 @@ clicks: 4
 timing: 0.9
 ---
 
+<h1 v-click class="mx-auto mb-8 w-full max-w-5xl px-6 text-3xl font-semibold tracking-tight text-balance text-white">From browsing to asking</h1>
+
 <RecapList
-  title="From browsing to asking"
   :items='[
     {
       title: "Express an intent",
@@ -777,8 +778,9 @@ clicks: 4
 timing: 1.9
 ---
 
+<h1 v-click class="mx-auto mb-8 w-full max-w-5xl px-6 text-3xl font-semibold tracking-tight text-balance text-white">Give agents eyes — and actions</h1>
+
 <RecapList
-  title="Give agents eyes — and actions"
   :items='[
     {
       title: "Make the page understandable",
@@ -1054,8 +1056,9 @@ clicks: 4
 timing: 2
 ---
 
+<h1 v-click class="mx-auto mb-8 w-full max-w-5xl px-6 text-3xl font-semibold tracking-tight text-balance text-white">What to keep in mind</h1>
+
 <RecapList
-  title="What to keep in mind"
   :items='[
     {
       title: "The web is learning to act",
@@ -1094,7 +1097,7 @@ https://beta.soubiran.dev/posts/from-browsing-to-asking-the-web-learns-to-take-a
 name: Outro
 group: Closing
 ready: true
-layout: outro2
+layout: outro
 customFeedbackUrl: https://api.inalia.app/f/48Olu6
 feedbackPlaceholder: false
 timing: 0.5

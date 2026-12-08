@@ -174,11 +174,3 @@ La réalité, c'est que la fidélité paie en programmation.
 name: Restez focus
 layout: outro
 ---
-
-# Restez focus
-
-<v-click>
-
-Tout en restant curieux
-
-</v-click>

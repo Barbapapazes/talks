@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import ChatAnimation from '@theme/components/Chat/ChatAnimation.vue'
+import ChatAnimation from 'slidev-theme-personal/components/Chat/ChatAnimation.vue'
 
 function frames(text: string) {
   const words = text.split(' ')

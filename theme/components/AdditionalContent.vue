@@ -12,7 +12,7 @@ const url = computed(() => props.url ?? $frontmatter.additionalContentUrl)
 <template>
   <div v-if="url" class="flex justify-center items-center flex-col space-y-2">
     <div>
-      {{ label ?? '🎁 Contenu additionnel 🎁' }}
+      {{ label ?? 'Additional content' }}
     </div>
 
     <div

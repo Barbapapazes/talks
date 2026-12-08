@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import Card from '@theme/components/Card.vue'
-import CardDescription from '@theme/components/CardDescription.vue'
-import CardTitle from '@theme/components/CardTitle.vue'
+import Card from 'slidev-theme-personal/components/Card.vue'
+import CardDescription from 'slidev-theme-personal/components/CardDescription.vue'
+import CardTitle from 'slidev-theme-personal/components/CardTitle.vue'
 import { protocolVersion } from '../data/mcp-protocol'
 
 const capabilities = [

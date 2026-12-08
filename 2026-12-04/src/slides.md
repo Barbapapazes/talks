@@ -12,8 +12,8 @@ codeCopy: false
 transition: fade-out
 theme: slidev-theme-personal
 addons:
+  - "@soubiran/slidev-addon-reactivity"
   - slidev-addon-inalia
-  - slidev-addon-graph
 title: "Reactivity and signals: demystifying frontend magic"
 titleTemplate: '%s - Estéban Soubiran'
 author: Estéban Soubiran
@@ -52,7 +52,7 @@ Et en faite, vous l'avez tous déjà vue et manipulée...[click]...avec Excel.
 
 ---
 name: The spreadsheet
-layout: center-top-card
+layout: top-center-card
 transition: slide-up
 img: https://images.unsplash.com/photo-1533090161767-e6ffed986c88?q=80&w=3538&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
 imgClass: object-bottom
@@ -116,8 +116,9 @@ layout: recap
 ready: true
 ---
 
+<h1 v-click class="mx-auto mb-8 w-full max-w-5xl px-6 text-3xl font-semibold tracking-tight text-balance text-white">What to keep in mind</h1>
+
 <RecapList
-  title="What to keep in mind"
   :items="[
     {
       title: 'UI = fn(state)',
@@ -291,8 +292,9 @@ layout: recap
 ready: true
 ---
 
+<h1 v-click class="mx-auto mb-8 w-full max-w-5xl px-6 text-3xl font-semibold tracking-tight text-balance text-white">What to keep in mind</h1>
+
 <RecapList
-  title="What to keep in mind"
   :items="[
     {
       title: 'Directed graphs describe relationships',
@@ -555,10 +557,10 @@ ready: true
 ---
 
 <ProgressiveList :items="[
-  'Glitches',
-  'Cyclic dependencies',
-  'Interaction with mutable state',
-  'Dynamic dependencies',
+  { label: 'Glitches' },
+  { label: 'Cyclic dependencies' },
+  { label: 'Interaction with mutable state' },
+  { label: 'Dynamic dependencies' },
 ]" />
 
 <!--
@@ -579,8 +581,9 @@ layout: recap
 ready: true
 ---
 
+<h1 v-click class="mx-auto mb-8 w-full max-w-5xl px-6 text-3xl font-semibold tracking-tight text-balance text-white">What to keep in mind</h1>
+
 <RecapList
-  title="What to keep in mind"
   :items="[
     {
       title: 'Execution sets the active subscriber',
@@ -754,8 +757,9 @@ layout: recap
 ready: true
 ---
 
+<h1 v-click class="mx-auto mb-8 w-full max-w-5xl px-6 text-3xl font-semibold tracking-tight text-balance text-white">What to keep in mind</h1>
+
 <RecapList
-  title="What to keep in mind"
   :items="[
     {
       title: 'UI = fn(state)',
@@ -786,7 +790,7 @@ C'est ce que je voudrais que vous gardiez de cette présentation. Derrière la m
 
 ---
 name: Outro
-layout: outro2
+layout: outro
 ready: true
 feedbackPlaceholder: false
 customFeedbackUrl: https://api.inalia.app/f/oqlrKd

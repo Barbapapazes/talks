@@ -1,9 +1,13 @@
 <script lang="ts" setup>
 import { useNav } from '@slidev/client'
-import { computed } from 'vue'
+import { computed, watch } from 'vue'
+import { useTheme } from './composables/useTheme'
 
-const { currentSlideRoute } = useNav()
-const frontmatter = computed(() => (currentSlideRoute.value.meta.slide as { frontmatter: any }).frontmatter)
+const { currentFrontmatter: frontmatter } = useNav()
+const { activeTheme, syncThemeDocument } = useTheme()
+
+watch(activeTheme, () => syncThemeDocument(), { immediate: true })
+
 const isReady = computed(() => frontmatter.value.ready === true)
 const group = computed(() => frontmatter.value.group)
 const name = computed(() => frontmatter.value.name)

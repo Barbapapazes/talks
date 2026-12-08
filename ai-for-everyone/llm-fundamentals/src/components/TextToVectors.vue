@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { useSlideContext } from '@slidev/client'
-import TokenChip from '@theme/components/ai/TokenChip.vue'
-import DiagramPanel from '@theme/components/DiagramPanel.vue'
+import TokenChip from 'slidev-theme-personal/components/ai/TokenChip.vue'
+import DiagramPanel from 'slidev-theme-personal/components/DiagramPanel.vue'
 import { computed } from 'vue'
 import { formatEmbedding, inputTokens, sentence } from '../data/language-model-example'
 

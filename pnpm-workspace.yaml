@@ -96,7 +96,6 @@ catalogs:
     '@vueuse/shared': ^14.3.0
     alien-signals: ^3.2.1
     cobe: ^2.0.1
-    fireworks-js: ^2.10.8
     leaflet: ^1.9.4
     mermaid: ^11.16.0
     reka-ui: ^2.9.7

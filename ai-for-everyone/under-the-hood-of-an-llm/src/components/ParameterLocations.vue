@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import Card from '@theme/components/Card.vue'
+import Card from 'slidev-theme-personal/components/Card.vue'
 
 const locations = [
   'Embeddings',

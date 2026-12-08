@@ -1,4 +1,4 @@
-import type { RpcExchange } from '../../../../theme/types/inspect'
+import type { RpcExchange } from 'slidev-theme-personal/types/inspect'
 import { buildReviewMessage, defaultReviewArguments, reviewPullRequestPrompt } from './mcp-prompts'
 import { mcpRequest, mcpResult } from './mcp-protocol'
 import { mcpResources } from './mcp-resources'

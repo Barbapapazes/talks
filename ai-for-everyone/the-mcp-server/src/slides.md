@@ -37,7 +37,7 @@ name: A conversation without tools
 group: The limits of text
 ready: true
 timing: 1.1
-layout: ai
+layout: full
 ---
 
 <McpConversationDemo />
@@ -79,7 +79,7 @@ name: A conversation with a tool
 group: Tool calling
 ready: true
 timing: 0.3
-layout: ai
+layout: full
 ---
 
 <McpToolConversationDemo />
@@ -239,7 +239,7 @@ name: Resources provide context
 group: Beyond tools
 ready: true
 timing: 1.2
-layout: ai
+layout: full
 ---
 
 <McpResourceDemo />
@@ -282,7 +282,7 @@ name: Prompts provide reusable messages
 group: Beyond tools
 ready: true
 timing: 1.1
-layout: ai
+layout: full
 ---
 
 <McpPromptDemo />
@@ -343,8 +343,9 @@ timing: 0.1
 layout: recap
 ---
 
+<h1 v-click class="mx-auto mb-8 w-full max-w-5xl px-6 text-3xl font-semibold tracking-tight text-balance text-white">What to remember</h1>
+
 <RecapList
-  title="What to remember"
   :items="[
     {
       title: 'The model asks. Code executes.',
@@ -372,7 +373,7 @@ name: Thank you
 group: Closing
 ready: true
 timing: 0.4
-layout: outro2
+layout: outro
 additionalContentLabel: Get the next episodes
 additionalContentUrl: 'https://beta.soubiran.dev/newsletter'
 customFeedbackUrl: 'https://api.inalia.app/f/QDA48c'

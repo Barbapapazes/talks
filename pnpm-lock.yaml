@@ -214,9 +214,6 @@ catalogs:
     cobe:
       specifier: ^2.0.1
       version: 2.0.1
-    fireworks-js:
-      specifier: ^2.10.8
-      version: 2.10.8
     leaflet:
       specifier: ^1.9.4
       version: 1.9.4
@@ -373,6 +370,119 @@ importers:
       zod:
         specifier: catalog:scripts
         version: 3.25.76
+
+  .packages/@soubiran/slidev-addon-reactivity:
+    dependencies:
+      '@slidev/client':
+        specifier: catalog:slidev
+        version: 52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.3.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(lightningcss@1.33.0)(oxc-parser@0.137.0)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(vite@8.3.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
+      slidev-addon-graph:
+        specifier: catalog:slidev
+        version: 1.0.0(patch_hash=7b1835a607e00a8e66d3af77e0761debd030570abcf4f674389ccd6789988ce7)(@egjs/hammerjs@2.0.17)(@slidev/client@52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.3.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(lightningcss@1.33.0)(oxc-parser@0.137.0)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(vite@8.3.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(component-emitter@2.0.0)(keycharm@0.4.0)(uuid@14.0.1)(vite@8.3.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(vue@3.6.0-beta.17(typescript@6.0.3))
+      slidev-theme-personal:
+        specifier: workspace:*
+        version: link:../../../theme
+      vue:
+        specifier: catalog:test
+        version: 3.6.0-beta.17(typescript@6.0.3)
+    devDependencies:
+      '@vitejs/plugin-vue':
+        specifier: catalog:build
+        version: 6.0.7(vite@8.3.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(vue@3.6.0-beta.17(typescript@6.0.3))
+      '@vue/test-utils':
+        specifier: catalog:test
+        version: 2.4.11(@vue/compiler-dom@3.6.0-beta.17)(@vue/server-renderer@3.5.42)(vue@3.6.0-beta.17(typescript@6.0.3))
+      happy-dom:
+        specifier: catalog:test
+        version: 20.10.6
+      vitest:
+        specifier: catalog:test
+        version: 4.1.9(@types/node@26.0.1)(happy-dom@20.10.6)(vite@8.3.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
+
+  .packages/@soubiran/slidev-addon-vite:
+    dependencies:
+      '@dagrejs/dagre':
+        specifier: catalog:ui
+        version: 3.0.0
+      '@shikijs/langs':
+        specifier: catalog:ui
+        version: 4.3.0
+      '@shikijs/themes':
+        specifier: catalog:ui
+        version: 4.3.0
+      '@shikijs/transformers':
+        specifier: catalog:ui
+        version: 4.3.0
+      '@slidev/client':
+        specifier: catalog:slidev
+        version: 52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(lightningcss@1.33.0)(oxc-parser@0.137.0)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
+      '@tsparticles/engine':
+        specifier: catalog:ui
+        version: 4.3.0
+      '@tsparticles/plugin-emitters':
+        specifier: catalog:ui
+        version: 4.3.0(@tsparticles/engine@4.3.0)(@tsparticles/plugin-interactivity@4.3.0(@tsparticles/engine@4.3.0))
+      '@tsparticles/slim':
+        specifier: catalog:ui
+        version: 4.3.0
+      '@unovis/ts':
+        specifier: catalog:ui
+        version: 1.4.3-beta.0
+      '@unovis/vue':
+        specifier: catalog:ui
+        version: 1.4.3-beta.0(@unovis/ts@1.4.3-beta.0)(vue@3.6.0-beta.17(typescript@6.0.3))
+      '@vue-flow/background':
+        specifier: catalog:ui
+        version: 1.3.2(@vue-flow/core@1.48.2(vue@3.6.0-beta.17(typescript@6.0.3)))(vue@3.6.0-beta.17(typescript@6.0.3))
+      '@vue-flow/core':
+        specifier: catalog:ui
+        version: 1.48.2(vue@3.6.0-beta.17(typescript@6.0.3))
+      '@vueuse/core':
+        specifier: catalog:ui
+        version: 14.3.0(vue@3.6.0-beta.17(typescript@6.0.3))
+      reka-ui:
+        specifier: catalog:ui
+        version: 2.10.1(vue@3.6.0-beta.17(typescript@6.0.3))
+      shiki:
+        specifier: catalog:ui
+        version: 4.3.0
+      slidev-theme-personal:
+        specifier: workspace:*
+        version: link:../../../theme
+      tailwind-variants:
+        specifier: catalog:ui
+        version: 3.2.2(tailwind-merge@3.6.0)(tailwindcss@4.3.1)
+      vite:
+        specifier: catalog:build
+        version: 8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)
+      vite-plugin-info:
+        specifier: catalog:vite-talk
+        version: 0.4.1(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
+      vite-plugin-inspect:
+        specifier: catalog:vite-talk
+        version: 11.3.3(@nuxt/kit@3.21.8)(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
+      vue:
+        specifier: catalog:test
+        version: 3.6.0-beta.17(typescript@6.0.3)
+    devDependencies:
+      '@types/node':
+        specifier: catalog:build
+        version: 25.9.4
+      '@vitejs/plugin-vue':
+        specifier: catalog:build
+        version: 6.0.7(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(vue@3.6.0-beta.17(typescript@6.0.3))
+      '@vue/test-utils':
+        specifier: catalog:test
+        version: 2.4.11(@vue/compiler-dom@3.6.0-beta.17)(@vue/server-renderer@3.5.42)(vue@3.6.0-beta.17(typescript@6.0.3))
+      happy-dom:
+        specifier: catalog:test
+        version: 20.10.6
+      typescript:
+        specifier: catalog:build
+        version: 6.0.3
+      vitest:
+        specifier: catalog:test
+        version: 4.1.9(@types/node@25.9.4)(happy-dom@20.10.6)(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
 
   .packages/@soubiran/talks:
     dependencies:
@@ -602,22 +712,22 @@ importers:
 
   2025-04-17/src:
     dependencies:
+      '@soubiran/slidev-addon-reactivity':
+        specifier: workspace:*
+        version: link:../../.packages/@soubiran/slidev-addon-reactivity
       reka-ui:
         specifier: catalog:ui
         version: 2.10.1(vue@3.6.0-beta.17(typescript@6.0.3))
-      slidev-addon-graph:
-        specifier: catalog:slidev
-        version: 1.0.0(patch_hash=7b1835a607e00a8e66d3af77e0761debd030570abcf4f674389ccd6789988ce7)(@egjs/hammerjs@2.0.17)(@slidev/client@52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(lightningcss@1.33.0)(oxc-parser@0.137.0)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(component-emitter@2.0.0)(keycharm@0.4.0)(uuid@14.0.1)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(vue@3.6.0-beta.17(typescript@6.0.3))
       slidev-addon-inalia:
         specifier: catalog:slidev
-        version: 0.2.11(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(lightningcss@1.33.0)(markdown-it@14.3.2)(oxc-parser@0.137.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(tailwindcss@4.3.1)(terser@5.51.2)(typescript@6.0.3)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
+        version: 0.2.11(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(markdown-it@14.3.2)(oxc-parser@0.131.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(tailwindcss@4.3.1)(terser@5.51.2)(typescript@6.0.3)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
       slidev-theme-personal:
         specifier: workspace:*
         version: link:../../theme
     devDependencies:
       '@slidev/cli':
         specifier: catalog:build
-        version: 52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(lightningcss@1.33.0)(markdown-it@14.3.2)(oxc-parser@0.137.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(terser@5.51.2)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))
+        version: 52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@nuxt/kit@3.21.8)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(markdown-it@14.3.2)(oxc-parser@0.131.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(terser@5.51.2)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))
       alien-signals:
         specifier: catalog:ui
         version: 3.2.1
@@ -665,22 +775,22 @@ importers:
 
   2025-04-30/src:
     dependencies:
+      '@soubiran/slidev-addon-reactivity':
+        specifier: workspace:*
+        version: link:../../.packages/@soubiran/slidev-addon-reactivity
       reka-ui:
         specifier: catalog:ui
         version: 2.10.1(vue@3.6.0-beta.17(typescript@6.0.3))
-      slidev-addon-graph:
-        specifier: catalog:slidev
-        version: 1.0.0(patch_hash=7b1835a607e00a8e66d3af77e0761debd030570abcf4f674389ccd6789988ce7)(@egjs/hammerjs@2.0.17)(@slidev/client@52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(lightningcss@1.33.0)(oxc-parser@0.137.0)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(component-emitter@2.0.0)(keycharm@0.4.0)(uuid@14.0.1)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(vue@3.6.0-beta.17(typescript@6.0.3))
       slidev-addon-inalia:
         specifier: catalog:slidev
-        version: 0.2.11(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(lightningcss@1.33.0)(markdown-it@14.3.2)(oxc-parser@0.137.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(tailwindcss@4.3.1)(terser@5.51.2)(typescript@6.0.3)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
+        version: 0.2.11(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(markdown-it@14.3.2)(oxc-parser@0.131.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(tailwindcss@4.3.1)(terser@5.51.2)(typescript@6.0.3)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
       slidev-theme-personal:
         specifier: workspace:*
         version: link:../../theme
     devDependencies:
       '@slidev/cli':
         specifier: catalog:build
-        version: 52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(lightningcss@1.33.0)(markdown-it@14.3.2)(oxc-parser@0.137.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(terser@5.51.2)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))
+        version: 52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@nuxt/kit@3.21.8)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(markdown-it@14.3.2)(oxc-parser@0.131.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(terser@5.51.2)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))
       alien-signals:
         specifier: catalog:ui
         version: 3.2.1
@@ -690,22 +800,22 @@ importers:
 
   2025-06-25/src:
     dependencies:
+      '@soubiran/slidev-addon-reactivity':
+        specifier: workspace:*
+        version: link:../../.packages/@soubiran/slidev-addon-reactivity
       reka-ui:
         specifier: catalog:ui
         version: 2.10.1(vue@3.6.0-beta.17(typescript@6.0.3))
-      slidev-addon-graph:
-        specifier: catalog:slidev
-        version: 1.0.0(patch_hash=7b1835a607e00a8e66d3af77e0761debd030570abcf4f674389ccd6789988ce7)(@egjs/hammerjs@2.0.17)(@slidev/client@52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(lightningcss@1.33.0)(oxc-parser@0.137.0)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(component-emitter@2.0.0)(keycharm@0.4.0)(uuid@14.0.1)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(vue@3.6.0-beta.17(typescript@6.0.3))
       slidev-addon-inalia:
         specifier: catalog:slidev
-        version: 0.2.11(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(lightningcss@1.33.0)(markdown-it@14.3.2)(oxc-parser@0.137.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(tailwindcss@4.3.1)(terser@5.51.2)(typescript@6.0.3)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
+        version: 0.2.11(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(markdown-it@14.3.2)(oxc-parser@0.131.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(tailwindcss@4.3.1)(terser@5.51.2)(typescript@6.0.3)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
       slidev-theme-personal:
         specifier: workspace:*
         version: link:../../theme
     devDependencies:
       '@slidev/cli':
         specifier: catalog:build
-        version: 52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(lightningcss@1.33.0)(markdown-it@14.3.2)(oxc-parser@0.137.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(terser@5.51.2)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))
+        version: 52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@nuxt/kit@3.21.8)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(markdown-it@14.3.2)(oxc-parser@0.131.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(terser@5.51.2)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))
       alien-signals:
         specifier: catalog:ui
         version: 3.2.1
@@ -772,22 +882,22 @@ importers:
 
   2025-10-14/src:
     dependencies:
+      '@soubiran/slidev-addon-reactivity':
+        specifier: workspace:*
+        version: link:../../.packages/@soubiran/slidev-addon-reactivity
       reka-ui:
         specifier: catalog:ui
         version: 2.10.1(vue@3.6.0-beta.17(typescript@6.0.3))
-      slidev-addon-graph:
-        specifier: catalog:slidev
-        version: 1.0.0(patch_hash=7b1835a607e00a8e66d3af77e0761debd030570abcf4f674389ccd6789988ce7)(@egjs/hammerjs@2.0.17)(@slidev/client@52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(lightningcss@1.33.0)(oxc-parser@0.137.0)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(component-emitter@2.0.0)(keycharm@0.4.0)(uuid@14.0.1)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(vue@3.6.0-beta.17(typescript@6.0.3))
       slidev-addon-inalia:
         specifier: catalog:slidev
-        version: 0.2.11(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(lightningcss@1.33.0)(markdown-it@14.3.2)(oxc-parser@0.137.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(tailwindcss@4.3.1)(terser@5.51.2)(typescript@6.0.3)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
+        version: 0.2.11(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(markdown-it@14.3.2)(oxc-parser@0.131.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(tailwindcss@4.3.1)(terser@5.51.2)(typescript@6.0.3)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
       slidev-theme-personal:
         specifier: workspace:*
         version: link:../../theme
     devDependencies:
       '@slidev/cli':
         specifier: catalog:build
-        version: 52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(lightningcss@1.33.0)(markdown-it@14.3.2)(oxc-parser@0.137.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(terser@5.51.2)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))
+        version: 52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@nuxt/kit@3.21.8)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(markdown-it@14.3.2)(oxc-parser@0.131.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(terser@5.51.2)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))
       alien-signals:
         specifier: catalog:ui
         version: 3.2.1
@@ -816,22 +926,22 @@ importers:
 
   2025-10-21/src:
     dependencies:
+      '@soubiran/slidev-addon-reactivity':
+        specifier: workspace:*
+        version: link:../../.packages/@soubiran/slidev-addon-reactivity
       reka-ui:
         specifier: catalog:ui
         version: 2.10.1(vue@3.6.0-beta.17(typescript@6.0.3))
-      slidev-addon-graph:
-        specifier: catalog:slidev
-        version: 1.0.0(patch_hash=7b1835a607e00a8e66d3af77e0761debd030570abcf4f674389ccd6789988ce7)(@egjs/hammerjs@2.0.17)(@slidev/client@52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(lightningcss@1.33.0)(oxc-parser@0.137.0)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(component-emitter@2.0.0)(keycharm@0.4.0)(uuid@14.0.1)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(vue@3.6.0-beta.17(typescript@6.0.3))
       slidev-addon-inalia:
         specifier: catalog:slidev
-        version: 0.2.11(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(lightningcss@1.33.0)(markdown-it@14.3.2)(oxc-parser@0.137.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(tailwindcss@4.3.1)(terser@5.51.2)(typescript@6.0.3)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
+        version: 0.2.11(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(markdown-it@14.3.2)(oxc-parser@0.131.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(tailwindcss@4.3.1)(terser@5.51.2)(typescript@6.0.3)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
       slidev-theme-personal:
         specifier: workspace:*
         version: link:../../theme
     devDependencies:
       '@slidev/cli':
         specifier: catalog:build
-        version: 52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(lightningcss@1.33.0)(markdown-it@14.3.2)(oxc-parser@0.137.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(terser@5.51.2)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))
+        version: 52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@nuxt/kit@3.21.8)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(markdown-it@14.3.2)(oxc-parser@0.131.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(terser@5.51.2)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))
       alien-signals:
         specifier: catalog:ui
         version: 3.2.1
@@ -860,22 +970,22 @@ importers:
 
   2025-11-07-2/src:
     dependencies:
+      '@soubiran/slidev-addon-reactivity':
+        specifier: workspace:*
+        version: link:../../.packages/@soubiran/slidev-addon-reactivity
       reka-ui:
         specifier: catalog:ui
         version: 2.10.1(vue@3.6.0-beta.17(typescript@6.0.3))
-      slidev-addon-graph:
-        specifier: catalog:slidev
-        version: 1.0.0(patch_hash=7b1835a607e00a8e66d3af77e0761debd030570abcf4f674389ccd6789988ce7)(@egjs/hammerjs@2.0.17)(@slidev/client@52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(lightningcss@1.33.0)(oxc-parser@0.137.0)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(component-emitter@2.0.0)(keycharm@0.4.0)(uuid@14.0.1)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(vue@3.6.0-beta.17(typescript@6.0.3))
       slidev-addon-inalia:
         specifier: catalog:slidev
-        version: 0.2.11(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(lightningcss@1.33.0)(markdown-it@14.3.2)(oxc-parser@0.137.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(tailwindcss@4.3.1)(terser@5.51.2)(typescript@6.0.3)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
+        version: 0.2.11(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(markdown-it@14.3.2)(oxc-parser@0.131.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(tailwindcss@4.3.1)(terser@5.51.2)(typescript@6.0.3)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
       slidev-theme-personal:
         specifier: workspace:*
         version: link:../../theme
     devDependencies:
       '@slidev/cli':
         specifier: catalog:build
-        version: 52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(lightningcss@1.33.0)(markdown-it@14.3.2)(oxc-parser@0.137.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(terser@5.51.2)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))
+        version: 52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@nuxt/kit@3.21.8)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(markdown-it@14.3.2)(oxc-parser@0.131.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(terser@5.51.2)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))
       alien-signals:
         specifier: catalog:ui
         version: 3.2.1
@@ -885,22 +995,22 @@ importers:
 
   2025-11-13/src:
     dependencies:
+      '@soubiran/slidev-addon-reactivity':
+        specifier: workspace:*
+        version: link:../../.packages/@soubiran/slidev-addon-reactivity
       reka-ui:
         specifier: catalog:ui
         version: 2.10.1(vue@3.6.0-beta.17(typescript@6.0.3))
-      slidev-addon-graph:
-        specifier: catalog:slidev
-        version: 1.0.0(patch_hash=7b1835a607e00a8e66d3af77e0761debd030570abcf4f674389ccd6789988ce7)(@egjs/hammerjs@2.0.17)(@slidev/client@52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(lightningcss@1.33.0)(oxc-parser@0.137.0)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(component-emitter@2.0.0)(keycharm@0.4.0)(uuid@14.0.1)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(vue@3.6.0-beta.17(typescript@6.0.3))
       slidev-addon-inalia:
         specifier: catalog:slidev
-        version: 0.2.11(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(lightningcss@1.33.0)(markdown-it@14.3.2)(oxc-parser@0.137.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(tailwindcss@4.3.1)(terser@5.51.2)(typescript@6.0.3)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
+        version: 0.2.11(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(markdown-it@14.3.2)(oxc-parser@0.131.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(tailwindcss@4.3.1)(terser@5.51.2)(typescript@6.0.3)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
       slidev-theme-personal:
         specifier: workspace:*
         version: link:../../theme
     devDependencies:
       '@slidev/cli':
         specifier: catalog:build
-        version: 52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(lightningcss@1.33.0)(markdown-it@14.3.2)(oxc-parser@0.137.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(terser@5.51.2)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))
+        version: 52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@nuxt/kit@3.21.8)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(markdown-it@14.3.2)(oxc-parser@0.131.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(terser@5.51.2)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))
       alien-signals:
         specifier: catalog:ui
         version: 3.2.1
@@ -910,22 +1020,22 @@ importers:
 
   2025-12-05/src:
     dependencies:
+      '@soubiran/slidev-addon-reactivity':
+        specifier: workspace:*
+        version: link:../../.packages/@soubiran/slidev-addon-reactivity
       reka-ui:
         specifier: catalog:ui
         version: 2.10.1(vue@3.6.0-beta.17(typescript@6.0.3))
-      slidev-addon-graph:
-        specifier: catalog:slidev
-        version: 1.0.0(patch_hash=7b1835a607e00a8e66d3af77e0761debd030570abcf4f674389ccd6789988ce7)(@egjs/hammerjs@2.0.17)(@slidev/client@52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(lightningcss@1.33.0)(oxc-parser@0.137.0)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(component-emitter@2.0.0)(keycharm@0.4.0)(uuid@14.0.1)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(vue@3.6.0-beta.17(typescript@6.0.3))
       slidev-addon-inalia:
         specifier: catalog:slidev
-        version: 0.2.11(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(lightningcss@1.33.0)(markdown-it@14.3.2)(oxc-parser@0.137.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(tailwindcss@4.3.1)(terser@5.51.2)(typescript@6.0.3)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
+        version: 0.2.11(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(markdown-it@14.3.2)(oxc-parser@0.131.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(tailwindcss@4.3.1)(terser@5.51.2)(typescript@6.0.3)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
       slidev-theme-personal:
         specifier: workspace:*
         version: link:../../theme
     devDependencies:
       '@slidev/cli':
         specifier: catalog:build
-        version: 52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(lightningcss@1.33.0)(markdown-it@14.3.2)(oxc-parser@0.137.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(terser@5.51.2)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))
+        version: 52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@nuxt/kit@3.21.8)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(markdown-it@14.3.2)(oxc-parser@0.131.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(terser@5.51.2)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))
       alien-signals:
         specifier: catalog:ui
         version: 3.2.1
@@ -976,22 +1086,22 @@ importers:
 
   2026-02-12/src:
     dependencies:
+      '@soubiran/slidev-addon-reactivity':
+        specifier: workspace:*
+        version: link:../../.packages/@soubiran/slidev-addon-reactivity
       reka-ui:
         specifier: catalog:ui
         version: 2.10.1(vue@3.6.0-beta.17(typescript@6.0.3))
-      slidev-addon-graph:
-        specifier: catalog:slidev
-        version: 1.0.0(patch_hash=7b1835a607e00a8e66d3af77e0761debd030570abcf4f674389ccd6789988ce7)(@egjs/hammerjs@2.0.17)(@slidev/client@52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(lightningcss@1.33.0)(oxc-parser@0.137.0)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(component-emitter@2.0.0)(keycharm@0.4.0)(uuid@14.0.1)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(vue@3.6.0-beta.17(typescript@6.0.3))
       slidev-addon-inalia:
         specifier: catalog:slidev
-        version: 0.2.11(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(lightningcss@1.33.0)(markdown-it@14.3.2)(oxc-parser@0.137.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(tailwindcss@4.3.1)(terser@5.51.2)(typescript@6.0.3)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
+        version: 0.2.11(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(markdown-it@14.3.2)(oxc-parser@0.131.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(tailwindcss@4.3.1)(terser@5.51.2)(typescript@6.0.3)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
       slidev-theme-personal:
         specifier: workspace:*
         version: link:../../theme
     devDependencies:
       '@slidev/cli':
         specifier: catalog:build
-        version: 52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(lightningcss@1.33.0)(markdown-it@14.3.2)(oxc-parser@0.137.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(terser@5.51.2)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))
+        version: 52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@nuxt/kit@3.21.8)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(markdown-it@14.3.2)(oxc-parser@0.131.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(terser@5.51.2)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))
       alien-signals:
         specifier: catalog:ui
         version: 3.2.1
@@ -1020,69 +1130,21 @@ importers:
 
   2026-04-09/src:
     dependencies:
-      '@dagrejs/dagre':
-        specifier: catalog:ui
-        version: 3.0.0
-      '@shikijs/langs':
-        specifier: catalog:ui
-        version: 4.3.0
-      '@shikijs/themes':
-        specifier: catalog:ui
-        version: 4.3.0
-      '@shikijs/transformers':
-        specifier: catalog:ui
-        version: 4.3.0
       '@slidev/client':
         specifier: catalog:slidev
         version: 52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(lightningcss@1.33.0)(oxc-parser@0.137.0)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
-      '@tsparticles/engine':
-        specifier: catalog:ui
-        version: 4.3.0
-      '@tsparticles/plugin-emitters':
-        specifier: catalog:ui
-        version: 4.3.0(@tsparticles/engine@4.3.0)(@tsparticles/plugin-interactivity@4.3.0(@tsparticles/engine@4.3.0))
-      '@tsparticles/slim':
-        specifier: catalog:ui
-        version: 4.3.0
-      '@unovis/ts':
-        specifier: catalog:ui
-        version: 1.4.3-beta.0
-      '@unovis/vue':
-        specifier: catalog:ui
-        version: 1.4.3-beta.0(@unovis/ts@1.4.3-beta.0)(vue@3.6.0-beta.17(typescript@6.0.3))
-      '@vue-flow/background':
-        specifier: catalog:ui
-        version: 1.3.2(@vue-flow/core@1.48.2(vue@3.6.0-beta.17(typescript@6.0.3)))(vue@3.6.0-beta.17(typescript@6.0.3))
-      '@vue-flow/core':
-        specifier: catalog:ui
-        version: 1.48.2(vue@3.6.0-beta.17(typescript@6.0.3))
-      '@vueuse/core':
-        specifier: catalog:ui
-        version: 14.3.0(vue@3.6.0-beta.17(typescript@6.0.3))
-      '@vueuse/shared':
-        specifier: catalog:ui
-        version: 14.3.0(vue@3.6.0-beta.17(typescript@6.0.3))
-      reka-ui:
-        specifier: catalog:ui
-        version: 2.10.1(vue@3.6.0-beta.17(typescript@6.0.3))
-      shiki:
-        specifier: catalog:ui
-        version: 4.3.0
+      '@soubiran/slidev-addon-vite':
+        specifier: workspace:*
+        version: link:../../.packages/@soubiran/slidev-addon-vite
       slidev-addon-inalia:
         specifier: catalog:slidev
         version: 0.2.11(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(lightningcss@1.33.0)(markdown-it@14.3.2)(oxc-parser@0.137.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(tailwindcss@4.3.1)(terser@5.51.2)(typescript@6.0.3)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
       slidev-theme-personal:
         specifier: workspace:*
         version: link:../../theme
-      tailwind-variants:
-        specifier: catalog:ui
-        version: 3.2.2(tailwind-merge@3.6.0)(tailwindcss@4.3.1)
       vue:
         specifier: catalog:test
         version: 3.6.0-beta.17(typescript@6.0.3)
-      vue-demi:
-        specifier: catalog:ui
-        version: 0.14.10(vue@3.6.0-beta.17(typescript@6.0.3))
     devDependencies:
       '@slidev/cli':
         specifier: catalog:build
@@ -1093,75 +1155,21 @@ importers:
       vite:
         specifier: catalog:build
         version: 8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)
-      vite-plugin-info:
-        specifier: catalog:vite-talk
-        version: 0.4.1(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
-      vite-plugin-inspect:
-        specifier: catalog:vite-talk
-        version: 11.3.3(@nuxt/kit@3.21.8)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
 
   2026-04-13/src:
     dependencies:
-      '@dagrejs/dagre':
-        specifier: catalog:ui
-        version: 3.0.0
-      '@shikijs/langs':
-        specifier: catalog:ui
-        version: 4.3.0
-      '@shikijs/themes':
-        specifier: catalog:ui
-        version: 4.3.0
-      '@shikijs/transformers':
-        specifier: catalog:ui
-        version: 4.3.0
       '@slidev/client':
         specifier: catalog:slidev
         version: 52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(lightningcss@1.33.0)(oxc-parser@0.137.0)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
-      '@tsparticles/engine':
-        specifier: catalog:ui
-        version: 4.3.0
-      '@tsparticles/plugin-emitters':
-        specifier: catalog:ui
-        version: 4.3.0(@tsparticles/engine@4.3.0)(@tsparticles/plugin-interactivity@4.3.0(@tsparticles/engine@4.3.0))
-      '@tsparticles/slim':
-        specifier: catalog:ui
-        version: 4.3.0
-      '@unovis/ts':
-        specifier: catalog:ui
-        version: 1.4.3-beta.0
-      '@unovis/vue':
-        specifier: catalog:ui
-        version: 1.4.3-beta.0(@unovis/ts@1.4.3-beta.0)(vue@3.6.0-beta.17(typescript@6.0.3))
-      '@vue-flow/background':
-        specifier: catalog:ui
-        version: 1.3.2(@vue-flow/core@1.48.2(vue@3.6.0-beta.17(typescript@6.0.3)))(vue@3.6.0-beta.17(typescript@6.0.3))
-      '@vue-flow/core':
-        specifier: catalog:ui
-        version: 1.48.2(vue@3.6.0-beta.17(typescript@6.0.3))
-      '@vueuse/core':
-        specifier: catalog:ui
-        version: 14.3.0(vue@3.6.0-beta.17(typescript@6.0.3))
-      '@vueuse/shared':
-        specifier: catalog:ui
-        version: 14.3.0(vue@3.6.0-beta.17(typescript@6.0.3))
-      reka-ui:
-        specifier: catalog:ui
-        version: 2.10.1(vue@3.6.0-beta.17(typescript@6.0.3))
-      shiki:
-        specifier: catalog:ui
-        version: 4.3.0
+      '@soubiran/slidev-addon-vite':
+        specifier: workspace:*
+        version: link:../../.packages/@soubiran/slidev-addon-vite
       slidev-addon-inalia:
         specifier: catalog:slidev
         version: 0.2.11(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(lightningcss@1.33.0)(markdown-it@14.3.2)(oxc-parser@0.137.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(tailwindcss@4.3.1)(terser@5.51.2)(typescript@6.0.3)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
       slidev-theme-personal:
         specifier: workspace:*
         version: link:../../theme
-      tailwind-variants:
-        specifier: catalog:ui
-        version: 3.2.2(tailwind-merge@3.6.0)(tailwindcss@4.3.1)
-      vue-demi:
-        specifier: catalog:ui
-        version: 0.14.10(vue@3.6.0-beta.17(typescript@6.0.3))
     devDependencies:
       '@slidev/cli':
         specifier: catalog:build
@@ -1172,75 +1180,21 @@ importers:
       vite:
         specifier: catalog:build
         version: 8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)
-      vite-plugin-info:
-        specifier: catalog:vite-talk
-        version: 0.4.1(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
-      vite-plugin-inspect:
-        specifier: catalog:vite-talk
-        version: 11.3.3(@nuxt/kit@3.21.8)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
 
   2026-04-16/src:
     dependencies:
-      '@dagrejs/dagre':
-        specifier: catalog:ui
-        version: 3.0.0
-      '@shikijs/langs':
-        specifier: catalog:ui
-        version: 4.3.0
-      '@shikijs/themes':
-        specifier: catalog:ui
-        version: 4.3.0
-      '@shikijs/transformers':
-        specifier: catalog:ui
-        version: 4.3.0
       '@slidev/client':
         specifier: catalog:slidev
         version: 52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(lightningcss@1.33.0)(oxc-parser@0.137.0)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
-      '@tsparticles/engine':
-        specifier: catalog:ui
-        version: 4.3.0
-      '@tsparticles/plugin-emitters':
-        specifier: catalog:ui
-        version: 4.3.0(@tsparticles/engine@4.3.0)(@tsparticles/plugin-interactivity@4.3.0(@tsparticles/engine@4.3.0))
-      '@tsparticles/slim':
-        specifier: catalog:ui
-        version: 4.3.0
-      '@unovis/ts':
-        specifier: catalog:ui
-        version: 1.4.3-beta.0
-      '@unovis/vue':
-        specifier: catalog:ui
-        version: 1.4.3-beta.0(@unovis/ts@1.4.3-beta.0)(vue@3.6.0-beta.17(typescript@6.0.3))
-      '@vue-flow/background':
-        specifier: catalog:ui
-        version: 1.3.2(@vue-flow/core@1.48.2(vue@3.6.0-beta.17(typescript@6.0.3)))(vue@3.6.0-beta.17(typescript@6.0.3))
-      '@vue-flow/core':
-        specifier: catalog:ui
-        version: 1.48.2(vue@3.6.0-beta.17(typescript@6.0.3))
-      '@vueuse/core':
-        specifier: catalog:ui
-        version: 14.3.0(vue@3.6.0-beta.17(typescript@6.0.3))
-      '@vueuse/shared':
-        specifier: catalog:ui
-        version: 14.3.0(vue@3.6.0-beta.17(typescript@6.0.3))
-      reka-ui:
-        specifier: catalog:ui
-        version: 2.10.1(vue@3.6.0-beta.17(typescript@6.0.3))
-      shiki:
-        specifier: catalog:ui
-        version: 4.3.0
+      '@soubiran/slidev-addon-vite':
+        specifier: workspace:*
+        version: link:../../.packages/@soubiran/slidev-addon-vite
       slidev-addon-inalia:
         specifier: catalog:slidev
         version: 0.2.11(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(lightningcss@1.33.0)(markdown-it@14.3.2)(oxc-parser@0.137.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(tailwindcss@4.3.1)(terser@5.51.2)(typescript@6.0.3)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
       slidev-theme-personal:
         specifier: workspace:*
         version: link:../../theme
-      tailwind-variants:
-        specifier: catalog:ui
-        version: 3.2.2(tailwind-merge@3.6.0)(tailwindcss@4.3.1)
-      vue-demi:
-        specifier: catalog:ui
-        version: 0.14.10(vue@3.6.0-beta.17(typescript@6.0.3))
     devDependencies:
       '@slidev/cli':
         specifier: catalog:build
@@ -1251,12 +1205,6 @@ importers:
       vite:
         specifier: catalog:build
         version: 8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)
-      vite-plugin-info:
-        specifier: catalog:vite-talk
-        version: 0.4.1(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
-      vite-plugin-inspect:
-        specifier: catalog:vite-talk
-        version: 11.3.3(@nuxt/kit@3.21.8)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
 
   2026-04-17/src:
     dependencies:
@@ -1276,249 +1224,87 @@ importers:
 
   2026-04-23/src:
     dependencies:
-      '@dagrejs/dagre':
-        specifier: catalog:ui
-        version: 3.0.0
-      '@shikijs/langs':
-        specifier: catalog:ui
-        version: 4.3.0
-      '@shikijs/themes':
-        specifier: catalog:ui
-        version: 4.3.0
-      '@shikijs/transformers':
-        specifier: catalog:ui
-        version: 4.3.0
       '@slidev/client':
         specifier: catalog:slidev
         version: 52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(lightningcss@1.33.0)(oxc-parser@0.137.0)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
-      '@tsparticles/engine':
-        specifier: catalog:ui
-        version: 4.3.0
-      '@tsparticles/plugin-emitters':
-        specifier: catalog:ui
-        version: 4.3.0(@tsparticles/engine@4.3.0)(@tsparticles/plugin-interactivity@4.3.0(@tsparticles/engine@4.3.0))
-      '@tsparticles/slim':
-        specifier: catalog:ui
-        version: 4.3.0
-      '@unovis/ts':
-        specifier: catalog:ui
-        version: 1.4.3-beta.0
-      '@unovis/vue':
-        specifier: catalog:ui
-        version: 1.4.3-beta.0(@unovis/ts@1.4.3-beta.0)(vue@3.6.0-beta.17(typescript@6.0.3))
-      '@vue-flow/background':
-        specifier: catalog:ui
-        version: 1.3.2(@vue-flow/core@1.48.2(vue@3.6.0-beta.17(typescript@6.0.3)))(vue@3.6.0-beta.17(typescript@6.0.3))
-      '@vue-flow/core':
-        specifier: catalog:ui
-        version: 1.48.2(vue@3.6.0-beta.17(typescript@6.0.3))
-      '@vueuse/core':
-        specifier: catalog:ui
-        version: 14.3.0(vue@3.6.0-beta.17(typescript@6.0.3))
-      '@vueuse/shared':
-        specifier: catalog:ui
-        version: 14.3.0(vue@3.6.0-beta.17(typescript@6.0.3))
-      reka-ui:
-        specifier: catalog:ui
-        version: 2.10.1(vue@3.6.0-beta.17(typescript@6.0.3))
-      shiki:
-        specifier: catalog:ui
-        version: 4.3.0
+      '@soubiran/slidev-addon-vite':
+        specifier: workspace:*
+        version: link:../../.packages/@soubiran/slidev-addon-vite
       slidev-addon-inalia:
         specifier: catalog:slidev
         version: 0.2.11(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(lightningcss@1.33.0)(markdown-it@14.3.2)(oxc-parser@0.137.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(tailwindcss@4.3.1)(terser@5.51.2)(typescript@6.0.3)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
       slidev-theme-personal:
         specifier: workspace:*
         version: link:../../theme
-      tailwind-variants:
-        specifier: catalog:ui
-        version: 3.2.2(tailwind-merge@3.6.0)(tailwindcss@4.3.1)
-      vue-demi:
-        specifier: catalog:ui
-        version: 0.14.10(vue@3.6.0-beta.17(typescript@6.0.3))
     devDependencies:
       '@slidev/cli':
         specifier: catalog:build
         version: 52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(lightningcss@1.33.0)(markdown-it@14.3.2)(oxc-parser@0.137.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(terser@5.51.2)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))
       '@vue/tsconfig':
         specifier: catalog:build
-        version: 0.9.1(typescript@6.0.3)(vue@3.6.0-beta.17(typescript@6.0.3))
+        version: 0.9.1(typescript@6.0.3)(vue@3.5.42(typescript@6.0.3))
       typescript:
         specifier: catalog:build
         version: 6.0.3
       vite:
         specifier: catalog:build
         version: 8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)
-      vite-plugin-info:
-        specifier: catalog:vite-talk
-        version: 0.4.1(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
-      vite-plugin-inspect:
-        specifier: catalog:vite-talk
-        version: 11.3.3(@nuxt/kit@3.21.8)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
 
   2026-06-09/src:
     dependencies:
-      '@dagrejs/dagre':
-        specifier: catalog:ui
-        version: 3.0.0
-      '@shikijs/langs':
-        specifier: catalog:ui
-        version: 4.3.0
-      '@shikijs/themes':
-        specifier: catalog:ui
-        version: 4.3.0
-      '@shikijs/transformers':
-        specifier: catalog:ui
-        version: 4.3.0
       '@slidev/client':
         specifier: catalog:slidev
         version: 52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(lightningcss@1.33.0)(oxc-parser@0.137.0)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
-      '@tsparticles/engine':
-        specifier: catalog:ui
-        version: 4.3.0
-      '@tsparticles/plugin-emitters':
-        specifier: catalog:ui
-        version: 4.3.0(@tsparticles/engine@4.3.0)(@tsparticles/plugin-interactivity@4.3.0(@tsparticles/engine@4.3.0))
-      '@tsparticles/slim':
-        specifier: catalog:ui
-        version: 4.3.0
-      '@unovis/ts':
-        specifier: catalog:ui
-        version: 1.4.3-beta.0
-      '@unovis/vue':
-        specifier: catalog:ui
-        version: 1.4.3-beta.0(@unovis/ts@1.4.3-beta.0)(vue@3.6.0-beta.17(typescript@6.0.3))
-      '@vue-flow/background':
-        specifier: catalog:ui
-        version: 1.3.2(@vue-flow/core@1.48.2(vue@3.6.0-beta.17(typescript@6.0.3)))(vue@3.6.0-beta.17(typescript@6.0.3))
-      '@vue-flow/core':
-        specifier: catalog:ui
-        version: 1.48.2(vue@3.6.0-beta.17(typescript@6.0.3))
-      '@vueuse/core':
-        specifier: catalog:ui
-        version: 14.3.0(vue@3.6.0-beta.17(typescript@6.0.3))
-      '@vueuse/shared':
-        specifier: catalog:ui
-        version: 14.3.0(vue@3.6.0-beta.17(typescript@6.0.3))
-      reka-ui:
-        specifier: catalog:ui
-        version: 2.10.1(vue@3.6.0-beta.17(typescript@6.0.3))
-      shiki:
-        specifier: catalog:ui
-        version: 4.3.0
+      '@soubiran/slidev-addon-vite':
+        specifier: workspace:*
+        version: link:../../.packages/@soubiran/slidev-addon-vite
       slidev-addon-inalia:
         specifier: catalog:slidev
         version: 0.2.11(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(lightningcss@1.33.0)(markdown-it@14.3.2)(oxc-parser@0.137.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(tailwindcss@4.3.1)(terser@5.51.2)(typescript@6.0.3)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
       slidev-theme-personal:
         specifier: workspace:*
         version: link:../../theme
-      tailwind-variants:
-        specifier: catalog:ui
-        version: 3.2.2(tailwind-merge@3.6.0)(tailwindcss@4.3.1)
-      vue-demi:
-        specifier: catalog:ui
-        version: 0.14.10(vue@3.6.0-beta.17(typescript@6.0.3))
     devDependencies:
       '@slidev/cli':
         specifier: catalog:build
         version: 52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(lightningcss@1.33.0)(markdown-it@14.3.2)(oxc-parser@0.137.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(terser@5.51.2)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))
       '@vue/tsconfig':
         specifier: catalog:build
-        version: 0.9.1(typescript@6.0.3)(vue@3.6.0-beta.17(typescript@6.0.3))
+        version: 0.9.1(typescript@6.0.3)(vue@3.5.42(typescript@6.0.3))
       typescript:
         specifier: catalog:build
         version: 6.0.3
       vite:
         specifier: catalog:build
         version: 8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)
-      vite-plugin-info:
-        specifier: catalog:vite-talk
-        version: 0.4.1(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
-      vite-plugin-inspect:
-        specifier: catalog:vite-talk
-        version: 11.3.3(@nuxt/kit@3.21.8)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
 
   2026-06-12/src:
     dependencies:
-      '@dagrejs/dagre':
-        specifier: catalog:ui
-        version: 3.0.0
-      '@shikijs/langs':
-        specifier: catalog:ui
-        version: 4.3.0
-      '@shikijs/themes':
-        specifier: catalog:ui
-        version: 4.3.0
-      '@shikijs/transformers':
-        specifier: catalog:ui
-        version: 4.3.0
       '@slidev/client':
         specifier: catalog:slidev
         version: 52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(lightningcss@1.33.0)(oxc-parser@0.137.0)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
-      '@tsparticles/engine':
-        specifier: catalog:ui
-        version: 4.3.0
-      '@tsparticles/plugin-emitters':
-        specifier: catalog:ui
-        version: 4.3.0(@tsparticles/engine@4.3.0)(@tsparticles/plugin-interactivity@4.3.0(@tsparticles/engine@4.3.0))
-      '@tsparticles/slim':
-        specifier: catalog:ui
-        version: 4.3.0
-      '@unovis/ts':
-        specifier: catalog:ui
-        version: 1.4.3-beta.0
-      '@unovis/vue':
-        specifier: catalog:ui
-        version: 1.4.3-beta.0(@unovis/ts@1.4.3-beta.0)(vue@3.6.0-beta.17(typescript@6.0.3))
-      '@vue-flow/background':
-        specifier: catalog:ui
-        version: 1.3.2(@vue-flow/core@1.48.2(vue@3.6.0-beta.17(typescript@6.0.3)))(vue@3.6.0-beta.17(typescript@6.0.3))
-      '@vue-flow/core':
-        specifier: catalog:ui
-        version: 1.48.2(vue@3.6.0-beta.17(typescript@6.0.3))
-      '@vueuse/core':
-        specifier: catalog:ui
-        version: 14.3.0(vue@3.6.0-beta.17(typescript@6.0.3))
-      '@vueuse/shared':
-        specifier: catalog:ui
-        version: 14.3.0(vue@3.6.0-beta.17(typescript@6.0.3))
-      reka-ui:
-        specifier: catalog:ui
-        version: 2.10.1(vue@3.6.0-beta.17(typescript@6.0.3))
-      shiki:
-        specifier: catalog:ui
-        version: 4.3.0
+      '@soubiran/slidev-addon-vite':
+        specifier: workspace:*
+        version: link:../../.packages/@soubiran/slidev-addon-vite
       slidev-addon-inalia:
         specifier: catalog:slidev
         version: 0.2.11(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(lightningcss@1.33.0)(markdown-it@14.3.2)(oxc-parser@0.137.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(tailwindcss@4.3.1)(terser@5.51.2)(typescript@6.0.3)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
       slidev-theme-personal:
         specifier: workspace:*
         version: link:../../theme
-      tailwind-variants:
-        specifier: catalog:ui
-        version: 3.2.2(tailwind-merge@3.6.0)(tailwindcss@4.3.1)
-      vue-demi:
-        specifier: catalog:ui
-        version: 0.14.10(vue@3.6.0-beta.17(typescript@6.0.3))
     devDependencies:
       '@slidev/cli':
         specifier: catalog:build
         version: 52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(lightningcss@1.33.0)(markdown-it@14.3.2)(oxc-parser@0.137.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(terser@5.51.2)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))
       '@vue/tsconfig':
         specifier: catalog:build
-        version: 0.9.1(typescript@6.0.3)(vue@3.6.0-beta.17(typescript@6.0.3))
+        version: 0.9.1(typescript@6.0.3)(vue@3.5.42(typescript@6.0.3))
       typescript:
         specifier: catalog:build
         version: 6.0.3
       vite:
         specifier: catalog:build
         version: 8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)
-      vite-plugin-info:
-        specifier: catalog:vite-talk
-        version: 0.4.1(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
-      vite-plugin-inspect:
-        specifier: catalog:vite-talk
-        version: 11.3.3(@nuxt/kit@3.21.8)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
 
   2026-06-16/src:
     dependencies:
@@ -1538,88 +1324,37 @@ importers:
 
   2026-06-18/src:
     dependencies:
-      '@dagrejs/dagre':
-        specifier: catalog:ui
-        version: 3.0.0
-      '@shikijs/langs':
-        specifier: catalog:ui
-        version: 4.3.0
-      '@shikijs/themes':
-        specifier: catalog:ui
-        version: 4.3.0
-      '@shikijs/transformers':
-        specifier: catalog:ui
-        version: 4.3.0
       '@slidev/client':
         specifier: catalog:slidev
         version: 52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(lightningcss@1.33.0)(oxc-parser@0.137.0)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
-      '@tsparticles/engine':
-        specifier: catalog:ui
-        version: 4.3.0
-      '@tsparticles/plugin-emitters':
-        specifier: catalog:ui
-        version: 4.3.0(@tsparticles/engine@4.3.0)(@tsparticles/plugin-interactivity@4.3.0(@tsparticles/engine@4.3.0))
-      '@tsparticles/slim':
-        specifier: catalog:ui
-        version: 4.3.0
-      '@unovis/ts':
-        specifier: catalog:ui
-        version: 1.4.3-beta.0
-      '@unovis/vue':
-        specifier: catalog:ui
-        version: 1.4.3-beta.0(@unovis/ts@1.4.3-beta.0)(vue@3.6.0-beta.17(typescript@6.0.3))
-      '@vue-flow/background':
-        specifier: catalog:ui
-        version: 1.3.2(@vue-flow/core@1.48.2(vue@3.6.0-beta.17(typescript@6.0.3)))(vue@3.6.0-beta.17(typescript@6.0.3))
-      '@vue-flow/core':
-        specifier: catalog:ui
-        version: 1.48.2(vue@3.6.0-beta.17(typescript@6.0.3))
-      '@vueuse/core':
-        specifier: catalog:ui
-        version: 14.3.0(vue@3.6.0-beta.17(typescript@6.0.3))
-      '@vueuse/shared':
-        specifier: catalog:ui
-        version: 14.3.0(vue@3.6.0-beta.17(typescript@6.0.3))
-      reka-ui:
-        specifier: catalog:ui
-        version: 2.10.1(vue@3.6.0-beta.17(typescript@6.0.3))
-      shiki:
-        specifier: catalog:ui
-        version: 4.3.0
+      '@soubiran/slidev-addon-vite':
+        specifier: workspace:*
+        version: link:../../.packages/@soubiran/slidev-addon-vite
       slidev-addon-inalia:
         specifier: catalog:slidev
         version: 0.2.11(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(lightningcss@1.33.0)(markdown-it@14.3.2)(oxc-parser@0.137.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(tailwindcss@4.3.1)(terser@5.51.2)(typescript@6.0.3)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
       slidev-theme-personal:
         specifier: workspace:*
         version: link:../../theme
-      tailwind-variants:
-        specifier: catalog:ui
-        version: 3.2.2(tailwind-merge@3.6.0)(tailwindcss@4.3.1)
-      vue-demi:
-        specifier: catalog:ui
-        version: 0.14.10(vue@3.6.0-beta.17(typescript@6.0.3))
     devDependencies:
       '@slidev/cli':
         specifier: catalog:build
         version: 52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(lightningcss@1.33.0)(markdown-it@14.3.2)(oxc-parser@0.137.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(terser@5.51.2)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))
       '@vue/tsconfig':
         specifier: catalog:build
-        version: 0.9.1(typescript@6.0.3)(vue@3.6.0-beta.17(typescript@6.0.3))
+        version: 0.9.1(typescript@6.0.3)(vue@3.5.42(typescript@6.0.3))
       typescript:
         specifier: catalog:build
         version: 6.0.3
       vite:
         specifier: catalog:build
         version: 8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)
-      vite-plugin-info:
-        specifier: catalog:vite-talk
-        version: 0.4.1(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
-      vite-plugin-inspect:
-        specifier: catalog:vite-talk
-        version: 11.3.3(@nuxt/kit@3.21.8)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
 
   2026-06-27-1/src:
     dependencies:
+      '@soubiran/slidev-addon-reactivity':
+        specifier: workspace:*
+        version: link:../../.packages/@soubiran/slidev-addon-reactivity
       '@vueuse/core':
         specifier: catalog:ui
         version: 14.3.0(vue@3.6.0-beta.17(typescript@6.0.3))
@@ -1629,12 +1364,9 @@ importers:
       reka-ui:
         specifier: catalog:ui
         version: 2.10.1(vue@3.6.0-beta.17(typescript@6.0.3))
-      slidev-addon-graph:
-        specifier: catalog:slidev
-        version: 1.0.0(patch_hash=7b1835a607e00a8e66d3af77e0761debd030570abcf4f674389ccd6789988ce7)(@egjs/hammerjs@2.0.17)(@slidev/client@52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(lightningcss@1.33.0)(oxc-parser@0.137.0)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(component-emitter@2.0.0)(keycharm@0.4.0)(uuid@14.0.1)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(vue@3.6.0-beta.17(typescript@6.0.3))
       slidev-addon-inalia:
         specifier: catalog:slidev
-        version: 0.2.11(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(lightningcss@1.33.0)(markdown-it@14.3.2)(oxc-parser@0.137.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(tailwindcss@4.3.1)(terser@5.51.2)(typescript@6.0.3)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
+        version: 0.2.11(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(markdown-it@14.3.2)(oxc-parser@0.131.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(tailwindcss@4.3.1)(terser@5.51.2)(typescript@6.0.3)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
       slidev-theme-personal:
         specifier: workspace:*
         version: link:../../theme
@@ -1644,7 +1376,7 @@ importers:
     devDependencies:
       '@slidev/cli':
         specifier: catalog:build
-        version: 52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(lightningcss@1.33.0)(markdown-it@14.3.2)(oxc-parser@0.137.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(terser@5.51.2)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))
+        version: 52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@nuxt/kit@3.21.8)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(markdown-it@14.3.2)(oxc-parser@0.131.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(terser@5.51.2)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))
       alien-signals:
         specifier: catalog:ui
         version: 3.2.1
@@ -1654,85 +1386,31 @@ importers:
 
   2026-06-27-2/src:
     dependencies:
-      '@dagrejs/dagre':
-        specifier: catalog:ui
-        version: 3.0.0
-      '@shikijs/langs':
-        specifier: catalog:ui
-        version: 4.3.0
-      '@shikijs/themes':
-        specifier: catalog:ui
-        version: 4.3.0
-      '@shikijs/transformers':
-        specifier: catalog:ui
-        version: 4.3.0
       '@slidev/client':
         specifier: catalog:slidev
         version: 52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(lightningcss@1.33.0)(oxc-parser@0.137.0)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
-      '@tsparticles/engine':
-        specifier: catalog:ui
-        version: 4.3.0
-      '@tsparticles/plugin-emitters':
-        specifier: catalog:ui
-        version: 4.3.0(@tsparticles/engine@4.3.0)(@tsparticles/plugin-interactivity@4.3.0(@tsparticles/engine@4.3.0))
-      '@tsparticles/slim':
-        specifier: catalog:ui
-        version: 4.3.0
-      '@unovis/ts':
-        specifier: catalog:ui
-        version: 1.4.3-beta.0
-      '@unovis/vue':
-        specifier: catalog:ui
-        version: 1.4.3-beta.0(@unovis/ts@1.4.3-beta.0)(vue@3.6.0-beta.17(typescript@6.0.3))
-      '@vue-flow/background':
-        specifier: catalog:ui
-        version: 1.3.2(@vue-flow/core@1.48.2(vue@3.6.0-beta.17(typescript@6.0.3)))(vue@3.6.0-beta.17(typescript@6.0.3))
-      '@vue-flow/core':
-        specifier: catalog:ui
-        version: 1.48.2(vue@3.6.0-beta.17(typescript@6.0.3))
-      '@vueuse/core':
-        specifier: catalog:ui
-        version: 14.3.0(vue@3.6.0-beta.17(typescript@6.0.3))
-      '@vueuse/shared':
-        specifier: catalog:ui
-        version: 14.3.0(vue@3.6.0-beta.17(typescript@6.0.3))
-      reka-ui:
-        specifier: catalog:ui
-        version: 2.10.1(vue@3.6.0-beta.17(typescript@6.0.3))
-      shiki:
-        specifier: catalog:ui
-        version: 4.3.0
+      '@soubiran/slidev-addon-vite':
+        specifier: workspace:*
+        version: link:../../.packages/@soubiran/slidev-addon-vite
       slidev-addon-inalia:
         specifier: catalog:slidev
         version: 0.2.11(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(lightningcss@1.33.0)(markdown-it@14.3.2)(oxc-parser@0.137.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(tailwindcss@4.3.1)(terser@5.51.2)(typescript@6.0.3)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
       slidev-theme-personal:
         specifier: workspace:*
         version: link:../../theme
-      tailwind-variants:
-        specifier: catalog:ui
-        version: 3.2.2(tailwind-merge@3.6.0)(tailwindcss@4.3.1)
-      vue-demi:
-        specifier: catalog:ui
-        version: 0.14.10(vue@3.6.0-beta.17(typescript@6.0.3))
     devDependencies:
       '@slidev/cli':
         specifier: catalog:build
         version: 52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(lightningcss@1.33.0)(markdown-it@14.3.2)(oxc-parser@0.137.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(terser@5.51.2)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))
       '@vue/tsconfig':
         specifier: catalog:build
-        version: 0.9.1(typescript@6.0.3)(vue@3.6.0-beta.17(typescript@6.0.3))
+        version: 0.9.1(typescript@6.0.3)(vue@3.5.42(typescript@6.0.3))
       typescript:
         specifier: catalog:build
         version: 6.0.3
       vite:
         specifier: catalog:build
         version: 8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)
-      vite-plugin-info:
-        specifier: catalog:vite-talk
-        version: 0.4.1(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
-      vite-plugin-inspect:
-        specifier: catalog:vite-talk
-        version: 11.3.3(@nuxt/kit@3.21.8)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
 
   2026-09-29/src:
     dependencies:
@@ -1764,88 +1442,37 @@ importers:
 
   2026-10-29/src:
     dependencies:
-      '@dagrejs/dagre':
-        specifier: catalog:ui
-        version: 3.0.0
-      '@shikijs/langs':
-        specifier: catalog:ui
-        version: 4.3.0
-      '@shikijs/themes':
-        specifier: catalog:ui
-        version: 4.3.0
-      '@shikijs/transformers':
-        specifier: catalog:ui
-        version: 4.3.0
       '@slidev/client':
         specifier: catalog:slidev
         version: 52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(lightningcss@1.33.0)(oxc-parser@0.137.0)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
-      '@tsparticles/engine':
-        specifier: catalog:ui
-        version: 4.3.0
-      '@tsparticles/plugin-emitters':
-        specifier: catalog:ui
-        version: 4.3.0(@tsparticles/engine@4.3.0)(@tsparticles/plugin-interactivity@4.3.0(@tsparticles/engine@4.3.0))
-      '@tsparticles/slim':
-        specifier: catalog:ui
-        version: 4.3.0
-      '@unovis/ts':
-        specifier: catalog:ui
-        version: 1.4.3-beta.0
-      '@unovis/vue':
-        specifier: catalog:ui
-        version: 1.4.3-beta.0(@unovis/ts@1.4.3-beta.0)(vue@3.6.0-beta.17(typescript@6.0.3))
-      '@vue-flow/background':
-        specifier: catalog:ui
-        version: 1.3.2(@vue-flow/core@1.48.2(vue@3.6.0-beta.17(typescript@6.0.3)))(vue@3.6.0-beta.17(typescript@6.0.3))
-      '@vue-flow/core':
-        specifier: catalog:ui
-        version: 1.48.2(vue@3.6.0-beta.17(typescript@6.0.3))
-      '@vueuse/core':
-        specifier: catalog:ui
-        version: 14.3.0(vue@3.6.0-beta.17(typescript@6.0.3))
-      '@vueuse/shared':
-        specifier: catalog:ui
-        version: 14.3.0(vue@3.6.0-beta.17(typescript@6.0.3))
-      reka-ui:
-        specifier: catalog:ui
-        version: 2.10.1(vue@3.6.0-beta.17(typescript@6.0.3))
-      shiki:
-        specifier: catalog:ui
-        version: 4.3.0
+      '@soubiran/slidev-addon-vite':
+        specifier: workspace:*
+        version: link:../../.packages/@soubiran/slidev-addon-vite
       slidev-addon-inalia:
         specifier: catalog:slidev
         version: 0.2.11(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(lightningcss@1.33.0)(markdown-it@14.3.2)(oxc-parser@0.137.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(tailwindcss@4.3.1)(terser@5.51.2)(typescript@6.0.3)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
       slidev-theme-personal:
         specifier: workspace:*
         version: link:../../theme
-      tailwind-variants:
-        specifier: catalog:ui
-        version: 3.2.2(tailwind-merge@3.6.0)(tailwindcss@4.3.1)
-      vue-demi:
-        specifier: catalog:ui
-        version: 0.14.10(vue@3.6.0-beta.17(typescript@6.0.3))
     devDependencies:
       '@slidev/cli':
         specifier: catalog:build
         version: 52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(lightningcss@1.33.0)(markdown-it@14.3.2)(oxc-parser@0.137.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(terser@5.51.2)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))
       '@vue/tsconfig':
         specifier: catalog:build
-        version: 0.9.1(typescript@6.0.3)(vue@3.6.0-beta.17(typescript@6.0.3))
+        version: 0.9.1(typescript@6.0.3)(vue@3.5.42(typescript@6.0.3))
       typescript:
         specifier: catalog:build
         version: 6.0.3
       vite:
         specifier: catalog:build
         version: 8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)
-      vite-plugin-info:
-        specifier: catalog:vite-talk
-        version: 0.4.1(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
-      vite-plugin-inspect:
-        specifier: catalog:vite-talk
-        version: 11.3.3(@nuxt/kit@3.21.8)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
 
   2026-12-04/src:
     dependencies:
+      '@soubiran/slidev-addon-reactivity':
+        specifier: workspace:*
+        version: link:../../.packages/@soubiran/slidev-addon-reactivity
       '@vueuse/core':
         specifier: catalog:ui
         version: 14.3.0(vue@3.6.0-beta.17(typescript@6.0.3))
@@ -1855,12 +1482,9 @@ importers:
       reka-ui:
         specifier: catalog:ui
         version: 2.10.1(vue@3.6.0-beta.17(typescript@6.0.3))
-      slidev-addon-graph:
-        specifier: catalog:slidev
-        version: 1.0.0(patch_hash=7b1835a607e00a8e66d3af77e0761debd030570abcf4f674389ccd6789988ce7)(@egjs/hammerjs@2.0.17)(@slidev/client@52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(lightningcss@1.33.0)(oxc-parser@0.137.0)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(component-emitter@2.0.0)(keycharm@0.4.0)(uuid@14.0.1)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(vue@3.6.0-beta.17(typescript@6.0.3))
       slidev-addon-inalia:
         specifier: catalog:slidev
-        version: 0.2.11(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(lightningcss@1.33.0)(markdown-it@14.3.2)(oxc-parser@0.137.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(tailwindcss@4.3.1)(terser@5.51.2)(typescript@6.0.3)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
+        version: 0.2.11(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(markdown-it@14.3.2)(oxc-parser@0.131.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(tailwindcss@4.3.1)(terser@5.51.2)(typescript@6.0.3)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
       slidev-theme-personal:
         specifier: workspace:*
         version: link:../../theme
@@ -1870,7 +1494,7 @@ importers:
     devDependencies:
       '@slidev/cli':
         specifier: catalog:build
-        version: 52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(lightningcss@1.33.0)(markdown-it@14.3.2)(oxc-parser@0.137.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(terser@5.51.2)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))
+        version: 52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@nuxt/kit@3.21.8)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(markdown-it@14.3.2)(oxc-parser@0.131.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(terser@5.51.2)(vite-plugin-pwa@1.3.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))
       alien-signals:
         specifier: catalog:ui
         version: 3.2.1
@@ -1944,12 +1568,9 @@ importers:
       '@slidev/cli':
         specifier: catalog:build
         version: 52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@types/markdown-it@14.1.2)(@types/node@26.0.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.3.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(hono@4.13.7)(lightningcss@1.33.0)(markdown-it@14.3.2)(oxc-parser@0.137.0)(playwright-chromium@1.61.1)(postcss@8.5.28)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(terser@5.51.2)(vite-plugin-pwa@1.3.0(vite@8.3.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1)(workbox-window@7.4.1))
-      '@vitejs/plugin-vue':
-        specifier: catalog:build
-        version: 6.0.7(vite@8.3.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(vue@3.6.0-beta.17(typescript@6.0.3))
       '@vue/tsconfig':
         specifier: catalog:build
-        version: 0.9.1(typescript@6.0.3)(vue@3.6.0-beta.17(typescript@6.0.3))
+        version: 0.9.1(typescript@6.0.3)(vue@3.5.42(typescript@6.0.3))
       typescript:
         specifier: catalog:build
         version: 6.0.3
@@ -1990,9 +1611,6 @@ importers:
       '@vueuse/core':
         specifier: catalog:ui
         version: 14.3.0(vue@3.6.0-beta.17(typescript@6.0.3))
-      fireworks-js:
-        specifier: catalog:ui
-        version: 2.10.8
       mermaid:
         specifier: catalog:ui
         version: 11.16.0
@@ -4411,9 +4029,6 @@ packages:
   '@types/hammerjs@2.0.46':
     resolution: {integrity: sha512-ynRvcq6wvqexJ9brDMS4BnBLzmr0e14d6ZJTEShTBWKymQiHwlAyGu0ZPEFI2Fh1U53F7tN9ufClWM5KvqkKOw==}
 
-  '@types/hast@3.0.4':
-    resolution: {integrity: sha512-WPs+bbQw5aCj+x6laNGWLH3wviHtoCv/P3+otBhbOhJgG8qtpdAMlTCxLtsTWA7LH1Oh/bFCHsBn0TPS5m30EQ==}
-
   '@types/hast@3.0.5':
     resolution: {integrity: sha512-rp/ezSWaD1m44dPKICGhiskI13nVr7qTloFwDa/IYkhhf5nzwP+zIQcIJh3WIFSBOy/H1PzB40jPjMDksN4F+g==}
 
@@ -6437,9 +6052,6 @@ packages:
   find-up@5.0.0:
     resolution: {integrity: sha512-78/PXT1wlLLDgTzDs7sjq9hzz0vXD+zn+7wypEe4fXQxCmdmqfGsEPQxmiCSQI3ajFV91bVSsvNtrJRiW6nGng==}
     engines: {node: '>=10'}
-
-  fireworks-js@2.10.8:
-    resolution: {integrity: sha512-UZNxeJvRmQzLisN4iriWXqKojG9TDJqc0dPmkUw0/+AEQQ3w8z1Jx2YdFSiBGSVb/u4dPTQXU109GMVblzhfpg==}
 
   fitty@2.4.2:
     resolution: {integrity: sha512-GNhWgImK4+wEkgEZjBkQMyu5NLSmmryg/CaRP7zYby+TWzCrUou6BHL+iqbjKzJRXMyzuJkH+LBB1+lh4oO77g==}
@@ -8751,10 +8363,6 @@ packages:
       svelte:
         optional: true
 
-  unplugin-utils@0.3.1:
-    resolution: {integrity: sha512-5lWVjgi6vuHhJ526bI4nlCOmkCIF3nnfXkCMDeMJrtdvxTs6ZFCM8oNufGTsDbKv/tJ/xj8RpvXjRuPBZJuJog==}
-    engines: {node: '>=20.19.0'}
-
   unplugin-utils@0.3.2:
     resolution: {integrity: sha512-xVToRh2CTmLk2HnEG7ac4rl1MJTT3RFkpS8B++/SnB0kXvuaavD+n3m/vrzyWQOdJNSZQACnbz01pnppbwV5BA==}
     engines: {node: '>=20.19.0'}
@@ -10278,6 +9886,14 @@ snapshots:
       '@devframes/hub': 0.8.2(devframe@0.8.2(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4))
       vite: 8.3.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)
 
+  '@devframes/vite@0.9.19(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4))(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))':
+    dependencies:
+      devframe: 0.9.19(cac@7.0.0)(srvx@1.0.4)
+      pathe: 2.0.3
+    optionalDependencies:
+      '@devframes/hub': 0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4))
+      vite: 8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)
+
   '@devframes/vite@0.9.19(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4))(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))':
     dependencies:
       devframe: 0.9.19(cac@7.0.0)(srvx@1.0.4)
@@ -11160,7 +10776,7 @@ snapshots:
       '@shikijs/primitive': 4.3.0
       '@shikijs/types': 4.3.0
       '@shikijs/vscode-textmate': 10.0.2
-      '@types/hast': 3.0.4
+      '@types/hast': 3.0.5
       hast-util-to-html: 9.0.5
 
   '@shikijs/core@4.4.3':
@@ -11230,7 +10846,7 @@ snapshots:
     dependencies:
       '@shikijs/types': 4.3.0
       '@shikijs/vscode-textmate': 10.0.2
-      '@types/hast': 3.0.4
+      '@types/hast': 3.0.5
 
   '@shikijs/primitive@4.4.3':
     dependencies:
@@ -11263,7 +10879,7 @@ snapshots:
   '@shikijs/types@4.3.0':
     dependencies:
       '@shikijs/vscode-textmate': 10.0.2
-      '@types/hast': 3.0.4
+      '@types/hast': 3.0.5
 
   '@shikijs/types@4.4.3':
     dependencies:
@@ -12156,6 +11772,86 @@ snapshots:
       - vite
       - webpack
 
+  '@slidev/client@52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(lightningcss@1.33.0)(oxc-parser@0.137.0)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))':
+    dependencies:
+      '@antfu/utils': 9.3.0
+      '@fix-webm-duration/fix': 1.0.1
+      '@iconify-json/carbon': 1.2.27
+      '@iconify-json/ph': 1.2.2
+      '@iconify-json/svg-spinners': 1.2.4
+      '@shikijs/engine-javascript': 4.4.3
+      '@shikijs/magic-move': 4.4.3(react@19.2.7)(shiki@4.4.3)(vue@3.5.42(typescript@6.0.3))
+      '@shikijs/monaco': 4.4.3
+      '@shikijs/vitepress-twoslash': 4.4.3(@nuxt/kit@3.21.8)(typescript@6.0.3)
+      '@slidev/parser': 52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(typescript@6.0.3)(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
+      '@slidev/rough-notation': 0.1.0
+      '@slidev/types': 52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(typescript@6.0.3)(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
+      '@typescript/ata': 0.9.8(typescript@6.0.3)
+      '@unhead/vue': 3.4.0(@oxc-project/types@0.147.0)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(lightningcss@1.33.0)(oxc-parser@0.137.0)(rolldown@1.2.6)(rollup@4.63.2)(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(vue@3.5.42(typescript@6.0.3))
+      '@unocss/extractor-mdc': 66.10.2
+      '@unocss/preset-mini': 66.10.2
+      '@unocss/reset': 66.10.2
+      '@vueuse/core': 14.4.0(vue@3.5.42(typescript@6.0.3))
+      '@vueuse/math': 14.4.0(vue@3.5.42(typescript@6.0.3))
+      '@vueuse/motion': 3.0.3(vue@3.5.42(typescript@6.0.3))
+      ansis: 4.3.1
+      drauu: 1.0.0
+      file-saver: 2.0.5
+      fitty: 2.4.2
+      floating-vue: 5.2.2(@nuxt/kit@3.21.8)(vue@3.5.42(typescript@6.0.3))
+      fuse.js: 7.5.0
+      katex: 0.18.7
+      lz-string: 1.5.0
+      mermaid: 11.16.0
+      monaco-editor: 0.56.0
+      nanotar: 0.3.0
+      pptxgenjs: 4.0.1
+      recordrtc: 5.6.2
+      shiki: 4.4.3
+      typescript: 6.0.3
+      unocss: 66.10.2(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
+      vue: 3.5.42(typescript@6.0.3)
+      vue-router: 5.3.1(@vue/compiler-sfc@3.5.42)(rolldown@1.2.6)(rollup@4.63.2)(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(vue@3.5.42(typescript@6.0.3))
+      yaml: 2.9.0
+    transitivePeerDependencies:
+      - '@devframes/hub'
+      - '@devframes/hub-ui'
+      - '@farmfe/core'
+      - '@modelcontextprotocol/client'
+      - '@modelcontextprotocol/server'
+      - '@nuxt/kit'
+      - '@oxc-project/types'
+      - '@pinia/colada'
+      - '@rspack/core'
+      - '@svgr/core'
+      - '@svgx/core'
+      - '@unhead/cli'
+      - '@unocss/astro'
+      - '@unocss/postcss'
+      - '@unocss/webpack'
+      - '@vitejs/devtools-kit'
+      - '@vue/compiler-sfc'
+      - bun-types-no-globals
+      - cac
+      - crossws
+      - esbuild
+      - lightningcss
+      - magicast
+      - markdown-it-async
+      - ocache
+      - oxc-parser
+      - pinia
+      - react
+      - rolldown
+      - rollup
+      - solid-js
+      - srvx
+      - supports-color
+      - svelte
+      - unloader
+      - vite
+      - webpack
+
   '@slidev/client@52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(lightningcss@1.33.0)(oxc-parser@0.137.0)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))':
     dependencies:
       '@antfu/utils': 9.3.0
@@ -12552,6 +12248,44 @@ snapshots:
       - vite
       - webpack
 
+  '@slidev/parser@52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(typescript@6.0.3)(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))':
+    dependencies:
+      '@antfu/utils': 9.3.0
+      '@slidev/types': 52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(typescript@6.0.3)(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
+      pathe: 2.0.3
+      yaml: 2.9.0
+    transitivePeerDependencies:
+      - '@devframes/hub'
+      - '@devframes/hub-ui'
+      - '@farmfe/core'
+      - '@modelcontextprotocol/client'
+      - '@modelcontextprotocol/server'
+      - '@nuxt/kit'
+      - '@pinia/colada'
+      - '@rspack/core'
+      - '@svgr/core'
+      - '@svgx/core'
+      - '@unocss/astro'
+      - '@unocss/postcss'
+      - '@unocss/webpack'
+      - '@vue/compiler-sfc'
+      - bun-types-no-globals
+      - cac
+      - crossws
+      - esbuild
+      - markdown-it-async
+      - ocache
+      - pinia
+      - rolldown
+      - rollup
+      - srvx
+      - supports-color
+      - svelte
+      - typescript
+      - unloader
+      - vite
+      - webpack
+
   '@slidev/parser@52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(typescript@6.0.3)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))':
     dependencies:
       '@antfu/utils': 9.3.0
@@ -12710,6 +12444,57 @@ snapshots:
       vite-plugin-vue-server-ref: 1.0.0(vite@8.3.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(vue@3.5.42(typescript@6.0.3))
       vue: 3.5.42(typescript@6.0.3)
       vue-router: 5.3.1(@vue/compiler-sfc@3.6.0-beta.17)(rolldown@1.2.6)(rollup@4.63.2)(vite@8.3.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(vue@3.5.42(typescript@6.0.3))
+    transitivePeerDependencies:
+      - '@devframes/hub'
+      - '@devframes/hub-ui'
+      - '@farmfe/core'
+      - '@modelcontextprotocol/client'
+      - '@modelcontextprotocol/server'
+      - '@nuxt/kit'
+      - '@pinia/colada'
+      - '@rspack/core'
+      - '@svgr/core'
+      - '@svgx/core'
+      - '@unocss/astro'
+      - '@unocss/postcss'
+      - '@unocss/webpack'
+      - '@vue/compiler-sfc'
+      - bun-types-no-globals
+      - cac
+      - crossws
+      - esbuild
+      - markdown-it-async
+      - ocache
+      - pinia
+      - rolldown
+      - rollup
+      - srvx
+      - supports-color
+      - svelte
+      - typescript
+      - unloader
+      - vite
+      - webpack
+
+  '@slidev/types@52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(typescript@6.0.3)(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))':
+    dependencies:
+      '@antfu/utils': 9.3.0
+      '@shikijs/markdown-it': 4.4.3
+      '@vitejs/plugin-vue': 6.0.9(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(vue@3.5.42(typescript@6.0.3))
+      '@vitejs/plugin-vue-jsx': 5.1.6(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(vue@3.5.42(typescript@6.0.3))
+      katex: 0.18.7
+      mermaid: 11.16.0
+      monaco-editor: 0.56.0
+      shiki: 4.4.3
+      unocss: 66.10.2(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
+      unplugin-icons: 23.0.1(@vue/compiler-sfc@3.5.42)
+      unplugin-vue-markdown: 32.0.0(rolldown@1.2.6)(rollup@4.63.2)(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
+      vite-plugin-inspect: 12.0.2(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
+      vite-plugin-remote-assets: 2.1.0(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
+      vite-plugin-static-copy: 4.1.1(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
+      vite-plugin-vue-server-ref: 1.0.0(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(vue@3.5.42(typescript@6.0.3))
+      vue: 3.5.42(typescript@6.0.3)
+      vue-router: 5.3.1(@vue/compiler-sfc@3.5.42)(rolldown@1.2.6)(rollup@4.63.2)(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(vue@3.5.42(typescript@6.0.3))
     transitivePeerDependencies:
       - '@devframes/hub'
       - '@devframes/hub-ui'
@@ -13338,10 +13123,6 @@ snapshots:
 
   '@types/hammerjs@2.0.46': {}
 
-  '@types/hast@3.0.4':
-    dependencies:
-      '@types/unist': 3.0.3
-
   '@types/hast@3.0.5':
     dependencies:
       '@types/unist': 3.0.3
@@ -13573,6 +13354,26 @@ snapshots:
 
   '@ungap/structured-clone@1.3.2': {}
 
+  '@unhead/bundler@3.4.0(@oxc-project/types@0.147.0)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(lightningcss@1.33.0)(oxc-parser@0.137.0)(rolldown@1.2.6)(rollup@4.63.2)(unhead@3.4.0(rolldown@1.2.6)(rollup@4.63.2)(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))':
+    dependencies:
+      magic-string: 1.3.1
+      oxc-walker: 1.1.1(@oxc-project/types@0.147.0)(oxc-parser@0.137.0)(rolldown@1.2.6)
+      unhead: 3.4.0(rolldown@1.2.6)(rollup@4.63.2)(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
+      unplugin: 3.3.0(rolldown@1.2.6)(rollup@4.63.2)(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
+    optionalDependencies:
+      '@vitejs/devtools-kit': 0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
+      lightningcss: 1.33.0
+      oxc-parser: 0.137.0
+      rolldown: 1.2.6
+      vite: 8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)
+    transitivePeerDependencies:
+      - '@farmfe/core'
+      - '@oxc-project/types'
+      - '@rspack/core'
+      - bun-types-no-globals
+      - rollup
+      - unloader
+
   '@unhead/bundler@3.4.0(@oxc-project/types@0.147.0)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(lightningcss@1.33.0)(oxc-parser@0.137.0)(rolldown@1.2.6)(rollup@4.63.2)(unhead@3.4.0(rolldown@1.2.6)(rollup@4.63.2)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))':
     dependencies:
       magic-string: 1.3.1
@@ -13666,6 +13467,29 @@ snapshots:
       - '@oxc-project/types'
       - '@rspack/core'
       - bun-types-no-globals
+      - rollup
+      - unloader
+
+  '@unhead/vue@3.4.0(@oxc-project/types@0.147.0)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(lightningcss@1.33.0)(oxc-parser@0.137.0)(rolldown@1.2.6)(rollup@4.63.2)(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(vue@3.5.42(typescript@6.0.3))':
+    dependencies:
+      '@unhead/bundler': 3.4.0(@oxc-project/types@0.147.0)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(lightningcss@1.33.0)(oxc-parser@0.137.0)(rolldown@1.2.6)(rollup@4.63.2)(unhead@3.4.0(rolldown@1.2.6)(rollup@4.63.2)(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
+      hookable: 6.1.1
+      unhead: 3.4.0(rolldown@1.2.6)(rollup@4.63.2)(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
+      unplugin: 3.3.0(rolldown@1.2.6)(rollup@4.63.2)(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
+      vue: 3.5.42(typescript@6.0.3)
+    optionalDependencies:
+      vite: 8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)
+    transitivePeerDependencies:
+      - '@farmfe/core'
+      - '@oxc-project/types'
+      - '@rspack/core'
+      - '@unhead/cli'
+      - '@vitejs/devtools-kit'
+      - bun-types-no-globals
+      - esbuild
+      - lightningcss
+      - oxc-parser
+      - rolldown
       - rollup
       - unloader
 
@@ -13818,7 +13642,7 @@ snapshots:
       pathe: 2.0.3
       perfect-debounce: 2.1.0
       tinyglobby: 0.2.17
-      unplugin-utils: 0.3.1
+      unplugin-utils: 0.3.2
 
   '@unocss/config@66.10.2':
     dependencies:
@@ -13891,6 +13715,28 @@ snapshots:
       '@unocss/core': 66.10.2
       '@unocss/rule-utils': 66.10.2
       '@vitejs/devtools-kit': 0.7.3(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(srvx@1.0.4)(vite@8.3.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
+      colorette: 2.0.20
+      devframe: 0.9.19(cac@7.0.0)(srvx@1.0.4)
+      tinyglobby: 0.2.17
+      unplugin-utils: 0.3.2
+    transitivePeerDependencies:
+      - '@devframes/hub'
+      - '@devframes/hub-ui'
+      - '@modelcontextprotocol/client'
+      - cac
+      - crossws
+      - ocache
+      - srvx
+      - vite
+
+  '@unocss/inspector@66.10.2(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(srvx@1.0.4)(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))':
+    dependencies:
+      '@devframes/service-shiki': 0.9.19(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4))
+      '@devframes/vite': 0.9.19(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4))(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
+      '@unocss/config': 66.10.2
+      '@unocss/core': 66.10.2
+      '@unocss/rule-utils': 66.10.2
+      '@vitejs/devtools-kit': 0.7.3(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(srvx@1.0.4)(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
       colorette: 2.0.20
       devframe: 0.9.19(cac@7.0.0)(srvx@1.0.4)
       tinyglobby: 0.2.17
@@ -14169,6 +14015,27 @@ snapshots:
       - ocache
       - srvx
 
+  '@unocss/vite@66.10.2(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(srvx@1.0.4)(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))':
+    dependencies:
+      '@jridgewell/remapping': 2.3.5
+      '@unocss/config': 66.10.2
+      '@unocss/core': 66.10.2
+      '@unocss/inspector': 66.10.2(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(srvx@1.0.4)(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
+      chokidar: 5.0.0
+      magic-string: 1.3.1
+      pathe: 2.0.3
+      tinyglobby: 0.2.17
+      unplugin-utils: 0.3.2
+      vite: 8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)
+    transitivePeerDependencies:
+      - '@devframes/hub'
+      - '@devframes/hub-ui'
+      - '@modelcontextprotocol/client'
+      - cac
+      - crossws
+      - ocache
+      - srvx
+
   '@unocss/vite@66.10.2(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))':
     dependencies:
       '@jridgewell/remapping': 2.3.5
@@ -14221,7 +14088,7 @@ snapshots:
       magic-string: 0.30.21
       pathe: 2.0.3
       tinyglobby: 0.2.17
-      unplugin-utils: 0.3.1
+      unplugin-utils: 0.3.2
       vite: 8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)
 
   '@unocss/vite@66.7.3(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))':
@@ -14234,7 +14101,7 @@ snapshots:
       magic-string: 0.30.21
       pathe: 2.0.3
       tinyglobby: 0.2.17
-      unplugin-utils: 0.3.1
+      unplugin-utils: 0.3.2
       vite: 8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)
 
   '@unovis/dagre-layout@0.8.8-2':
@@ -14477,6 +14344,12 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
+  '@vitejs/plugin-vue@6.0.7(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(vue@3.6.0-beta.17(typescript@6.0.3))':
+    dependencies:
+      '@rolldown/pluginutils': 1.0.1
+      vite: 8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)
+      vue: 3.6.0-beta.17(typescript@6.0.3)
+
   '@vitejs/plugin-vue@6.0.7(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(vue@3.6.0-beta.17(typescript@6.0.3))':
     dependencies:
       '@rolldown/pluginutils': 1.0.1
@@ -14549,6 +14422,14 @@ snapshots:
       magic-string: 0.30.21
     optionalDependencies:
       vite: 8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)
+
+  '@vitest/mocker@4.1.9(vite@8.3.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))':
+    dependencies:
+      '@vitest/spy': 4.1.9
+      estree-walker: 3.0.3
+      magic-string: 0.30.21
+    optionalDependencies:
+      vite: 8.3.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)
 
   '@vitest/pretty-format@4.1.9':
     dependencies:
@@ -14824,13 +14705,6 @@ snapshots:
       '@vueuse/shared': 13.9.0(vue@3.6.0-beta.17(typescript@6.0.3))
       vue: 3.6.0-beta.17(typescript@6.0.3)
 
-  '@vueuse/core@14.3.0(vue@3.5.42(typescript@6.0.3))':
-    dependencies:
-      '@types/web-bluetooth': 0.0.21
-      '@vueuse/metadata': 14.3.0
-      '@vueuse/shared': 14.3.0(vue@3.5.42(typescript@6.0.3))
-      vue: 3.5.42(typescript@6.0.3)
-
   '@vueuse/core@14.3.0(vue@3.6.0-beta.17(typescript@6.0.3))':
     dependencies:
       '@types/web-bluetooth': 0.0.21
@@ -14844,6 +14718,13 @@ snapshots:
       '@vueuse/metadata': 14.4.0
       '@vueuse/shared': 14.4.0(vue@3.5.42(typescript@6.0.3))
       vue: 3.5.42(typescript@6.0.3)
+
+  '@vueuse/core@14.4.0(vue@3.6.0-beta.17(typescript@6.0.3))':
+    dependencies:
+      '@types/web-bluetooth': 0.0.21
+      '@vueuse/metadata': 14.4.0
+      '@vueuse/shared': 14.4.0(vue@3.6.0-beta.17(typescript@6.0.3))
+      vue: 3.6.0-beta.17(typescript@6.0.3)
 
   '@vueuse/math@14.4.0(vue@3.5.42(typescript@6.0.3))':
     dependencies:
@@ -14887,10 +14768,6 @@ snapshots:
     dependencies:
       vue: 3.6.0-beta.17(typescript@6.0.3)
 
-  '@vueuse/shared@14.3.0(vue@3.5.42(typescript@6.0.3))':
-    dependencies:
-      vue: 3.5.42(typescript@6.0.3)
-
   '@vueuse/shared@14.3.0(vue@3.6.0-beta.17(typescript@6.0.3))':
     dependencies:
       vue: 3.6.0-beta.17(typescript@6.0.3)
@@ -14898,6 +14775,10 @@ snapshots:
   '@vueuse/shared@14.4.0(vue@3.5.42(typescript@6.0.3))':
     dependencies:
       vue: 3.5.42(typescript@6.0.3)
+
+  '@vueuse/shared@14.4.0(vue@3.6.0-beta.17(typescript@6.0.3))':
+    dependencies:
+      vue: 3.6.0-beta.17(typescript@6.0.3)
 
   '@yuku-codegen/binding-android-arm64@0.8.7':
     optional: true
@@ -16339,8 +16220,6 @@ snapshots:
       locate-path: 6.0.0
       path-exists: 4.0.0
 
-  fireworks-js@2.10.8: {}
-
   fitty@2.4.2: {}
 
   flat-cache@4.0.1:
@@ -17338,7 +17217,7 @@ snapshots:
 
   mdast-util-math@3.0.0:
     dependencies:
-      '@types/hast': 3.0.4
+      '@types/hast': 3.0.5
       '@types/mdast': 4.0.4
       devlop: 1.1.0
       longest-streak: 3.1.0
@@ -18206,8 +18085,8 @@ snapshots:
       '@internationalized/date': 3.12.2
       '@internationalized/number': 3.6.7
       '@tanstack/vue-virtual': 3.13.30(vue@3.5.42(typescript@6.0.3))
-      '@vueuse/core': 14.3.0(vue@3.5.42(typescript@6.0.3))
-      '@vueuse/shared': 14.3.0(vue@3.5.42(typescript@6.0.3))
+      '@vueuse/core': 14.4.0(vue@3.5.42(typescript@6.0.3))
+      '@vueuse/shared': 14.4.0(vue@3.5.42(typescript@6.0.3))
       aria-hidden: 1.2.6
       defu: 6.1.7
       ohash: 2.0.11
@@ -18222,8 +18101,8 @@ snapshots:
       '@internationalized/date': 3.12.2
       '@internationalized/number': 3.6.7
       '@tanstack/vue-virtual': 3.13.30(vue@3.6.0-beta.17(typescript@6.0.3))
-      '@vueuse/core': 14.3.0(vue@3.6.0-beta.17(typescript@6.0.3))
-      '@vueuse/shared': 14.3.0(vue@3.6.0-beta.17(typescript@6.0.3))
+      '@vueuse/core': 14.4.0(vue@3.6.0-beta.17(typescript@6.0.3))
+      '@vueuse/shared': 14.4.0(vue@3.6.0-beta.17(typescript@6.0.3))
       aria-hidden: 1.2.6
       defu: 6.1.7
       ohash: 2.0.11
@@ -18466,7 +18345,7 @@ snapshots:
       '@shikijs/themes': 4.3.0
       '@shikijs/types': 4.3.0
       '@shikijs/vscode-textmate': 10.0.2
-      '@types/hast': 3.0.4
+      '@types/hast': 3.0.5
 
   shiki@4.4.3:
     dependencies:
@@ -18532,6 +18411,22 @@ snapshots:
       vis-network: 10.1.0(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0)(keycharm@0.4.0)(uuid@14.0.1)(vis-data@8.0.4(uuid@14.0.1)(vis-util@6.0.0(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0)))(vis-util@6.0.0(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0))
       vis-util: 6.0.0(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0)
       vite: 8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)
+      vue: 3.6.0-beta.17(typescript@6.0.3)
+    transitivePeerDependencies:
+      - '@egjs/hammerjs'
+      - component-emitter
+      - keycharm
+      - uuid
+
+  slidev-addon-graph@1.0.0(patch_hash=7b1835a607e00a8e66d3af77e0761debd030570abcf4f674389ccd6789988ce7)(@egjs/hammerjs@2.0.17)(@slidev/client@52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.3.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(lightningcss@1.33.0)(oxc-parser@0.137.0)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(vite@8.3.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(component-emitter@2.0.0)(keycharm@0.4.0)(uuid@14.0.1)(vite@8.3.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(vue@3.6.0-beta.17(typescript@6.0.3)):
+    dependencies:
+      '@slidev/client': 52.19.0(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(@modelcontextprotocol/server@2.0.0)(@nuxt/kit@3.21.8)(@oxc-project/types@0.147.0)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@1.0.4)(vite@8.3.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(lightningcss@1.33.0)(oxc-parser@0.137.0)(react@19.2.7)(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(vite@8.3.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
+      '@vueuse/core': 13.9.0(vue@3.6.0-beta.17(typescript@6.0.3))
+      chroma-js: 3.2.0
+      vis-data: 8.0.4(uuid@14.0.1)(vis-util@6.0.0(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0))
+      vis-network: 10.1.0(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0)(keycharm@0.4.0)(uuid@14.0.1)(vis-data@8.0.4(uuid@14.0.1)(vis-util@6.0.0(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0)))(vis-util@6.0.0(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0))
+      vis-util: 6.0.0(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0)
+      vite: 8.3.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)
       vue: 3.6.0-beta.17(typescript@6.0.3)
     transitivePeerDependencies:
       - '@egjs/hammerjs'
@@ -19221,6 +19116,22 @@ snapshots:
 
   undici-types@8.3.0: {}
 
+  unhead@3.4.0(rolldown@1.2.6)(rollup@4.63.2)(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)):
+    dependencies:
+      hookable: 6.1.1
+      unplugin: 3.3.0(rolldown@1.2.6)(rollup@4.63.2)(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
+    optionalDependencies:
+      vite: 8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)
+    transitivePeerDependencies:
+      - '@farmfe/core'
+      - '@rspack/core'
+      - bun-types-no-globals
+      - esbuild
+      - rolldown
+      - rollup
+      - unloader
+      - webpack
+
   unhead@3.4.0(rolldown@1.2.6)(rollup@4.63.2)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)):
     dependencies:
       hookable: 6.1.1
@@ -19386,6 +19297,38 @@ snapshots:
       - srvx
       - vite
 
+  unocss@66.10.2(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)):
+    dependencies:
+      '@unocss/cli': 66.10.2
+      '@unocss/core': 66.10.2
+      '@unocss/preset-attributify': 66.10.2
+      '@unocss/preset-icons': 66.10.2
+      '@unocss/preset-mini': 66.10.2
+      '@unocss/preset-tagify': 66.10.2
+      '@unocss/preset-typography': 66.10.2
+      '@unocss/preset-uno': 66.10.2
+      '@unocss/preset-web-fonts': 66.10.2
+      '@unocss/preset-wind': 66.10.2
+      '@unocss/preset-wind3': 66.10.2
+      '@unocss/preset-wind4': 66.10.2
+      '@unocss/rollup': 66.10.2(rolldown@1.2.6)(rollup@4.63.2)
+      '@unocss/transformer-attributify-jsx': 66.10.2
+      '@unocss/transformer-compile-class': 66.10.2
+      '@unocss/transformer-directives': 66.10.2
+      '@unocss/transformer-variant-group': 66.10.2
+      '@unocss/vite': 66.10.2(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(srvx@1.0.4)(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
+    transitivePeerDependencies:
+      - '@devframes/hub'
+      - '@devframes/hub-ui'
+      - '@modelcontextprotocol/client'
+      - cac
+      - crossws
+      - ocache
+      - rolldown
+      - rollup
+      - srvx
+      - vite
+
   unocss@66.10.2(@devframes/hub@0.9.19(crossws@0.4.12(srvx@1.0.4))(devframe@0.9.19(cac@7.0.0)(srvx@1.0.4)))(cac@7.0.0)(crossws@0.4.12(srvx@1.0.4))(rolldown@1.2.6)(rollup@4.63.2)(srvx@1.0.4)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)):
     dependencies:
       '@unocss/cli': 66.10.2
@@ -19515,11 +19458,6 @@ snapshots:
       unplugin: 2.3.11
     optionalDependencies:
       '@vue/compiler-sfc': 3.6.0-beta.17
-
-  unplugin-utils@0.3.1:
-    dependencies:
-      pathe: 2.0.3
-      picomatch: 4.0.7
 
   unplugin-utils@0.3.2:
     dependencies:
@@ -19764,25 +19702,25 @@ snapshots:
       '@egjs/hammerjs': 2.0.17
       component-emitter: 2.0.0
 
-  vite-dev-rpc@1.1.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)):
+  vite-dev-rpc@1.1.0(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)):
     dependencies:
       birpc: 2.9.0
-      vite: 8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)
-      vite-hot-client: 2.2.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
+      vite: 8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)
+      vite-hot-client: 2.2.0(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
 
-  vite-hot-client@2.2.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)):
+  vite-hot-client@2.2.0(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)):
     dependencies:
-      vite: 8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)
+      vite: 8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)
 
-  vite-plugin-info@0.4.1(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)):
+  vite-plugin-info@0.4.1(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)):
     dependencies:
       ci-info: 3.9.0
       git-repo-info: 2.1.1
       parse-github-url: 1.0.4
       remote-origin-url: 2.0.0
-      vite: 8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)
+      vite: 8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)
 
-  vite-plugin-inspect@11.3.3(@nuxt/kit@3.21.8)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)):
+  vite-plugin-inspect@11.3.3(@nuxt/kit@3.21.8)(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)):
     dependencies:
       ansis: 4.3.1
       debug: 4.4.3
@@ -19791,9 +19729,9 @@ snapshots:
       open: 10.2.0
       perfect-debounce: 2.1.0
       sirv: 3.0.2
-      unplugin-utils: 0.3.1
-      vite: 8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)
-      vite-dev-rpc: 1.1.0(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
+      unplugin-utils: 0.3.2
+      vite: 8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)
+      vite-dev-rpc: 1.1.0(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
     optionalDependencies:
       '@nuxt/kit': 3.21.8
     transitivePeerDependencies:
@@ -20155,6 +20093,34 @@ snapshots:
     transitivePeerDependencies:
       - msw
 
+  vitest@4.1.9(@types/node@26.0.1)(happy-dom@20.10.6)(vite@8.3.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)):
+    dependencies:
+      '@vitest/expect': 4.1.9
+      '@vitest/mocker': 4.1.9(vite@8.3.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
+      '@vitest/pretty-format': 4.1.9
+      '@vitest/runner': 4.1.9
+      '@vitest/snapshot': 4.1.9
+      '@vitest/spy': 4.1.9
+      '@vitest/utils': 4.1.9
+      es-module-lexer: 2.2.0
+      expect-type: 1.4.0
+      magic-string: 0.30.21
+      obug: 2.1.4
+      pathe: 2.0.3
+      picomatch: 4.0.7
+      std-env: 4.1.0
+      tinybench: 2.9.0
+      tinyexec: 1.3.0
+      tinyglobby: 0.2.17
+      tinyrainbow: 3.1.0
+      vite: 8.3.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)
+      why-is-node-running: 2.3.0
+    optionalDependencies:
+      '@types/node': 26.0.1
+      happy-dom: 20.10.6
+    transitivePeerDependencies:
+      - msw
+
   vt-pbf@3.1.3:
     dependencies:
       '@mapbox/point-geometry': 0.1.0
@@ -20186,6 +20152,38 @@ snapshots:
   vue-resize@2.0.0-alpha.1(vue@3.5.42(typescript@6.0.3)):
     dependencies:
       vue: 3.5.42(typescript@6.0.3)
+
+  vue-router@5.3.1(@vue/compiler-sfc@3.5.42)(rolldown@1.2.6)(rollup@4.63.2)(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(vue@3.5.42(typescript@6.0.3)):
+    dependencies:
+      '@vue-macros/common': 3.1.4(vue@3.5.42(typescript@6.0.3))
+      '@vue/devtools-api': 8.1.5
+      ast-walker-scope: 0.9.0
+      chokidar: 5.0.0
+      confbox: 0.2.4
+      local-pkg: 1.2.1
+      magic-string: 0.30.21
+      mlly: 1.8.2
+      muggle-string: 0.4.1
+      nostics: 1.2.0
+      pathe: 2.0.3
+      picomatch: 4.0.7
+      scule: 1.3.0
+      tinyglobby: 0.2.17
+      unplugin: 3.3.0(rolldown@1.2.6)(rollup@4.63.2)(vite@8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))
+      unplugin-utils: 0.3.2
+      vue: 3.5.42(typescript@6.0.3)
+    optionalDependencies:
+      '@vue/compiler-sfc': 3.5.42
+      vite: 8.1.0(@types/node@25.9.4)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)
+    transitivePeerDependencies:
+      - '@farmfe/core'
+      - '@rspack/core'
+      - bun-types-no-globals
+      - esbuild
+      - rolldown
+      - rollup
+      - unloader
+      - webpack
 
   vue-router@5.3.1(@vue/compiler-sfc@3.5.42)(rolldown@1.2.6)(rollup@4.63.2)(vite@8.1.0(@types/node@26.0.1)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(vue@3.5.42(typescript@6.0.3)):
     dependencies:

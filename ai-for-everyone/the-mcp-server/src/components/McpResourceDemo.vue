@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useIsSlideActive } from '@slidev/client'
+import ChatAnimation from 'slidev-theme-personal/components/Chat/ChatAnimation.vue'
 import { ref, useId, watch } from 'vue'
-import ChatAnimation from '../../../../theme/components/Chat/ChatAnimation.vue'
 import { mcpResources as resources } from '../data/mcp-resources'
 
 const pickerOpen = ref(false)

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useSlideContext } from '@slidev/client'
-import DiagramPanel from '@theme/components/DiagramPanel.vue'
+import DiagramPanel from 'slidev-theme-personal/components/DiagramPanel.vue'
 import { computed } from 'vue'
 
 const props = defineProps<{

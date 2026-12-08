@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import ChatAnimation from '@theme/components/Chat/ChatAnimation.vue'
-import ChatToolCall from '@theme/components/Chat/ChatToolCall.vue'
+import ChatAnimation from 'slidev-theme-personal/components/Chat/ChatAnimation.vue'
+import ChatToolCall from 'slidev-theme-personal/components/Chat/ChatToolCall.vue'
 
 const prompt = 'Create an issue in acme/project-dashboard to confirm project deletion.'
 const args = JSON.stringify({

@@ -297,20 +297,6 @@ layout: outro
 class: relative
 ---
 
-<h1 class="text-4xl font-serif">
-  Looking for more?
-</h1>
-
-<ul class="op-80">
-  <li>Check out the docs on <a href="https://hub.nuxt.com" target="_blank">hub.nuxt.com</a></li>
-  <li>Deploy your first app in minutes on <a href="https://admin.hub.nuxt.com" target="_blank">admin.hub.nuxt.com</a></li>
-  <li>Follow <a href="https://twitter.com/atinux" target="_blank">Sébastien (@atinux)</a> on X</li>
-  <li>Join the <a href="https://discord.gg/vW89dsVqBF" target="_blank">Nuxt Hub Discord</a></li>
-</ul>
-
-<!--
-Thank you! I really hope you enjoyed this presentation. And if you have any questions, feel free to ask in the chat.
--->
 
 ---
 layout: inalia-feedback

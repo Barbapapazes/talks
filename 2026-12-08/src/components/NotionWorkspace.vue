@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { useIsSlideActive } from '@slidev/client'
-import ChatInput from '@theme/components/Chat/ChatInput.vue'
-import ChatMessage from '@theme/components/Chat/ChatMessage.vue'
-import ChatWindow from '@theme/components/Chat/ChatWindow.vue'
+import ChatInput from 'slidev-theme-personal/components/Chat/ChatInput.vue'
+import ChatMessage from 'slidev-theme-personal/components/Chat/ChatMessage.vue'
+import ChatWindow from 'slidev-theme-personal/components/Chat/ChatWindow.vue'
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 
 interface WikiPage {

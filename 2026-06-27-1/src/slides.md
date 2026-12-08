@@ -12,8 +12,8 @@ codeCopy: false
 transition: fade-out
 theme: slidev-theme-personal
 addons:
+  - "@soubiran/slidev-addon-reactivity"
   - slidev-addon-inalia
-  - slidev-addon-graph
 title: "La réactivité et les signaux : démystifions la magie du frontend"
 titleTemplate: '%s - Estéban Soubiran'
 author: Estéban Soubiran
@@ -52,7 +52,7 @@ Et en faite, vous l'avez tous déjà vue et manipulée...[click]...avec Excel.
 
 ---
 name: L'Excel
-layout: center-top-card
+layout: top-center-card
 transition: slide-up
 img: https://images.unsplash.com/photo-1533090161767-e6ffed986c88?q=80&w=3538&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
 imgClass: object-bottom
@@ -230,7 +230,7 @@ Deux représentation distinctes pour faciliter la suite.
 ---
 layout: bottom-left-card
 transition: slide-up
-cardClass: w-80
+positionClass: w-80
 img: https://images.unsplash.com/photo-1447433819943-74a20887a81e?q=80&w=2292&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
 ready: true
 ---
@@ -495,7 +495,7 @@ C'est d'ailleurs l'un des grands changements dans Vue Vapor où la ganularité d
 
 ---
 name: Outro
-layout: outro2
+layout: outro
 ready: true
 ---
 

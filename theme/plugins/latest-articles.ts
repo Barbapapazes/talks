@@ -1,5 +1,5 @@
 import type { PluginOption } from 'vite'
-import type { Article } from '../types/article'
+import type { Article } from '../types/article.ts'
 
 export default function latestArticles() {
   const virtualModuleId = 'virtual:latest-articles'

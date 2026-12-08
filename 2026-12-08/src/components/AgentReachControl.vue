@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import DiagramPanel from '@theme/components/DiagramPanel.vue'
+import DiagramPanel from 'slidev-theme-personal/components/DiagramPanel.vue'
 
 const placements = [
   {

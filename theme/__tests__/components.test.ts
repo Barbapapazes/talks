@@ -514,9 +514,9 @@ describe('modal', () => {
 })
 
 describe('progressiveList', () => {
-  it('keeps rendering legacy string items with HTML and inline code', () => {
+  it('renders object labels with HTML and inline code', () => {
     const wrapper = mount(ProgressiveList, {
-      props: { items: ['<span>Portfolio</span>', 'Build `apps`'] },
+      props: { items: [{ label: '<span>Portfolio</span>' }, { label: 'Build `apps`' }] },
       global: { directives: { click: {} } },
     })
 
@@ -528,9 +528,9 @@ describe('progressiveList', () => {
     expect(wrapper.findAll('.inline-flex')).toHaveLength(0)
   })
 
-  it('renders mixed items with optional icons and dims them as they are revealed', () => {
+  it('renders items with optional icons and dims them as they are revealed', () => {
     const items = [
-      'Portfolio',
+      { label: 'Portfolio' },
       { label: 'SaaS `apps`', icon: 'i-ph-cloud-duotone' },
       { label: 'Internal tools' },
     ]
@@ -567,7 +567,7 @@ describe('progressiveList', () => {
 
       return mount(ProgressiveList, {
         props: {
-          items: ['Glitches', 'Cyclic dependencies', 'Mutable state'],
+          items: [{ label: 'Glitches' }, { label: 'Cyclic dependencies' }, { label: 'Mutable state' }],
         },
         global: {
           directives: {
@@ -594,10 +594,9 @@ describe('progressiveList', () => {
 })
 
 describe('recapList', () => {
-  it('renders the title and each recap item', () => {
+  it('renders recap items without owning the slide title', () => {
     const wrapper = mount(RecapList, {
       props: {
-        title: 'Vite en 3 points',
         items: [
           {
             title: 'Un serveur web pour le développement',
@@ -620,6 +619,7 @@ describe('recapList', () => {
       },
     })
 
+    expect(wrapper.find('h1').exists()).toBe(false)
     expect(wrapper.findAll('[data-recap-list-item]')).toHaveLength(3)
     expect(wrapper.html()).toMatchSnapshot()
   })

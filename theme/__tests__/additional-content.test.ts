@@ -77,6 +77,6 @@ describe('additional content QR', () => {
     state.$frontmatter.additionalContentUrl = 'https://example.com'
     const wrapper = shallowMount(AdditionalContent)
 
-    expect(wrapper.text()).toContain('Contenu additionnel')
+    expect(wrapper.text()).toContain('Additional content')
   })
 })

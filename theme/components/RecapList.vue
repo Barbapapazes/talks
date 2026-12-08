@@ -5,7 +5,6 @@ interface RecapListItem {
 }
 
 interface RecapListProps {
-  title: string
   items: RecapListItem[]
 }
 
@@ -13,11 +12,7 @@ const props = defineProps<RecapListProps>()
 </script>
 
 <template>
-  <div class="mx-auto flex w-full max-w-5xl flex-col gap-8 px-6">
-    <h1 v-click class="text-3xl font-semibold tracking-tight text-balance text-white">
-      {{ props.title }}
-    </h1>
-
+  <div class="mx-auto w-full max-w-5xl px-6">
     <div class="flex flex-col gap-5">
       <article
         v-for="(item, index) in props.items"

@@ -1,0 +1,4 @@
+{
+  "extends": "../../../tsconfig.node.json",
+  "include": ["vite.ts", "plugins/**/*.ts", "vitest.config.ts"]
+}

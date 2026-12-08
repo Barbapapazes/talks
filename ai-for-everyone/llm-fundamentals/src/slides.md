@@ -257,8 +257,9 @@ layout: recap
 timing: 0.8
 ---
 
+<h1 v-click class="mx-auto mb-8 w-full max-w-5xl px-6 text-3xl font-semibold tracking-tight text-balance text-white">What to remember</h1>
+
 <RecapList
-  title="What to remember"
   :items="[
     {
       title: 'Learned patterns, not handwritten rules',
@@ -305,7 +306,7 @@ Donc là, vous avez 3 cartes d'identité. La question, c'est : comment ça se li
 ---
 name: Thank you
 group: Closing
-layout: outro2
+layout: outro
 customFeedbackUrl: https://api.inalia.app/f/QiA48c
 additionalContentUrl: https://beta.soubiran.dev/newsletter
 additionalContentLabel: Get the next episodes

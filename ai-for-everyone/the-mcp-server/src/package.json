@@ -36,7 +36,6 @@
   },
   "devDependencies": {
     "@slidev/cli": "catalog:build",
-    "@vitejs/plugin-vue": "catalog:build",
     "@vue/tsconfig": "catalog:build",
     "typescript": "catalog:build"
   }

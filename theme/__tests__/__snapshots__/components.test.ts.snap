@@ -173,9 +173,8 @@ exports[`icon > renders correctly with a name 1`] = `"<span class="inline-flex i
 
 exports[`icon > renders correctly with a name and class 1`] = `"<span class="inline-flex i-ph-house-duotone size-4"></span>"`;
 
-exports[`recapList > renders the title and each recap item 1`] = `
-"<div class="mx-auto flex w-full max-w-5xl flex-col gap-8 px-6">
-  <h1 class="text-3xl font-semibold tracking-tight text-balance text-white">Vite en 3 points</h1>
+exports[`recapList > renders recap items without owning the slide title 1`] = `
+"<div class="mx-auto w-full max-w-5xl px-6">
   <div class="flex flex-col gap-5">
     <article data-recap-list-item="" class="rounded-3xl border border-white/15 bg-white/10 px-6 py-5 shadow-2xl backdrop-blur-sm">
       <div class="flex gap-5">

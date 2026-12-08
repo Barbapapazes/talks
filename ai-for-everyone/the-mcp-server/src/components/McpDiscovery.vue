@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { useIsSlideActive, useSlideContext } from '@slidev/client'
+import InspectJson from 'slidev-theme-personal/components/Inspect/InspectJson.vue'
+import MessageLog from 'slidev-theme-personal/components/MessageLog.vue'
+import Modal from 'slidev-theme-personal/components/Modal.vue'
 import { ref, useTemplateRef, watch } from 'vue'
-import InspectJson from '../../../../theme/components/Inspect/InspectJson.vue'
-import MessageLog from '../../../../theme/components/MessageLog.vue'
-import Modal from '../../../../theme/components/Modal.vue'
 import { discoveryMessages } from '../data/mcp-discovery'
 import { protocolVersion } from '../data/mcp-protocol'
 

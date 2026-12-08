@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useSlideContext } from '@slidev/client'
-import ProbabilityBar from '@theme/components/ai/ProbabilityBar.vue'
-import DiagramPanel from '@theme/components/DiagramPanel.vue'
+import ProbabilityBar from 'slidev-theme-personal/components/ai/ProbabilityBar.vue'
+import DiagramPanel from 'slidev-theme-personal/components/DiagramPanel.vue'
 import { computed, onUnmounted, ref, watch } from 'vue'
 import { sentence } from '../../../llm-fundamentals/src/data/language-model-example'
 

@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import Rain from '../components/Rain.vue'
+import Rain from '@soubiran/slidev-addon-vite/components/Rain.vue'
 
 const CONFUSED_EMOJIS = ['🤔', '😕', '😵', '😵‍💫', '❓', '❔', '🙃', '🫠'] as const
 </script>

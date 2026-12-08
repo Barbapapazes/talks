@@ -534,8 +534,9 @@ ready: true
 layout: recap
 ---
 
+<h1 v-click class="mx-auto mb-8 w-full max-w-5xl px-6 text-3xl font-semibold tracking-tight text-balance text-white">What to remember</h1>
+
 <RecapList
-  title="What to remember"
   :items="[
     {
       title: 'Fixed weights, changing representations',
@@ -574,7 +575,7 @@ That gives us a basis for the later episode on benchmarks, price and performance
 ---
 name: Thank you
 group: Closing
-layout: outro2
+layout: outro
 additionalContentUrl: https://beta.soubiran.dev/newsletter
 additionalContentLabel: Get the next episodes
 ready: false
