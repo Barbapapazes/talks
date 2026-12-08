@@ -184,53 +184,129 @@ All numbers are illustrative. Real scores cover the entire vocabulary.
 -->
 
 ---
-name: What is a neuron?
+name: Back inside the Transformer
 group: Parameters
-ready: false
+ready: true
+clicks: 4
 ---
 
-# What is a neuron?
+<script setup>
+import TransformerProbabilities from '../../llm-fundamentals/src/components/TransformerProbabilities.vue'
+</script>
+
+# Back inside the Transformer
+
+<TransformerProbabilities />
+
+<!--
+We have located the learned parameters. Let's put them back into the picture
+from LLM fundamentals, using the same example: The capital of France is.
+
+[click] The token representations go into the Transformer.
+[click] Attention lets each position combine information from the context it can access.
+The highlighted links show information flowing into the last position.
+[click] The MLP transforms each position's representation using the same learned weights.
+[click] Attention, then MLP, again through successive layers.
+The changing vector colours are illustrative, not values from a real model.
+Normalization and residual connections are omitted in this overview.
+
+We have talked about neural networks and neurons. But where are those neurons
+inside this box? Let's look inside one of these MLPs.
+-->
+
+---
+name: Where are the neurons?
+group: Parameters
+ready: true
+---
+
+<div class="absolute inset-x-14 top-1/2 -translate-y-1/2 flex justify-center">
+  <NeuronNetwork />
+</div>
+
+<!--
+We have located the parameters. Where do neurons fit into that picture?
+Think back to the MLP. For each token position, it takes a representation,
+expands it into a wider hidden layer, applies a nonlinear activation, then
+projects back to the original size. The input and output have the same width.
+The four, eight and four circles are illustrative dimensions, not real model sizes.
+This is a view inside one simplified MLP, not a diagram of successive Transformer blocks.
+
+The hidden units are what we usually call neurons here. Each one receives
+several input values. The highlighted connections are its incoming weights;
+the purple circle represents its activation. One weight is not one neuron.
+The input and output circles represent coordinates of the token representation.
+The same MLP weights are applied independently at each token position.
+
+This neuron picture is especially useful for the MLPs in Transformer blocks.
+It does not describe every operation in an LLM, and parameters also exist in
+embeddings and attention projections. Modern MLPs often use gated activations
+such as SwiGLU, so this is a simplified picture, not a universal architecture.
+Knowledge can be distributed across many units, rather than stored in a single neuron.
+-->
+
+---
+name: What is a neuron?
+group: Parameters
+layout: center-card
+img: https://images.unsplash.com/photo-1575573560187-ea323357d550?q=80&w=2340&auto=format&fit=crop
+ready: true
+---
 
 $$
 y = \sigma\left(\sum_i w_i x_i + b\right)
 $$
 
-A neuron computes an activation. Its weights control that computation.
-
-**One weight is not one neuron.**
-
 <!--
-Target in issue: 1 minute.
-TODO visual: a small network, highlight one weighted edge, zoom into a weighted
-sum, then replace the network with a matrix operation.
-A single MLP unit can have many incoming weights. Knowledge can be distributed
-across units. The neuron analogy does not describe every Transformer operation.
-Contrast fixed weights, input-dependent activations and request-specific KV cache.
+We have been drawing neurons. Here is the computation behind one of them.
+Multiply each input x_i by its weight w_i, add those products and a bias b,
+then apply a nonlinear activation function sigma to get the output y.
+Sigma here means an activation function, not necessarily the sigmoid function.
+Some models omit the bias, and gated MLPs use a more elaborate computation.
 
-Depuis le début on fait des illustrations, bon là, on se cache plus, un neuronne, c'est une fonction mathmématique.
+The weights and any bias are learned parameters, fixed during ordinary inference.
+The inputs and the resulting activation change with the token and its context.
+In practice, the model computes many such units together using matrix operations.
 -->
 
 ---
 name: Dense vs mixture of experts
 group: Parameters
-ready: false
+ready: true
+clicks: 1
 ---
 
-# Dense vs mixture of experts
-
-| Dense | Mixture of experts |
-| --- | --- |
-| The same MLP processes every token | A router selects a subset of MLP experts per token |
-
-Total parameters ≠ active parameters per token.
+<div class="absolute inset-x-14 top-23 flex justify-center">
+  <DenseVsMoe />
+</div>
 
 <!--
-Target in issue: 1 minute.
-TODO visual: side-by-side paths. Dense uses one MLP; MoE routes to two of four
-illustrative experts and combines their outputs. Label total vs active parameters.
-Routing normally replaces some feed-forward blocks, not the whole Transformer.
-Experts are not necessarily named subject specialists. All expert weights must
-remain accessible. Routing, communication and memory also have costs.
+Start on the left. In a dense Transformer, every token goes through the same MLP
+at a given layer. All its weights participate in that computation. Purple marks
+active MLP parameters, not every parameter in the model.
+Dense models are simpler to train and deploy. A smaller dense model can be a good
+fit when memory is limited or when predictable latency and simpler infrastructure
+matter more than adding capacity.
+
+[click] On the right, mixture of experts replaces the MLP in some layers with
+several expert MLPs and a learned router. For each token, the router selects a
+small subset. Here it picks E1 and E3, then combines their outputs using routing
+weights. Two out of four is an illustration, not a rule for all MoE models.
+The next token may use different experts. Experts learn different patterns, but
+we should not assume one is a maths expert and another is a language expert.
+
+Why use MoE? It can provide more total parameter capacity without running every
+expert for each token. That can reduce computation compared with a dense model
+of similar total size. It does not guarantee better quality or lower latency.
+All expert weights still need to be stored and accessible. Routing, balancing
+the load and moving data between devices add complexity and overhead.
+So MoE is useful when we want more capacity at a manageable compute cost and
+have infrastructure that can handle the memory and communication requirements.
+
+The token boxes stand for token representations. This is a simplified view of
+one block, not the whole model. Attention remains active in both diagrams;
+normalization and residual paths are omitted. Total parameters and active
+parameters per token are different numbers.
 Transition: how does a token use information from its context?
 -->
 
@@ -414,61 +490,85 @@ on the Q/K/V slide instead weights accessible positions. Same math, different us
 ---
 name: Temperature, top-k and top-p
 group: Next-token selection
-ready: false
+ready: true
+clicks: 3
 ---
 
 # Temperature, top-k and top-p
 
-- Temperature reshapes the distribution with softmax of logits divided by T.
-- Top-k keeps the k highest-ranked tokens.
-- Top-p keeps the smallest ranked set whose cumulative probability reaches p.
-
-Renormalize after filtering. Then choose greedily or sample.
+<div class="absolute inset-x-14 top-25 flex justify-center">
+  <SamplingControls />
+</div>
 
 <!--
-Target in issue: 2 minutes. Candidate for a shorter preset animation.
-TODO priority visual: extend NextTokenSelection with illustrative logits and
-probability bars. Keep the prompt fixed. Provide three repeatable preset states
-for the timed talk; leave sliders and repeated sampling for questions and practice.
-Show temperature, then top-k, then cumulative top-p and renormalization.
-Compare greedy selection with a sample and append the selected token.
-T below 1 concentrates probabilities; T above 1 flattens them. T=0 conventionally
-means a special deterministic policy, not literal division by zero.
-These controls do not modify model weights or guarantee factual accuracy.
-Available controls and their composition depend on the API and model.
+Each panel starts with the same illustrative distribution over a toy vocabulary
+of five tokens. These are independent comparisons, not three consecutive steps.
+The thin grey bars preserve the starting probabilities for reference.
+
+[click] Temperature rescales logits before softmax. First T = 0.5 makes the
+leading candidate more likely, then T = 1.5 spreads probability more evenly.
+No candidate is removed. This changes probabilities, not the ranking.
+T = 0 conventionally means a special deterministic policy, not division by zero.
+
+[click] Top-k keeps a fixed number of candidates. With k = 3, the last two
+are excluded. The remaining probabilities are then renormalized to sum to 100%.
+
+[click] Top-p keeps the smallest ranked set that reaches the probability threshold.
+Watch the cumulative probability: 50%, then 75%, then 90%.
+At p = 0.8, two candidates are not enough. Include the third, even though this
+crosses the threshold. Exclude the rest, then renormalize the retained probabilities.
+The cumulative gauge still shows the original mass, not the renormalized total.
+Here both filters happen to keep three tokens. Unlike top-k, top-p can keep a
+different number when the starting distribution changes.
+
+After filtering, sample from the remaining distribution. Greedy selection instead
+picks the highest-probability candidate. These controls do not modify model weights
+or guarantee factual accuracy. Available controls and their composition depend
+on the API and model.
 -->
 
 ---
-name: The journey of a token
+name: What to remember
 group: Recap
-ready: false
+ready: true
+layout: recap
 ---
 
-# The journey of a token
-
-Prompt → token IDs → embeddings + position
-
-↓
-
-Transformer layers: attention with Q/K/V and KV cache, then dense or MoE MLP
-
-↓
-
-Final representation → vocabulary logits → temperature / softmax / filtering
-
-↓
-
-Select a token → append to context → repeat decoding
+<RecapList
+  title="What to remember"
+  :items="[
+    {
+      title: 'Fixed weights, changing representations',
+      description: 'Attention mixes context. MLPs transform each position.'
+    },
+    {
+      title: 'Process the prompt, then decode token by token',
+      description: 'The KV cache saves computation but uses more memory.'
+    },
+    {
+      title: 'Sampling changes selection, not knowledge',
+      description: 'Token selection settings do not guarantee correct answers.'
+    }
+  ]"
+/>
 
 <!--
-Target in issue: 1 minute.
-TODO visual: replace this text with one pipeline, reusing or extending
-TextToVectors, TransformerProbabilities and NextTokenSelection where practical.
-Reveal the path progressively and draw the decoding loop explicitly.
-Summarize: weights are learned, activations are computed; attention and MLP
-transform representations; prefill and cached decoding produce token scores.
-Sampling controls select a token without changing the model's weights.
-Bridge to the later episode on benchmarks, price and performance.
+We started with a grid of parameters. Those learned numbers sit in embedding
+tables, attention projections, MLPs and the vocabulary projection. During ordinary
+inference, they stay fixed. What changes is the data flowing through them.
+
+Attention lets each position use information from the context it can access.
+The MLP then transforms each position, and successive layers repeat that work.
+
+Prefill processes the prompt. After that, decoding adds one token at a time.
+The KV cache saves previous keys and values so we do not compute them again,
+but keeping that history takes memory.
+
+Finally, the model produces token scores. Temperature and filtering affect
+which token we select. They do not teach the model new facts or guarantee a
+correct answer.
+
+That gives us a basis for the later episode on benchmarks, price and performance.
 -->
 
 ---

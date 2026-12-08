@@ -26,11 +26,11 @@ timing: 0.5
 # How AI agents work
 
 <!--
-Bonjour tout le monde !
+Bonjour tout le monde ! J'espère que vous allez bien.
 
-Dans LLM fundamentals, on a vu comment un modèle génère des tokens pour répondre, raisonner ou demander un outil.
+Dans LLM Fundamentals, l'épisode précédent, on a vu comment un modèle génère des tokens pour répondre, raisonner ou demander l'appel à un outil.
 
-Aujourd'hui, comment passe-t-on de cette demande à un système capable d'enchaîner les actions ? Et bien ça tombe bien que vous soyez là aujourd'hui parce que c'est précisément notre sujet.
+Aujourd'hui, comment passe-t-on de cette demande à un système capable d'enchaîner des actions pour atteindre un objectif ? C'est ce qu'on va regarder ensemble.
 -->
 
 ---
@@ -49,9 +49,11 @@ timing: 0.4
 </div>
 
 <!--
-Un agent utilise un modèle pour choisir des actions et atteindre un objectif. Il observe les résultats et décide de la suite, sans qu'on lui dicte chaque étape.
+Un agent utilise un modèle pour choisir des actions et atteindre un objectif. Le point clé, ici, c'est cette idée d'objectif.
 
-Son autonomie dépend des outils et des permissions qu'on lui donne.
+Il observe les résultats intermédiaires et décide de la suite, sans qu'on ait à lui dire précisément quelles étapes suivre.
+
+Son autonomie dépend des outils qu'on lui donne, des permissions qu'on lui accorde et de l'environnement dans lequel il travaille.
 -->
 
 ---
@@ -65,13 +67,15 @@ clicks: 2
 <TokenCapabilities reveal-together loop />
 
 <!--
-[click] On retrouve les capacités du LLM qu'on avait vu dans un épisode précédent : répondre, raisonner ou demander l'appel à un outil.
+[click] On retrouve les capacités du LLM qu'on a vues dans l'épisode précédent : répondre avec du texte, raisonner ou demander l'appel à un outil pour résoudre un problème plus complexe.
 
-[click] Ce qu'est intéressant, c'est qu'on peut faire boucler cette génération. Dans ce cas, le résultat d'un outil par example rejoint le contexte et permet au modèle de continuer et de choisir à nouveau : répondre, raisonner ou demander l'apple à un outil.
+[click] Ce qui est intéressant, c'est qu'on peut faire boucler cette génération. Le résultat d'un outil rejoint le contexte et permet au modèle de choisir à nouveau : répondre, raisonner ou demander un autre outil.
 
-Il peut ainsi lire du code, demander une correction, puis des tests. Une réponse finale peut arrêter la boucle. Ce qui compte, c'est que le modèle choisit la prochaine action à partir des informations disponibles, plutôt que de suivre une liste d'étapes entièrement fixée à l'avance comme le fait un workflow.
+Il peut ainsi lire du code, demander une correction, puis faire lancer les tests. Une réponse finale peut arrêter la boucle.
 
-Mais qui exécute les demandes et rappelle le modèle ? Le modèle lui même ?
+Ce qui compte, c'est que le modèle choisit la prochaine action à partir des informations disponibles dans son contexte, notamment les résultats des actions précédentes. Il ne suit pas simplement une liste d'étapes qu'on aurait entièrement fixée à l'avance, comme dans un workflow.
+
+Mais qui exécute ces demandes ? Qui rappelle le modèle pour le faire boucler ? Est-ce que c'est le modèle lui-même ?
 -->
 
 ---
@@ -85,22 +89,23 @@ clicks: 8
 <AgentHarness />
 
 <!--
-Non et pour s'en rendre compte, rentrons dans ce qu'est [click] un agent.
+Non. Pour comprendre qui fait quoi, il faut regarder de plus près ce qui compose [click] un agent.
 
-Pour faire un agent, on a besoin [click] d'un modèle, peut-importe [click] le provider.
+Pour faire un agent, on a besoin [click] d'un modèle. [click] Peu importe le fournisseur : Anthropic, Google, DeepSeek, Mistral, NVIDIA ou OpenAI, par exemple. On a besoin d'un modèle capable de générer les prochains tokens.
 
-On a aussi besoin [click] d'un harness. C'est donc cet ensemble modèle et harness qui forme l'agent.
+On a aussi besoin [click] d'un harness. C'est cet ensemble, modèle et harness, qui forme l'agent.
 
-Dans le harness, on trouve :
+Dans le harness, on retrouve plusieurs responsabilités.
 
-- [click] La bouche agentique qui permet justement au modèle de looper arpès chacune de ses actions
-- La création du contexte avec le prompt système, l'agents.md, les skills, les tools, ...
-- [click] L'exécution des tools demandé par l'agent, qui s'execute dans un environnement, en dehors de l'agent, comme votre machine par example.
-- La gestion des permissions pour éviter que le modèle puisse demander tout et n'importe quoi
-- [click] On peut aussi avoir dans l'agent une notion d'était persistant, de mémoire entre les prompts ou entre les agents.
-- Enfin, on retrouve le contrôle de l'éxecution avec la gestion des logs et des limites. C'est là qu'on retrouve la compaction par example.
+[click] D'abord, la boucle agentique. C'est elle qui permet de rappeler le modèle après une action pour qu'il puisse choisir la suite. On y trouve aussi la préparation du contexte, avec le prompt système, les instructions d'un fichier AGENTS.md, les skills et les outils disponibles.
 
-Côté harness, on retrouve Claude Code, OpenCode, Codex, Pi. Et ce qui va les différenciers, c'est la manière dont il approche chacunes de ses problématiques.
+[click] Ensuite, le harness prend en charge les appels d'outils demandés par le modèle. Les outils s'exécutent dans un environnement extérieur à l'agent, comme votre machine. Le harness gère aussi les permissions pour contrôler ce que le modèle a le droit de demander. On peut choisir d'autoriser largement les actions sans confirmation humaine, mais ce sont bien ces réglages qui déterminent les accès.
+
+[click] On peut aussi avoir un état persistant et de la mémoire, entre les demandes ou entre les agents, pour conserver des informations ou leur permettre de communiquer.
+
+Enfin, on retrouve le contrôle de l'exécution, avec les logs et les limites. C'est là, par exemple, qu'on va gérer la compaction lorsque le contexte devient trop grand. On reviendra sur cette question dans un autre épisode.
+
+[click] Côté harness, on retrouve notamment Claude Code, OpenCode, Codex ou Pi. Ce qui les différencie, c'est en partie la manière dont ils abordent ces six responsabilités.
 -->
 
 ---
@@ -116,11 +121,13 @@ timing: 0.6
 <!--
 Pour retenir cette séparation, imaginez un cerveau et des mains.
 
-Le cerveau, ici, c'est le modèle et le harness : choisir la suite et organiser la boucle.
+Le cerveau, ici, c'est le modèle et le harness. Le modèle choisit la suite, et le harness organise la boucle qui lui permet de continuer à planifier et à agir.
 
-Les mains, ce sont les outils et leur environnement d'exécution : lire, modifier, tester avec un runtime qui limite leurs actions.
+De l'autre côté, les mains, ce sont les outils et leur environnement d'exécution. Ce sont eux qui permettent de lire, de modifier ou de tester, avec un runtime qui peut limiter leurs actions.
 
-Maintenant qu'on a bien compris cette séparation, regardons leurs échanges.
+On a besoin des deux pour qu'un agent puisse agir. Cette distinction est importante, parce que le cerveau et les mains ne sont pas obligés de tourner au même endroit. On reviendra là-dessus dans un autre chapitre.
+
+Pour l'instant, regardons concrètement leurs échanges.
 -->
 
 ---
@@ -134,35 +141,39 @@ clicks: 13
 <AgentLoop :step="$clicks" />
 
 <!--
-Objectif : corriger un bug. Cette trace est scénarisée, y compris les résumés de raisonnement. En dessous, on suit le contexte envoyé au modèle.
+Maintenant, on va suivre un cas concret pour voir tout ce qui se passe dans un agent, y compris ce qu'on ne vous montre pas forcément. L'objectif est de corriger un bug. Cette trace est fictive, y compris les résumés de raisonnement affichés.
 
-[click] Le harness ajoute l'objectif de l'utilisateur, puis appelle le modèle.
+La première étape, c'est la préparation du contexte. Le harness rassemble les instructions, les outils disponibles et, éventuellement, l'historique de ce que l'agent a déjà fait. En dessous, on voit ce qui entre dans le contexte du modèle.
 
-[click] Le modèle choisit d'inspecter le calcul du panier.
+[click] L'utilisateur envoie son message : il veut trouver un bug dans le projet et le corriger. Le harness ajoute cette demande au contexte et appelle le modèle.
 
-[click] Il demande une lecture. Aucun fichier n'est encore lu.
+[click] Le modèle commence par décider qu'il serait utile d'inspecter la manière dont le panier est calculé.
 
-[click] Le harness vérifie les arguments et les permissions.
+[click] Il demande donc l'appel à un outil, ici read_file sur cart.ts. À ce stade, il a seulement demandé la lecture. Le fichier n'a pas encore été lu.
 
-[click] L'outil exécute la lecture dans les limites du runtime.
+[click] Le harness vérifie les arguments et les permissions. Est-ce que cette lecture est autorisée ?
 
-[click] La remise est soustraite deux fois. Le résultat rejoint l'historique et le harness rappelle le modèle. Premier tour complet.
+[click] Il fait ensuite exécuter l'outil dans l'environnement prévu, avec les limites imposées par le runtime.
 
-[click] Le modèle identifie la correction.
+[click] L'outil retourne le code : return total - discount * 2. Ce résultat est remis dans le contexte, puis le harness rappelle le modèle avec cet historique mis à jour.
 
-[click] Il demande de retirer la deuxième soustraction.
+[click] Le modèle reprend à partir de ces informations. Il voit que la remise est soustraite deux fois et identifie la correction.
 
-[click] Même mécanisme : contrôles, édition, résultat, nouvel appel.
+[click] Il demande à modifier le fichier pour ne soustraire la remise qu'une seule fois.
 
-[click] Maintenant, il prépare la vérification.
+[click] Le harness vérifie qu'il peut éditer le fichier, fait appliquer la modification et ajoute le résultat au contexte.
 
-[click] Il demande les tests. Modifier le fichier ne suffit pas.
+[click] Le modèle reprend et décide qu'il faut maintenant vérifier la correction.
 
-[click] Leur résultat rejoint aussi le contexte.
+[click] Il demande donc à faire tourner les tests.
 
-[click] Les douze tests passent ici. Le modèle répond et le harness arrête l'exécution, sans garantie d'absence d'autres bugs.
+[click] Le harness fait exécuter les tests et remet leur résultat dans le contexte. Ici, les douze tests passent.
 
-Une erreur, une annulation ou une limite de budget peuvent aussi arrêter la boucle.
+[click] Le modèle répond que la correction est terminée, et le harness arrête cette exécution.
+
+Vous voyez que l'utilisateur a simplement demandé de corriger un bug. L'agent est allé lire le fichier, le modifier et faire tourner les tests sans qu'on lui dicte ces étapes.
+
+Sur les quatorze étapes affichées, seules certaines correspondent au travail du LLM. À chaque appel, il repart du contexte qu'on lui fournit. Quand il demande un outil, le harness prend le relais, puis lui rend la main avec le résultat pour qu'il puisse continuer à résoudre le problème.
 -->
 
 ---
@@ -176,23 +187,21 @@ clicks: 5
 <HarnessLoadout :step="$clicks" />
 
 <!--
-La question qu'on peut se poser maintenant, c'est la manière dont on veut travailler avec ces agents. On ne veut pas toujours être dernière sa machine à regarder l'agent tourner, c'est pas toujours pertinant et justement, il exsite différentes configurations pour un agent qui utiliserait un même harness.
+La question qu'on peut se poser maintenant, c'est la manière dont on veut travailler avec ces agents. On ne veut pas toujours rester derrière sa machine à regarder ce qu'ils font ou à attendre leur réponse.
 
-Le point important sur ces quatres configurations, c'est qu'elle ne sont pas mutiellement exclusive.
+Il existe plusieurs configurations, y compris avec un même modèle et un même harness. Le point important, c'est que ces quatre configurations ne sont pas mutuellement exclusives. On peut avoir un agent de code dans un chat, ou un agent en arrière-plan dont on consulte ensuite la conversation.
 
-Prenons la première.
+[click] En conversationnel, c'est le fonctionnement le plus familier, comme dans ChatGPT ou Claude. On échange avec le modèle et on le guide vers ce qu'on veut obtenir. Il peut aussi avoir quelques outils à sa disposition.
 
-[click] En conversation, on échange et on guide la suite. On peut aussi connecter des outils.
+[click] Pour le code, on lui donne accès à des fichiers, à des outils d'édition, à un terminal et à des tests. Il faut donc cadrer ces accès. On lui confie un objectif plus ou moins précis, puis il peut prendre plusieurs tours pour l'atteindre. C'est ce qu'on appelle souvent du long-horizon planning.
 
-[click] Pour le code, on donne accès aux fichiers et aux tests. Il faut encadrer ces accès, surtout avec un terminal.
+[click] En arrière-plan, on a plutôt une file de tâches à effectuer. Un agent prend une tâche, travaille dessus, puis on peut lui en confier une autre. Ce sont des tâches asynchrones : on n'a pas besoin de rester devant la conversation, et une notification peut nous prévenir à la fin.
 
-[click] En arrière-plan, une file de tâches et des notifications permettent de partir faire autre chose. Il faut conserver la trace du travail.
+[click] En multi-agent, plusieurs agents ont chacun leur contexte et leurs permissions. On peut avoir un coordinateur, aussi appelé orchestrateur, qui délègue du travail à d'autres agents et rassemble leurs résultats. On peut aussi avoir des handoffs : un agent passe la main à un autre, en lui transmettant les informations nécessaires.
 
-[click] Avec la délégation, plusieurs agents ont chacun leur contexte et leurs permissions. Un coordinateur rassemble leurs résultats. Ça ajoute aussi du travail de coordination.
+[click] Un agent peut donc combiner tout ça.
 
-[click] Un agent peut combiner tout ça.
-
-Je vous propose qu'on se plonge concrètement dans différentes situations pour visualiser ces différentes modes de fonctionnement.
+Je vous propose de regarder quelques situations concrètes pour voir comment ces configurations se traduisent dans l'interface et dans le fonctionnement de l'agent.
 -->
 
 ---
@@ -207,11 +216,13 @@ clicks: 2
 <AgentDemo mode="conversation" :step="$clicks" />
 
 <!--
-[click] Sans moyen d'accéder au code source, l'assistant nous demande le code et les tests.
+Ici, on est en mode chat. On demande à notre agent de trouver un bug dans le projet et de le corriger. Mais il n'a accès ni au code source ni au système de fichiers.
 
-[click] Il n'a rien lu ni modifié. Et ça, c'est parce que dans ce mode conversation, celui qu'on retrouve sur ChatGPT par example, manque d'outils pour le faire.
+[click] Il nous demande donc de lui fournir le code et les tests.
 
-Alors ajoutons-les !
+[click] Il n'a rien lu et il n'a rien modifié. C'est ce qui se passe dans un chat sans connexion au projet : il lui manque les outils pour agir, pas forcément les capacités pour comprendre le problème.
+
+Alors, ajoutons-lui ces outils.
 -->
 
 ---
@@ -226,33 +237,37 @@ clicks: 10
 <AgentDemo mode="repository" :step="$clicks" />
 
 <!--
-Même modèle, même objectif. On ajoute lecture, édition et tests. Ici, ces actions sont autorisées sans confirmation humaine, mais contrôlées à chaque appel.
+On garde le même modèle et le même objectif. On lui ajoute la possibilité de lire les fichiers, de les modifier et de faire tourner les tests.
 
-À gauche, la conversation. À droite, le projet et les résultats.
+Ici, les actions sont autorisées sans confirmation humaine. On laisse l'agent travailler, dans les limites des permissions configurées.
 
-[click] Le modèle demande les fichiers.
+À gauche, vous avez la conversation. À droite, le projet avec le fichier, les tests et les dernières traces d'exécution.
 
-[click] L'outil les retourne. Remise en double, et total attendu positif ou nul.
+[click] Le modèle demande à lire les fichiers.
+
+[click] L'outil retourne le code et les tests, qui rejoignent le contexte. On peut voir le résultat en ouvrant le détail de l'appel. La remise est déduite deux fois, et les tests indiquent aussi que le total doit rester positif ou nul.
 
 [click] Le modèle demande une première correction.
 
-[click] L'édition est appliquée.
+[click] Le harness la fait appliquer. On voit que la deuxième déduction de la remise a disparu.
 
-[click] Il demande les tests.
+[click] Le modèle demande ensuite à faire tourner les tests.
 
-[click] Échec : vingt euros moins trente donne moins dix, au lieu de zéro.
+[click] Un test échoue. Avec un panier à vingt euros et une remise de trente euros, le calcul donne moins dix, alors qu'on attend zéro.
 
 [Laisser l'échec visible.]
 
-[click] Avec ce résultat, il demande de borner le total à zéro.
+[click] À partir de ce résultat, le modèle demande une nouvelle modification pour empêcher le total de descendre sous zéro.
 
-[click] La deuxième édition est appliquée. Le test affiché correspond encore à l'ancienne version. Il faut le relancer pour vérifier le nouveau code.
+[click] Le harness applique la correction. Le résultat de test encore affiché est celui de la version précédente.
 
-[click] Il redemande les tests.
+[click] Le modèle demande donc à relancer les tests.
 
-[click] Les deux cas passent. Le code est prêt à être revu, pas déployé.
+[click] Cette fois, les deux tests passent. La correction est prête à être relue.
 
-Le résultat d'un outil a donc changé la décision suivante.
+On voit bien que les résultats précédents permettent à l'agent de s'adapter et de choisir les actions suivantes.
+
+Alors, est-ce qu'on était en mode chat ou en mode coding ? Les deux, finalement. On est toujours dans une conversation, mais avec des outils qui permettent de travailler sur le code. L'interface de chat n'empêche pas d'avoir un coding agent.
 -->
 
 ---
@@ -267,17 +282,19 @@ clicks: 4
 <AgentDemo mode="background" :step="$clicks" />
 
 <!--
-On repart du bug initial, avec les mêmes outils et permissions. Cette fois, la tâche attend dans une file.
+On passe maintenant à un agent en arrière-plan. On repart du même bug et on lui donne la même demande : trouver le bug dans le projet et le corriger. La tâche entre dans une file d'attente.
 
-[click] Le worker démarre la même boucle de lecture, correction et tests.
+[click] L'agent démarre. Il va lire les fichiers, les modifier et faire tourner les tests, comme dans l'exemple précédent.
 
-[click] Je quitte la conversation pour ma liste de tâches. Le worker continue sans moi. En revanche, reprendre après une panne demande un mécanisme prévu pour conserver l'état. Fermer la conversation et interrompre le worker sont deux choses différentes.
+[click] De mon côté, je peux quitter la conversation et retourner à ma liste de tâches. Je n'ai pas besoin de regarder chaque appel d'outil. Ce qui m'intéresse, c'est de savoir si l'agent travaille encore, s'il a terminé ou s'il attend quelque chose de moi.
 
-[click] Une notification annonce la fin. Les tests passent, le résultat attend ma revue.
+[click] Une notification m'indique que la correction est prête à être relue. Les tests passent, je peux aller voir le résultat.
 
-[click] J'ouvre le résultat. On retrouve les appels et leurs résultats, y compris le test en échec et la deuxième correction.
+[click] J'ouvre la tâche et je retrouve la conversation, les appels d'outils et les modifications. Je peux relire le code et décider si je valide la correction. Rien n'a encore été déployé.
 
-La conversation fermée n'a pas arrêté le travail. Completed veut dire terminé, pas déployé.
+On a donc toujours une interface de chat pour visualiser le travail. Comme je vous le disais, ces configurations ne sont pas mutuellement exclusives.
+
+La différence, c'est que je n'ai pas besoin de garder la conversation ouverte pour que l'agent agisse.
 -->
 
 ---
@@ -292,19 +309,19 @@ clicks: 4
 <AgentDemo mode="delegation" :step="$clicks" />
 
 <!--
-Dernière configuration. Même bug, même modèle pour le coordinateur et les deux sous-agents.
+Dernière configuration : un coordinateur et des sous-agents. On garde le même problème à résoudre, avec le même modèle pour les trois agents.
 
-[click] Le coordinateur délègue la lecture du code et celle des tests. Chaque sous-agent a son contexte et peut seulement lire.
+Le coordinateur peut déléguer une partie du travail à deux sous-agents : l'un inspecte le code, l'autre les tests.
 
-[click] Les rapports reviennent : remise en double d'un côté, total positif ou nul de l'autre. Les cartes permettent de retrouver les appels.
+[click] Il lance ces deux investigations. Chaque sous-agent a son propre contexte et des permissions de lecture uniquement.
 
-[click] Le coordinateur rassemble les informations et demande l'édition. Lui seul peut modifier les fichiers.
+[click] Les sous-agents lui retournent leurs résultats. L'un signale que la remise est déduite deux fois. L'autre rappelle que les tests attendent un total positif ou nul. On peut ouvrir les cartes pour retrouver leurs appels et leurs résultats.
 
-[click] La correction est appliquée, puis les deux tests passent.
+[click] Le coordinateur rassemble ces informations et demande la modification du fichier. Ici, lui seul a la permission d'éditer le code.
 
-Sur ce petit exemple, un seul agent suffisait. Déléguer ne garantit ni vitesse ni qualité.
+[click] La correction est appliquée, puis les tests sont lancés. Les deux passent.
 
-Même modèle, même objectif. Le harness change les possibilités.
+On a donc confié les investigations aux sous-agents, puis le coordinateur a utilisé leurs résultats pour corriger et vérifier le code. C'est une autre manière d'organiser le travail autour du même objectif.
 -->
 
 ---
@@ -334,9 +351,15 @@ timing: 0.1
 />
 
 <!--
-Qu'est-ce qu'on retient ?
+Qu'est-ce qu'on retient de tout ça ?
 
-[lecture des différents éléments]
+D'abord, un agent cherche à atteindre un objectif. Il choisit ses actions en fonction de cet objectif, mais aussi des résultats des étapes précédentes.
+
+Ensuite, le modèle demande à faire des choses, notamment à appeler des outils. Mais c'est le harness qui vérifie les arguments et les permissions, puis fait exécuter les appels autorisés. Le modèle ne lit pas et ne modifie pas les fichiers tout seul.
+
+Enfin, on peut garder le même LLM et le même objectif, mais obtenir des possibilités et des expériences différentes selon le harness, les outils et les réglages d'exécution.
+
+On l'a vu avec le code : on peut suivre le travail dans une conversation, ou confier la tâche à un agent en arrière-plan et partir faire autre chose. Dans les deux cas, on peut revenir consulter ce qu'il a fait et relire le résultat.
 -->
 
 ---
@@ -353,7 +376,7 @@ ready: true
 <!--
 Merci à tous, c'était Estéban !
 
-Le premier QR code est pour vos retours. Le second, pour recevoir les prochains épisodes.
+Le premier QR code est pour partager vos retours. Le second, pour recevoir les prochains épisodes.
 
 Merci !
 -->
