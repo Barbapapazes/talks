@@ -1,3 +1,1 @@
-This talk explains frontend reactivity with a small signal-based system. It starts from `ui = fn(state)`, then uses `alien-signals` to connect signals, computed values, and effects through a dependency graph.
-
-The examples introduce directed graphs, doubly linked lists, push and pull propagation, and the implementation of reactive updates. The presentation ends by relating the model to Vue's `ReactiveEffect` and component scopes.
+Strip away the mystery behind frontend reactivity with a small signal-based engine starting at `ui = fn(state)`. Using `alien-signals`, follow how signals, computed values, and effects wire together through directed graphs, doubly linked lists, and push and pull propagation. You will leave with a clear mental model that maps straight onto Vue's `ReactiveEffect` and component scopes.

@@ -1,3 +1,1 @@
-Inertia relie un backend et un frontend moderne sans imposer la création d'une API JSON séparée. Cette présentation montre son fonctionnement dans Laravel, où les routes renvoient des pages Inertia rendues par Vue.
-
-Les exemples utilisent les composants `Form` et `Link` pour éviter les rechargements complets, gérer les erreurs de validation et naviguer en conservant le routeur du serveur.
+Envie d'un frontend Vue moderne sans construire ni maintenir une API JSON séparée ? Découvrez comment Inertia relie directement un backend Laravel à des pages Vue tout en laissant le routage au serveur. Des exemples pratiques détaillent les composants `Form` et `Link`, la navigation sans rechargement complet, la gestion des erreurs de validation et la réinitialisation des formulaires.

@@ -27,6 +27,68 @@
   },
   "private": true,
   "recording": "https://youtu.be/3PcrqsBVGgA",
+  "gallery": [
+    {
+      "file": "gallery/01.webp",
+      "timestamp": 99,
+      "alt": {
+        "en": "Estéban Soubiran on stage at MiXiT 2025 holding a microphone beside the MiXiT banner as he introduces reactivity and signals.",
+        "fr": "Estéban Soubiran sur scène à MiXiT 2025, micro en main à côté de la bannière MiXiT pour introduire la réactivité et les signaux."
+      },
+      "caption": {
+        "en": "Opening the reactivity and signals deep dive on stage at MiXiT 2025.",
+        "fr": "Ouverture de la conférence sur la réactivité et les signaux à MiXiT 2025."
+      }
+    },
+    {
+      "file": "gallery/02.webp",
+      "timestamp": 514,
+      "alt": {
+        "en": "Reactive dependency graph slide connecting nodes A, B, and C to computed nodes D, E, and F, with Estéban presenting in the bottom-left corner.",
+        "fr": "Diapositive de graphe de dépendances réactives reliant les nœuds A, B et C aux nœuds dérivés D, E et F, avec Estéban en vignette."
+      },
+      "caption": {
+        "en": "Modeling reactive state updates as a directed dependency graph.",
+        "fr": "Modéliser les mises à jour d'état réactives comme un graphe de dépendances orienté."
+      }
+    },
+    {
+      "file": "gallery/03.webp",
+      "timestamp": 1136,
+      "alt": {
+        "en": "Side-by-side diagram comparing push and pull propagation between Quantity, Price, Total, and Effect nodes, with Estéban presenting.",
+        "fr": "Schéma comparant les propagations push et pull entre les nœuds Quantity, Price, Total et Effect, avec Estéban en vignette."
+      },
+      "caption": {
+        "en": "Comparing push and pull reactivity strategies across signals, computed values, and effects.",
+        "fr": "Comparaison des stratégies push et pull entre signaux, valeurs calculées et effets."
+      }
+    },
+    {
+      "file": "gallery/04.webp",
+      "timestamp": 1550,
+      "alt": {
+        "en": "Detailed linked-list architecture diagram showing dep and sub links connecting signals, computed values, and effects, with Estéban in the corner.",
+        "fr": "Schéma détaillé en liste chaînée montrant les liens dep et sub reliant signaux, valeurs calculées et effets, avec Estéban en vignette."
+      },
+      "caption": {
+        "en": "Under the hood: how alien-signals tracks dependencies with doubly linked lists.",
+        "fr": "Sous le capot : comment alien-signals suit les dépendances avec des listes doublement chaînées."
+      }
+    },
+    {
+      "file": "gallery/05.webp",
+      "timestamp": 1827,
+      "alt": {
+        "en": "LEGO-themed slide showing a minimal signal and effect DOM counter alongside Estéban presenting at MiXiT 2025.",
+        "fr": "Diapositive sur fond de LEGO présentant un exemple minimal de compteur DOM avec signal et effet, avec Estéban en vignette à MiXiT 2025."
+      },
+      "caption": {
+        "en": "Building a minimal reactive DOM update loop with signal and effect.",
+        "fr": "Construire une boucle réactive minimale de mise à jour du DOM avec signal et effect."
+      }
+    }
+  ],
   "article": "https://soubiran.dev/posts/the-conference-for-ethics-and-diversity-in-tech-mixit-2025",
   "scripts": {
     "dev": "slidev",

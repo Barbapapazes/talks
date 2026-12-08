@@ -1,4 +1,5 @@
 ---
+lang: en
 htmlAttrs:
   lang: en
   dir: ltr
@@ -15,7 +16,8 @@ addons:
   - "@soubiran/slidev-addon-vite"
   - slidev-addon-inalia
 title: "Inside a pipeline: demystifying Vite and its plugins"
-titleTemplate: '%s - Estéban Soubiran'
+info: "See how Vite processes each request with transformations, plugins, virtual modules, middleware, and HMR to extend modern web development."
+titleTemplate: "%s · BDX I/O - Estéban Soubiran"
 author: Estéban Soubiran
 keywords: vite,bundlers,esm,plugin-development,module-transforms,virtual-modules,hot-module-replacement,middleware
 event: BDX I/O

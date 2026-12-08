@@ -27,6 +27,68 @@
   },
   "private": true,
   "recording": "https://youtu.be/I4-YfEn8K0w",
+  "gallery": [
+    {
+      "file": "gallery/01.webp",
+      "timestamp": 19,
+      "alt": {
+        "en": "Title slide 'Ship Nuxt apps that scale.' over a green globe graphic with Estéban Soubiran on camera at Nuxt Nation 2024.",
+        "fr": "Diapositive de titre « Ship Nuxt apps that scale. » sur un globe vert, avec Estéban Soubiran à la caméra lors de Nuxt Nation 2024."
+      },
+      "caption": {
+        "en": "Opening 'Ship Nuxt apps that scale' at Nuxt Nation 2024.",
+        "fr": "Ouverture de la conférence « Ship Nuxt apps that scale » à Nuxt Nation 2024."
+      }
+    },
+    {
+      "file": "gallery/02.webp",
+      "timestamp": 210,
+      "alt": {
+        "en": "Interactive poll slide asking 'What are the essential needs for a web application?' with a donut chart of live votes for Database, KV Store, Blob Storage, Queue, and Mailer, alongside Estéban.",
+        "fr": "Diapositive de sondage en direct sur les besoins essentiels d'une application web (Database, KV Store, Blob Storage, Queue, Mailer) avec un graphique en anneau, aux côtés d'Estéban."
+      },
+      "caption": {
+        "en": "Polling Nuxt Nation attendees on the core building blocks of modern web apps.",
+        "fr": "Sondage auprès du public de Nuxt Nation sur les briques essentielles d'une application web."
+      }
+    },
+    {
+      "file": "gallery/03.webp",
+      "timestamp": 231,
+      "alt": {
+        "en": "World map slide titled 'Origin Server' showing high response times from distant regions like Sydney, Singapore, and San Francisco, with Estéban presenting.",
+        "fr": "Carte du monde « Origin Server » illustrant les temps de réponse élevés depuis les régions éloignées comme Sydney, Singapour et San Francisco, présentée par Estéban."
+      },
+      "caption": {
+        "en": "Comparing global latency from a single centralized origin server.",
+        "fr": "Comparaison de la latence mondiale depuis un serveur d'origine centralisé."
+      }
+    },
+    {
+      "file": "gallery/04.webp",
+      "timestamp": 294,
+      "alt": {
+        "en": "World map slide titled 'Cloudflare Network' showing low double-digit millisecond latencies across global edge locations, with Estéban presenting.",
+        "fr": "Carte du monde « Cloudflare Network » montrant des latences réduites sur les nœuds edge mondiaux, présentée par Estéban."
+      },
+      "caption": {
+        "en": "Bringing compute and data closer to users on the Cloudflare edge network.",
+        "fr": "Rapprocher le calcul et les données des utilisateurs grâce au réseau edge de Cloudflare."
+      }
+    },
+    {
+      "file": "gallery/05.webp",
+      "timestamp": 506,
+      "alt": {
+        "en": "NuxtHub architecture slide showcasing @nuxthub/core, CLI deployment commands, and full-stack primitives like KV, Blob, Database, and Cache, with Estéban on camera.",
+        "fr": "Diapositive d'architecture NuxtHub présentant @nuxthub/core, les commandes CLI et les primitives full-stack (KV, Blob, Database, Cache), avec Estéban à la caméra."
+      },
+      "caption": {
+        "en": "Deploying full-stack Nuxt applications on the edge with NuxtHub.",
+        "fr": "Déployer des applications Nuxt full-stack à l'edge avec NuxtHub."
+      }
+    }
+  ],
   "scripts": {
     "dev": "slidev",
     "build": "slidev build --base /2024-11-13/nuxtnation/ --out ../../dist/2024-11-13/nuxtnation",

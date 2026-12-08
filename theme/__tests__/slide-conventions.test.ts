@@ -15,6 +15,22 @@ const decks = folders.map((folder) => {
 })
 
 describe('slide conventions', () => {
+  it.each(decks)('$folder declares the slide language in initial and hydrated HTML', ({ slides }) => {
+    const headmatter = slides[0].frontmatter
+    expect(['en', 'fr']).toContain(headmatter.lang)
+    expect(headmatter.htmlAttrs.lang).toBe(headmatter.lang)
+    expect(headmatter.info).toEqual(expect.any(String))
+    expect(headmatter.info.trim().length).toBeGreaterThan(0)
+  })
+
+  it('does not infer English slide language from a French recording', () => {
+    const deck = decks.find(deck => deck.folder === '2026-04-23')!
+    const metadata = JSON.parse(readFileSync(join(root, deck.folder, 'src/package.json'), 'utf8'))
+    expect(metadata.sourceLanguage).toBe('fr')
+    expect(deck.slides[0].frontmatter.lang).toBe('en')
+    expect(decks.find(deck => deck.folder === '2023-04-12')!.slides[0].frontmatter.lang).toBe('fr')
+  })
+
   it.each(decks)('$folder uses only current layouts and frontmatter', ({ slides }) => {
     for (const slide of slides) {
       const fm = slide.frontmatter

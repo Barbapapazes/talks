@@ -1,4 +1,5 @@
 ---
+lang: fr
 htmlAttrs:
   lang: fr
   dir: ltr
@@ -15,7 +16,8 @@ addons:
   - "@soubiran/slidev-addon-vite"
   - slidev-addon-inalia
 title: "Au cœur d'une pipeline : démystifions Vite et ses plugins"
-titleTemplate: '%s - Estéban Soubiran'
+info: "Explorez la pipeline de Vite, où chaque requête traverse résolution, chargement et transformation, pour comprendre et créer des plugins, des modules virtuels et des intégrations sur mesure."
+titleTemplate: "%s · L'Atelier - Estéban Soubiran"
 author: Estéban Soubiran
 keywords: vite,bundlers,esm,plugin-development,module-transforms,virtual-modules
 event: L'Atelier

@@ -1,4 +1,5 @@
 ---
+lang: en
 htmlAttrs:
   lang: en
   dir: ltr
@@ -12,7 +13,8 @@ codeCopy: false
 transition: fade-out
 theme: slidev-theme-personal
 title: "How AI agents work"
-titleTemplate: '%s - Estéban Soubiran'
+info: "Understand how an agent works, how its runtime controls tools and execution, and how different configurations change what the same model can do."
+titleTemplate: "%s · AI for Everyone - Estéban Soubiran"
 author: Estéban Soubiran
 keywords: ai,llm,agents,tool-calling,permissions
 event: AI for Everyone

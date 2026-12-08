@@ -1,4 +1,5 @@
 ---
+lang: en
 htmlAttrs:
   lang: en
   dir: ltr
@@ -13,13 +14,9 @@ transition: fade-out
 theme: slidev-theme-personal
 addons:
   - slidev-addon-inalia
-title: 'Website as a search bar: the web learns to act'
-info: >-
-  What if using the web meant asking for an outcome instead of navigating every step?
-  Explore delegation and human–agent collaboration through accessible HTML,
-  WebMCP tools, and the Prompt API, with remote or local inference and
-  explicit safeguards for sensitive actions.
-titleTemplate: '%s - Estéban Soubiran'
+title: "Website as a search bar: the web learns to act"
+info: "What if using the web meant asking for an outcome instead of navigating every step? Explore two complementary approaches: delegating tasks to an agent and working alongside one. From accessible HTML to WebMCP tools and the Prompt API, discover the building blocks for agents that understand and act on web applications, with remote or local inference and explicit safeguards for sensitive actions."
+titleTemplate: "%s · Dev With AI Meetup #26 - Estéban Soubiran"
 author: Estéban Soubiran
 keywords: webmcp,prompt-api,ai-agents,browser-apis,accessibility,local-inference
 event: 'Dev With AI Meetup #26'

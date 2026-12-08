@@ -1,4 +1,5 @@
 ---
+lang: fr
 htmlAttrs:
   lang: fr
   dir: ltr
@@ -14,7 +15,8 @@ theme: slidev-theme-personal
 addons:
   - slidev-addon-inalia
 title: "En JavaScript, il y a un paquet pour tout... et souvent pour rien."
-titleTemplate: '%s - Estéban Soubiran'
+info: "Analysez le coût des dépendances JavaScript superflues et apprenez à réduire l'empreinte des packages, du bundle et de la chaîne de production."
+titleTemplate: "%s · BDX I/O - Estéban Soubiran"
 author: Estéban Soubiran
 keywords: javascript,dependencies,package-management,bundle-size,performance,e18e
 event: BDX I/O

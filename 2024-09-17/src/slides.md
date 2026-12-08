@@ -1,4 +1,5 @@
 ---
+lang: en
 htmlAttrs:
   lang: en
   dir: ltr
@@ -12,8 +13,9 @@ colorSchema: dark
 transition: slide-left
 addons:
   - slidev-addon-inalia
-title: You've dreamed it? Create full-stack apps with Nuxt!
-titleTemplate: '%s - Estéban Soubiran'
+title: "You've dreamed it? Create full-stack apps with Nuxt!"
+info: "Build a full-stack Nuxt application with Nitro and NuxtHub, from server routes, data, and authentication to an interface deployed on Cloudflare's edge."
+titleTemplate: "%s · PragVue - Estéban Soubiran"
 author: Estéban Soubiran
 keywords: nuxt,nitro,nuxthub,full-stack,cloudflare,edge-computing
 ---

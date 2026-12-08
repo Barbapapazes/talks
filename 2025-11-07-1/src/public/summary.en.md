@@ -1,3 +1,1 @@
-A tiny package can be present throughout a JavaScript dependency tree without ever appearing in an application's direct dependencies. This talk uses `is-string` to reveal how transitive packages contribute to `node_modules` and to the amount of data projects install.
-
-The presentation demonstrates tools for inspecting dependency trees and package size, then introduces e18e and its work on dependency cleanup, performance improvements, package replacements, and ecosystem collaboration.
+One tiny utility you never picked can multiply inside your dependency tree and inflate `node_modules`. Follow `is-string` to see how transitive dependencies add megabytes of downloads to everyday JavaScript apps. You will walk through practical tools for inspecting dependency trees and package sizes, then see how e18e helps the community clean up dependencies, replace outdated modules, and boost performance.

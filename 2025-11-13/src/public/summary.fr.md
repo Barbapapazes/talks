@@ -1,3 +1,1 @@
-Derrière les API réactives des frameworks frontend se trouve un système de suivi des dépendances. Cette présentation le rend concret avec `alien-signals`, en reliant les signaux, les valeurs calculées et les effets dans un même graphe.
-
-Les graphes orientés, le tri topologique, les listes doublement chaînées et les propagations push-pull servent à suivre les algorithmes. La présentation met ensuite ces concepts en regard de la réactivité par composant de Vue.
+Derrière chaque API réactive se cache un moteur de suivi des dépendances. Rendez-le concret avec `alien-signals` en observant comment signaux, valeurs calculées et effets forment un graphe mis à jour à chaque changement d'état. Les graphes orientés, le tri topologique, les listes doublement chaînées et la propagation push-pull vous guideront jusqu'à une comparaison directe avec la réactivité par composant de Vue.

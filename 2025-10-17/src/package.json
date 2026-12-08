@@ -27,6 +27,68 @@
   },
   "private": true,
   "recording": "https://youtu.be/YHl6fUM5PDw",
+  "gallery": [
+    {
+      "file": "gallery/01.webp",
+      "timestamp": 208,
+      "alt": {
+        "en": "Estéban Soubiran standing behind the DevFest Nantes 2025 podium speaking to the audience.",
+        "fr": "Estéban Soubiran au pupitre de DevFest Nantes 2025 s'adressant au public."
+      },
+      "caption": {
+        "en": "On stage at DevFest Nantes 2025 talking about JavaScript package bloat.",
+        "fr": "Sur scène à DevFest Nantes 2025 autour de l'inflation des paquets JavaScript."
+      }
+    },
+    {
+      "file": "gallery/02.webp",
+      "timestamp": 234,
+      "alt": {
+        "en": "Slide displaying the 'Heaviest objects in the universe' node_modules meme alongside Estéban at the DevFest Nantes 2025 podium.",
+        "fr": "Diapositive affichant le mème « Heaviest objects in the universe » avec node_modules aux côtés d'Estéban au pupitre de DevFest Nantes 2025."
+      },
+      "caption": {
+        "en": "Illustrating how micro-dependencies turn node_modules into the heaviest object around.",
+        "fr": "Illustration de la façon dont les micro-dépendances font exploser node_modules."
+      }
+    },
+    {
+      "file": "gallery/03.webp",
+      "timestamp": 339,
+      "alt": {
+        "en": "Node Modules Inspector showing the dependency tree and install footprint of is-string alongside Estéban presenting at DevFest Nantes 2025.",
+        "fr": "Node Modules Inspector affichant l'arbre de dépendances et le poids de is-string, avec Estéban au pupitre de DevFest Nantes 2025."
+      },
+      "caption": {
+        "en": "Inspecting transitive dependencies live with Node Modules Inspector.",
+        "fr": "Inspection en direct des dépendances transitives avec Node Modules Inspector."
+      }
+    },
+    {
+      "file": "gallery/04.webp",
+      "timestamp": 418,
+      "alt": {
+        "en": "Wide auditorium shot of DevFest Nantes 2025 with the e18e — Ecosystem Performance slide projected on the main stage screen.",
+        "fr": "Plan large de l'auditorium de DevFest Nantes 2025 avec la diapositive e18e — Ecosystem Performance projetée sur grand écran."
+      },
+      "caption": {
+        "en": "Introducing e18e — Ecosystem Performance on the DevFest Nantes 2025 stage.",
+        "fr": "Présentation d'e18e — Ecosystem Performance sur la scène de DevFest Nantes 2025."
+      }
+    },
+    {
+      "file": "gallery/05.webp",
+      "timestamp": 523,
+      "alt": {
+        "en": "pkg-size analysis revealing 270 KB across 15 packages for is-string, with Estéban presenting at the DevFest Nantes 2025 podium.",
+        "fr": "Analyse pkg-size révélant 270 Ko répartis sur 15 paquets pour is-string, présentée par Estéban à DevFest Nantes 2025."
+      },
+      "caption": {
+        "en": "Breaking down the real 270 KB / 15-package cost of installing is-string.",
+        "fr": "Décryptage du coût réel de is-string : 270 Ko et 15 paquets installés."
+      }
+    }
+  ],
   "article": "https://soubiran.dev/posts/my-adventure-to-nantes-for-europes-largest-devfest",
   "scripts": {
     "dev": "slidev",

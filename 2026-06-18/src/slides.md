@@ -1,6 +1,7 @@
 ---
+lang: en
 htmlAttrs:
-  lang: fr
+  lang: en
   dir: ltr
 fonts:
   sans: DM Sans
@@ -14,8 +15,9 @@ theme: slidev-theme-personal
 addons:
   - "@soubiran/slidev-addon-vite"
   - slidev-addon-inalia
-title: "Au cœur d'une pipeline : démystifions Vite et ses plugins"
-titleTemplate: '%s - Estéban Soubiran'
+title: "Inside a pipeline: demystifying Vite and its plugins"
+info: "See how Vite processes each request with transformations, plugins, virtual modules, middleware, and HMR to extend modern web development."
+titleTemplate: "%s · Voxxed Days Luxembourg - Estéban Soubiran"
 author: Estéban Soubiran
 keywords: vite,bundlers,esm,plugin-development,module-transforms,virtual-modules,hot-module-replacement,middleware
 event: Voxxed Days Luxembourg

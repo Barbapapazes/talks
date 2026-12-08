@@ -1,4 +1,5 @@
 ---
+lang: en
 htmlAttrs:
   lang: en
   dir: ltr
@@ -12,7 +13,8 @@ codeCopy: false
 transition: fade-out
 theme: slidev-theme-personal
 title: "Under the hood of an LLM"
-titleTemplate: '%s - Estéban Soubiran'
+info: "See where an LLM's parameters live, how attention and MLP layers process context, and how inference, KV caching and sampling produce the next token."
+titleTemplate: "%s · AI for Everyone - Estéban Soubiran"
 author: Estéban Soubiran
 keywords: ai,llm,transformer,attention,inference,sampling
 event: AI for Everyone

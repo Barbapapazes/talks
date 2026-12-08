@@ -1,4 +1,5 @@
 ---
+lang: en
 htmlAttrs:
   lang: en
   dir: ltr
@@ -12,8 +13,9 @@ colorSchema: dark
 transition: slide-left
 addons:
   - slidev-addon-inalia
-title: Ship Nuxt apps that scale
-titleTemplate: '%s - Estéban Soubiran'
+title: "Ship Nuxt apps that scale"
+info: "Learn how NuxtHub brings Nuxt applications to production with Cloudflare's edge platform, managed data services, deployment tooling, and a scalable full-stack architecture."
+titleTemplate: "%s · Nuxt Nation - Estéban Soubiran"
 author: Estéban Soubiran
 keywords: nuxt,nitro,nuxthub,full-stack,cloudflare,edge-computing
 ---

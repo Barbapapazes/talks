@@ -1,4 +1,5 @@
 ---
+lang: fr
 htmlAttrs:
   lang: fr
   dir: ltr
@@ -15,7 +16,8 @@ addons:
   - "@soubiran/slidev-addon-reactivity"
   - slidev-addon-inalia
 title: "La réactivité et les signaux : démystifions la magie du frontend"
-titleTemplate: '%s - Estéban Soubiran'
+info: "Décortiquez les mécanismes de réactivité du frontend : propagation des changements, suivi des dépendances, signaux, computed values et effects derrière les frameworks modernes."
+titleTemplate: "%s · DevFest Dijon - Estéban Soubiran"
 author: Estéban Soubiran
 keywords: frontend-reactivity,signals,dependency-tracking,computed-values,effects,vue
 event: DevFest Dijon

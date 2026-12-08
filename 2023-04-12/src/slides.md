@@ -1,4 +1,5 @@
 ---
+lang: fr
 htmlAttrs:
   lang: fr
   dir: ltr
@@ -10,8 +11,9 @@ colorSchema: dark
 themeConfig:
    primary: '#0de07d'
 transition: fade-out
-title: Unpoly pour reprendre le contrôle !
-titleTemplate: '%s - Estéban Soubiran'
+title: "Unpoly pour reprendre le contrôle !"
+info: "Découvrez Unpoly, une bibliothèque JavaScript HTML-first qui apporte navigation rapide, fragments de page, formulaires et interactions modernes aux applications rendues côté serveur."
+titleTemplate: "%s · Devoxx France - Estéban Soubiran"
 author: Estéban Soubiran
 keywords: unpoly,progressive-enhancement,server-rendered-applications,html-over-the-wire,web-performance
 ---

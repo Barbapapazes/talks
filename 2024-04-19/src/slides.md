@@ -1,4 +1,5 @@
 ---
+lang: fr
 htmlAttrs:
   lang: fr
   dir: ltr
@@ -14,8 +15,9 @@ fonts:
 addons:
   - slidev-addon-inalia
 growSeed: 7
-title: Unifié et Universel, le JavaScript avec UnJS
-titleTemplate: '%s - Estéban Soubiran'
+title: "Unifié et Universel, le JavaScript avec UnJS"
+info: "Découvrez la vision d'UnJS : des outils TypeScript modulaires et indépendants du runtime pour créer, publier et déployer des applications JavaScript, de l'edge à Node.js."
+titleTemplate: "%s · Devoxx France - Estéban Soubiran"
 author: Estéban Soubiran
 keywords: unjs,typescript,npm-packages,developer-tooling,edge-computing,cross-runtime
 ---

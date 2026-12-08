@@ -27,6 +27,68 @@
   },
   "private": true,
   "recording": "https://youtu.be/oPsMeG9zKmE",
+  "gallery": [
+    {
+      "file": "gallery/01.webp",
+      "timestamp": 144,
+      "alt": {
+        "en": "Slide showing the 'Heaviest objects in the universe' meme with node_modules alongside Estéban Soubiran on stage at Devoxx France 2025.",
+        "fr": "Diapositive affichant le mème « Heaviest objects in the universe » avec node_modules, aux côtés d'Estéban Soubiran sur la scène de Devoxx France 2025."
+      },
+      "caption": {
+        "en": "Setting the stage: why node_modules grows so fast in JavaScript projects.",
+        "fr": "Mise en contexte : pourquoi node_modules enfle si vite dans les projets JavaScript."
+      }
+    },
+    {
+      "file": "gallery/02.webp",
+      "timestamp": 377,
+      "alt": {
+        "en": "Slide introducing e18e — Ecosystem Performance over a running track background, with Estéban presenting at Devoxx France 2025.",
+        "fr": "Diapositive présentant e18e — Ecosystem Performance sur fond de piste d'athlétisme, avec Estéban sur scène à Devoxx France 2025."
+      },
+      "caption": {
+        "en": "Introducing e18e, the community effort to clean up and speed up the JS ecosystem.",
+        "fr": "Présentation d'e18e, l'initiative communautaire pour alléger et accélérer l'écosystème JS."
+      }
+    },
+    {
+      "file": "gallery/03.webp",
+      "timestamp": 465,
+      "alt": {
+        "en": "pkg-size breakdown showing is-string pulling 270 KB across 15 packages, with Estéban explaining on stage.",
+        "fr": "Analyse pkg-size montrant que is-string pèse 270 Ko pour 15 paquets, commentée par Estéban sur scène."
+      },
+      "caption": {
+        "en": "Auditing a single micro-package: is-string pulls 15 packages and 270 KB.",
+        "fr": "Audit d'un micro-paquet : is-string embarque 15 paquets pour 270 Ko."
+      }
+    },
+    {
+      "file": "gallery/04.webp",
+      "timestamp": 523,
+      "alt": {
+        "en": "DepTree interface highlighting transitive dependencies and native JavaScript replacements for is-string, with Estéban on stage.",
+        "fr": "Interface de DepTree mettant en évidence les dépendances transitives et les alternatives JavaScript natives pour is-string, avec Estéban sur scène."
+      },
+      "caption": {
+        "en": "Spotting redundant dependencies and native replacements with DepTree.",
+        "fr": "Repérer les dépendances superflues et leurs équivalents natifs avec DepTree."
+      }
+    },
+    {
+      "file": "gallery/05.webp",
+      "timestamp": 844,
+      "alt": {
+        "en": "Full-stage shot of Estéban Soubiran thanking the audience at Devoxx France 2025.",
+        "fr": "Plan large d'Estéban Soubiran remerciant le public sur la scène de Devoxx France 2025."
+      },
+      "caption": {
+        "en": "Wrapping up the lightning talk on stage at Devoxx France 2025.",
+        "fr": "Conclusion du quickie sur la scène de Devoxx France 2025."
+      }
+    }
+  ],
   "article": "https://soubiran.dev/posts/beyond-the-tech-people-who-made-devoxx-france-2025-special",
   "scripts": {
     "dev": "slidev",

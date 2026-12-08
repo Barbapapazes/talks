@@ -1,6 +1,7 @@
 ---
+lang: en
 htmlAttrs:
-  lang: fr
+  lang: en
   dir: ltr
 fonts:
   sans: DM Sans
@@ -13,8 +14,9 @@ transition: fade-out
 theme: slidev-theme-personal
 addons:
   - slidev-addon-inalia
-title: "Inertia: Un Anneau pour les gouverner tous"
-titleTemplate: '%s - Estéban Soubiran'
+title: "Inertia: One Ring to rule them all"
+info: "See how Inertia.js and AdonisJS combine a TypeScript monolith, server-side routing, and a modern interface without the complexity of a separate API."
+titleTemplate: "%s · Node.js Paris - Estéban Soubiran"
 author: Estéban Soubiran
 keywords: inertiajs,adonisjs,typescript,full-stack,monolith,server-driven-ui
 event: Node.js Paris

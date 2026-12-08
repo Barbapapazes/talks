@@ -1,4 +1,5 @@
 ---
+lang: en
 htmlAttrs:
   lang: en
   dir: ltr
@@ -12,7 +13,8 @@ codeCopy: false
 transition: fade-out
 theme: slidev-theme-personal
 title: "The MCP server"
-titleTemplate: '%s - Estéban Soubiran'
+info: "Understand how MCP servers expose tools to LLM applications, how clients discover and call them, and how the protocol relates to APIs and tool calling."
+titleTemplate: "%s · AI for Everyone - Estéban Soubiran"
 author: Estéban Soubiran
 keywords: ai,mcp,tool-calling,json-rpc
 event: AI for Everyone

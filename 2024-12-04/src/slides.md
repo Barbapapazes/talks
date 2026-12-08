@@ -1,4 +1,5 @@
 ---
+lang: fr
 htmlAttrs:
   lang: fr
   dir: ltr
@@ -13,8 +14,9 @@ glowSeed: 213
 transition: fade-out
 addons:
   - slidev-addon-inalia
-title: Nuxt, NuxtHub et le full-stack
-titleTemplate: '%s - Estéban Soubiran'
+title: "Nuxt, NuxtHub et le full-stack"
+info: "Découvrez comment Nuxt et NuxtHub réunissent frontend, API, base de données, stockage et déploiement Cloudflare dans une expérience full-stack cohérente."
+titleTemplate: "%s · Vue.js Paris - Estéban Soubiran"
 author: Estéban Soubiran
 keywords: nuxt,nitro,nuxthub,full-stack,cloudflare,edge-computing
 ---

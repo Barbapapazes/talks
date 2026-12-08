@@ -27,6 +27,68 @@
   },
   "private": true,
   "recording": "https://youtu.be/VlyS6bJZYYU",
+  "gallery": [
+    {
+      "file": "gallery/01.webp",
+      "timestamp": 48,
+      "alt": {
+        "en": "Full-stage shot of Estéban Soubiran speaking with a microphone beside the MiXiT banner at MiXiT 2025.",
+        "fr": "Plan sur scène d'Estéban Soubiran, micro en main à côté de la bannière MiXiT lors de MiXiT 2025."
+      },
+      "caption": {
+        "en": "On stage at MiXiT 2025 questioning our everyday npm dependency habits.",
+        "fr": "Sur scène à MiXiT 2025 pour questionner nos habitudes autour des dépendances npm."
+      }
+    },
+    {
+      "file": "gallery/02.webp",
+      "timestamp": 176,
+      "alt": {
+        "en": "Slide displaying the 'Heaviest objects in the universe' node_modules meme with Estéban presenting in the bottom-left corner.",
+        "fr": "Diapositive du mème « Heaviest objects in the universe » avec node_modules et Estéban en vignette en bas à gauche."
+      },
+      "caption": {
+        "en": "Why a tiny utility import can snowball into a massive node_modules tree.",
+        "fr": "Pourquoi un simple utilitaire peut faire exploser la taille de node_modules."
+      }
+    },
+    {
+      "file": "gallery/03.webp",
+      "timestamp": 379,
+      "alt": {
+        "en": "Estéban on stage at MiXiT 2025 gesturing in front of the projected e18e — Ecosystem Performance slide.",
+        "fr": "Estéban sur scène à MiXiT 2025 devant la diapositive projetée e18e — Ecosystem Performance."
+      },
+      "caption": {
+        "en": "Presenting the e18e ecosystem performance initiative at MiXiT 2025.",
+        "fr": "Présentation de l'initiative e18e pour la performance de l'écosystème à MiXiT 2025."
+      }
+    },
+    {
+      "file": "gallery/04.webp",
+      "timestamp": 456,
+      "alt": {
+        "en": "pkg-size inspection showing is-string's 270 KB install footprint across 15 packages, with Estéban in the corner.",
+        "fr": "Inspection pkg-size révélant l'empreinte de 270 Ko et 15 paquets de is-string, avec Estéban en vignette."
+      },
+      "caption": {
+        "en": "Measuring real install size with pkg-size before adding a dependency.",
+        "fr": "Mesurer la vraie taille d'installation avec pkg-size avant d'ajouter une dépendance."
+      }
+    },
+    {
+      "file": "gallery/05.webp",
+      "timestamp": 710,
+      "alt": {
+        "en": "npmgraph dependency graph visualization showing a dense web of transitive packages alongside Estéban presenting.",
+        "fr": "Visualisation npmgraph montrant un graphe dense de dépendances transitives, avec Estéban en vignette."
+      },
+      "caption": {
+        "en": "Visualizing hidden transitive dependency graphs with npmgraph.",
+        "fr": "Visualiser les graphes de dépendances transitives cachées avec npmgraph."
+      }
+    }
+  ],
   "article": "https://soubiran.dev/posts/the-conference-for-ethics-and-diversity-in-tech-mixit-2025",
   "scripts": {
     "dev": "slidev",

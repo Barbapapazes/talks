@@ -1,4 +1,5 @@
 ---
+lang: fr
 htmlAttrs:
   lang: fr
   dir: ltr
@@ -17,8 +18,9 @@ inalia:
   bar:
     barWidth: 120
 growSeed: 7
-title: Découvrons ensemble l'écosystème UnJS
-titleTemplate: '%s - Estéban Soubiran'
+title: "Découvrons ensemble l'écosystème UnJS"
+info: "Explorez UnJS, son écosystème de bibliothèques TypeScript universelles et les outils qui simplifient la création de packages npm compatibles avec tous les runtimes."
+titleTemplate: "%s · StrasbourgJS - Estéban Soubiran"
 author: Estéban Soubiran
 keywords: unjs,typescript,npm-packages,developer-tooling,edge-computing,cross-runtime
 ---

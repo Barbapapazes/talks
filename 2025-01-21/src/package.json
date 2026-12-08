@@ -27,6 +27,68 @@
   },
   "private": true,
   "recording": "https://youtu.be/xKrok6ZtHUk",
+  "gallery": [
+    {
+      "file": "gallery/01.webp",
+      "timestamp": 30,
+      "alt": {
+        "en": "Title slide 'Deviens full-stack avec TypeScript' with Estéban Soubiran presenting in the bottom-right corner at Paris TypeScript.",
+        "fr": "Diapositive de titre « Deviens full-stack avec TypeScript » avec Estéban Soubiran en vignette lors du meetup Paris TypeScript."
+      },
+      "caption": {
+        "en": "Opening 'Become full-stack with TypeScript' at Paris TypeScript.",
+        "fr": "Ouverture de « Deviens full-stack avec TypeScript » à Paris TypeScript."
+      }
+    },
+    {
+      "file": "gallery/02.webp",
+      "timestamp": 292,
+      "alt": {
+        "en": "Live audience poll donut chart asking which backend language attendees use, with TypeScript leading at 36 votes, alongside Estéban.",
+        "fr": "Graphique en anneau du sondage en direct « Langage utilisé pour le backend ? » dominé par TypeScript avec 36 votes, aux côtés d'Estéban."
+      },
+      "caption": {
+        "en": "Polling the room on which backend languages attendees reach for today.",
+        "fr": "Sondage auprès de la salle sur les langages backend utilisés au quotidien."
+      }
+    },
+    {
+      "file": "gallery/03.webp",
+      "timestamp": 751,
+      "alt": {
+        "en": "AdonisJS ecosystem slide displaying official packages including Lucid, Auth, Bouncer, FlyDrive, Vine, Ally, Transmit, Japa, and Inertia, with Estéban presenting.",
+        "fr": "Diapositive de l'écosystème AdonisJS présentant les paquets officiels dont Lucid, Auth, Bouncer, FlyDrive, Vine, Ally, Transmit, Japa et Inertia, avec Estéban en vignette."
+      },
+      "caption": {
+        "en": "Touring AdonisJS's batteries-included TypeScript backend ecosystem.",
+        "fr": "Tour d'horizon de l'écosystème backend TypeScript tout-en-un d'AdonisJS."
+      }
+    },
+    {
+      "file": "gallery/04.webp",
+      "timestamp": 1144,
+      "alt": {
+        "en": "TypeScript code slide showing an AdonisJS PostsController using VineJS request validation and Lucid models, with Estéban explaining.",
+        "fr": "Diapositive de code TypeScript montrant un PostsController AdonisJS avec validation VineJS et modèles Lucid, commentée par Estéban."
+      },
+      "caption": {
+        "en": "End-to-end typed controllers, request validation, and ORM queries in AdonisJS.",
+        "fr": "Contrôleurs typés de bout en bout, validation de requêtes et requêtes ORM avec AdonisJS."
+      }
+    },
+    {
+      "file": "gallery/05.webp",
+      "timestamp": 1931,
+      "alt": {
+        "en": "Closing audience poll 'Et maintenant, envie d'essayer Adonis ?' showing 38 Yes votes versus 6 No votes, with Estéban smiling in the corner.",
+        "fr": "Sondage final « Et maintenant, envie d'essayer Adonis ? » affichant 38 Oui contre 6 Non, avec Estéban en vignette."
+      },
+      "caption": {
+        "en": "Wrapping up with a live poll: 38 attendees ready to give AdonisJS a try.",
+        "fr": "Sondage final : 38 participants prêts à tester AdonisJS après la présentation."
+      }
+    }
+  ],
   "scripts": {
     "dev": "slidev",
     "build": "slidev build --base /2025-01-21/paris-typescript/ --out ../../dist/2025-01-21/paris-typescript",

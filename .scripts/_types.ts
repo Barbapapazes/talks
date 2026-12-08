@@ -1,14 +1,29 @@
 import type { Event, Locale, LocalizedTalkMetadata, Location, SourceLanguage } from '@soubiran/talks'
 
-export type { Event, Locale, LocalizedTalkMetadata, Location, SourceLanguage, TalkLinks } from '@soubiran/talks'
+export type { Event, Locale, LocalizedTalkMetadata, Location, SourceLanguage, TalkGalleryItem, TalkLinks } from '@soubiran/talks'
 
 export const LOCALES = ['en', 'fr'] as const
+
+export interface PackageGalleryItem {
+  file: string
+  alt: Record<Locale, string>
+  caption?: Record<Locale, string>
+  timestamp?: number
+}
+
+export interface PackageLocaleGalleryItem {
+  file: string
+  alt: string
+  caption?: string
+  timestamp?: number
+}
 
 export interface PackageLocaleMetadata {
   id?: string
   title: string
   description: string
   recording?: string
+  gallery?: PackageLocaleGalleryItem[]
 }
 
 export interface PackageLocales {
@@ -27,6 +42,7 @@ export interface Package {
   description?: string
   recording?: string
   article?: string
+  gallery?: PackageGalleryItem[]
 }
 
 export type LocalizedDeckMetadata<L extends Locale = Locale> = Omit<LocalizedTalkMetadata<L>, 'id'> & {

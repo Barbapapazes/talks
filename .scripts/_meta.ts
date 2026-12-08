@@ -1,9 +1,10 @@
-import type { Locale, TalkLinks } from '@soubiran/talks'
+import type { Locale, TalkGalleryItem, TalkLinks } from '@soubiran/talks'
 import type { LocalizedDeckMetadata, LocalizedTalkMetadataByLocale, MetaEntry, Package } from './_types'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { talkPrefix } from './_paths.ts'
 import { getRecording, recordingRoute } from './_recordings.ts'
+import { WEBSITE_ORIGIN } from './_seo.ts'
 import { validateTalkPackage } from './_validation.ts'
 
 export interface TalkEntries {
@@ -46,7 +47,7 @@ export function mapTalkMetaEntry(dir: string, pkg: Package): MetaEntry {
   const recording = getRecording(pkg, pkg.sourceLanguage)
   const recording_url = `${url}/${recordingRoute(pkg, pkg.sourceLanguage, 'recording')}`
   const audio_url = `${url}/${recordingRoute(pkg, pkg.sourceLanguage, 'audio')}`
-  const transcript_url = `https://soubiran.dev/talks/${prefix}`
+  const transcript_url = `${WEBSITE_ORIGIN}/talks/${prefix}`
   const article_url = `${url}/article`
 
   return {
@@ -77,6 +78,7 @@ export function mapLocalizedTalkMetadata<L extends Locale>(dir: string, pkg: Pac
   const prefix = talkPrefix(dir, pkg)
   const url = `https://talks.soubiran.dev/${prefix}`
   const metadata = pkg.locales[locale]
+  const gallery = mapLocalizedGallery(url, pkg, locale)
 
   return {
     ...(pkg.publication === 'article-resource' ? { publication: 'article-resource' as const } : { id: metadata.id }),
@@ -97,7 +99,31 @@ export function mapLocalizedTalkMetadata<L extends Locale>(dir: string, pkg: Pac
       summary: `summary.${locale}.md`,
       ...(getRecording(pkg, locale) ? { transcript: `transcript.${locale}.md` } : {}),
     },
+    ...(gallery ? { gallery } : {}),
   }
+}
+
+function mapLocalizedGallery(url: string, pkg: Package, locale: Locale): TalkGalleryItem[] | undefined {
+  const localizedGallery = pkg.locales[locale].gallery
+  if (localizedGallery?.length) {
+    return localizedGallery.map(item => ({
+      url: `${url}/${item.file}`,
+      alt: item.alt,
+      ...(item.caption ? { caption: item.caption } : {}),
+      ...(item.timestamp !== undefined ? { timestamp: item.timestamp } : {}),
+    }))
+  }
+
+  if (pkg.gallery?.length) {
+    return pkg.gallery.map(item => ({
+      url: `${url}/${item.file}`,
+      alt: item.alt[locale],
+      ...(item.caption ? { caption: item.caption[locale] } : {}),
+      ...(item.timestamp !== undefined ? { timestamp: item.timestamp } : {}),
+    }))
+  }
+
+  return undefined
 }
 
 function mapLocalizedTalkMetadataByLocale(dir: string, pkg: Package): LocalizedTalkMetadataByLocale {
@@ -111,7 +137,7 @@ function createTalkLinks(url: string, pkg: Package, locale: Locale): TalkLinks {
   const recording = getRecording(pkg, locale)
   const recordingUrl = `${url}/${recordingRoute(pkg, locale, 'recording')}`
   const audioUrl = `${url}/${recordingRoute(pkg, locale, 'audio')}`
-  const transcriptUrl = `https://soubiran.dev/talks/${url.slice('https://talks.soubiran.dev/'.length)}`
+  const transcriptUrl = `${WEBSITE_ORIGIN}/talks/${url.slice('https://talks.soubiran.dev/'.length)}`
   const articleUrl = `${url}/article`
   const youtubeEmbedUrl = recording ? getYouTubeEmbedUrl(recording) : undefined
 

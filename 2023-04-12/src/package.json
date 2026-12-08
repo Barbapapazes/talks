@@ -27,6 +27,68 @@
   },
   "private": true,
   "recording": "https://youtu.be/MIM6E_XMRHQ",
+  "gallery": [
+    {
+      "file": "gallery/01.webp",
+      "timestamp": 30,
+      "alt": {
+        "en": "Estéban Soubiran on stage at Devoxx France 2023 introducing the Unpoly talk.",
+        "fr": "Estéban Soubiran sur scène à Devoxx France 2023 lors de l'introduction de la conférence sur Unpoly."
+      },
+      "caption": {
+        "en": "Kicking off the Unpoly talk on stage at Devoxx France 2023.",
+        "fr": "Ouverture de la conférence sur Unpoly à Devoxx France 2023."
+      }
+    },
+    {
+      "file": "gallery/02.webp",
+      "timestamp": 670,
+      "alt": {
+        "en": "Slide titled 'Unpoly change la donne' listing 25 HTML attributes, server-centered logic, language-agnostic support, and built-in navigation and interactions, with Estéban speaking on stage.",
+        "fr": "Diapositive « Unpoly change la donne » présentant les 25 attributs HTML, la logique serveur centrée, le support de tous les langages et la gestion des interactions, avec Estéban sur scène."
+      },
+      "caption": {
+        "en": "How Unpoly brings SPA-like interactivity to server-rendered HTML with 25 attributes.",
+        "fr": "Comment Unpoly apporte l'interactivité d'une SPA au HTML rendu côté serveur avec 25 attributs."
+      }
+    },
+    {
+      "file": "gallery/03.webp",
+      "timestamp": 991,
+      "alt": {
+        "en": "Slide titled 'Flux Unpoly des pages' diagramming how up-target swaps partial fragments like [grid] and [layout-main], with Estéban gesturing on stage.",
+        "fr": "Diapositive « Flux Unpoly des pages » schématisant le remplacement partiel de fragments avec up-target, avec Estéban sur scène."
+      },
+      "caption": {
+        "en": "Updating only targeted page fragments with up-target instead of full reloads.",
+        "fr": "Mise à jour ciblée de fragments de page avec up-target sans rechargement complet."
+      }
+    },
+    {
+      "file": "gallery/04.webp",
+      "timestamp": 1567,
+      "alt": {
+        "en": "Live demo showing a dynamic voting chart rendered inside an Unpoly modal alongside browser DevTools, with Estéban presenting on stage.",
+        "fr": "Démo en direct d'un graphique de votes dynamique affiché dans une modale Unpoly avec les outils de développement du navigateur, présentée par Estéban sur scène."
+      },
+      "caption": {
+        "en": "Live demo: loading dynamic charts inside Unpoly layers while inspecting network requests.",
+        "fr": "Démo en direct : chargement de graphiques dynamiques dans des couches Unpoly."
+      }
+    },
+    {
+      "file": "gallery/05.webp",
+      "timestamp": 1823,
+      "alt": {
+        "en": "Closing slide 'Sur le web, gardez le contrôle !' with the Atom robot illustration and Estéban wrapping up at Devoxx France 2023.",
+        "fr": "Diapositive de conclusion « Sur le web, gardez le contrôle ! » avec l'illustration d'Atom et Estéban concluant à Devoxx France 2023."
+      },
+      "caption": {
+        "en": "Wrapping up: choosing progressive enhancement to stay in control of web complexity.",
+        "fr": "Conclusion : choisir l'amélioration progressive pour garder la maîtrise de la complexité."
+      }
+    }
+  ],
   "scripts": {
     "dev": "slidev",
     "build": "slidev build --base /2023-04-12/devoxxfr/ --out ../../dist/2023-04-12/devoxxfr",

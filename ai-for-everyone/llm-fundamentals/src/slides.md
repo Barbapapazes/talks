@@ -1,4 +1,5 @@
 ---
+lang: en
 htmlAttrs:
   lang: en
   dir: ltr
@@ -12,7 +13,8 @@ codeCopy: false
 transition: fade-out
 theme: slidev-theme-personal
 title: "LLM fundamentals"
-titleTemplate: '%s - Estéban Soubiran'
+info: "Understand how LLMs predict tokens, learn from data, and use transformers, reasoning, and tools, with examples of their capabilities and limitations."
+titleTemplate: "%s · AI for Everyone - Estéban Soubiran"
 author: Estéban Soubiran
 keywords: llm,ai,machine-learning,tokens,transformer,reasoning,tool-calling,agents
 event: AI for Everyone

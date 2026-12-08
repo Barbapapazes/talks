@@ -27,6 +27,68 @@
   },
   "private": true,
   "recording": "https://youtu.be/Iyts6NE6bps",
+  "gallery": [
+    {
+      "file": "gallery/01.webp",
+      "timestamp": 105,
+      "alt": {
+        "en": "Live audience poll 'Quel framework pour le frontend ?' with Estéban Soubiran presenting on stage at Devoxx France 2025.",
+        "fr": "Sondage en direct « Quel framework pour le frontend ? » avec Estéban Soubiran sur la scène de Devoxx France 2025."
+      },
+      "caption": {
+        "en": "Checking which frontend frameworks the Devoxx France 2025 audience uses.",
+        "fr": "Sondage sur les frameworks frontend utilisés par le public de Devoxx France 2025."
+      }
+    },
+    {
+      "file": "gallery/02.webp",
+      "timestamp": 179,
+      "alt": {
+        "en": "Slide displaying the formula 'ui = fn(state)' surrounded by live audience emoji reactions, alongside Estéban on stage.",
+        "fr": "Diapositive affichant la formule « ui = fn(state) » entourée des réactions en direct du public, aux côtés d'Estéban sur scène."
+      },
+      "caption": {
+        "en": "Starting from the core idea behind modern frontend frameworks: ui = fn(state).",
+        "fr": "Point de départ des frameworks frontend modernes : ui = fn(state)."
+      }
+    },
+    {
+      "file": "gallery/03.webp",
+      "timestamp": 553,
+      "alt": {
+        "en": "Reactive dependency graph diagram linking nodes A, B, and C through computed values to downstream effects, with Estéban explaining on stage.",
+        "fr": "Graphe de dépendances réactives reliant les nœuds A, B et C aux valeurs dérivées et aux effets, expliqué par Estéban sur scène."
+      },
+      "caption": {
+        "en": "Visualizing how signals propagate updates through a dependency graph.",
+        "fr": "Visualisation de la propagation des mises à jour dans un graphe de dépendances."
+      }
+    },
+    {
+      "file": "gallery/04.webp",
+      "timestamp": 927,
+      "alt": {
+        "en": "TypeScript implementation slide walking through signal getter and setter internals from alien-signals, with Estéban presenting on stage.",
+        "fr": "Diapositive de code TypeScript détaillant l'implémentation interne d'un signal dans alien-signals, présentée par Estéban sur scène."
+      },
+      "caption": {
+        "en": "Reading the actual signal implementation behind alien-signals.",
+        "fr": "Lecture de l'implémentation réelle des signaux dans alien-signals."
+      }
+    },
+    {
+      "file": "gallery/05.webp",
+      "timestamp": 1674,
+      "alt": {
+        "en": "LEGO-background slide showing a minimal signal and effect DOM update example alongside Estéban on stage at Devoxx France 2025.",
+        "fr": "Diapositive sur fond de LEGO présentant un exemple minimal de signal et d'effet mettant à jour le DOM, avec Estéban sur scène à Devoxx France 2025."
+      },
+      "caption": {
+        "en": "Connecting fine-grained signals directly to DOM updates.",
+        "fr": "Relier directement des signaux fins aux mises à jour du DOM."
+      }
+    }
+  ],
   "article": "https://soubiran.dev/posts/beyond-the-tech-people-who-made-devoxx-france-2025-special",
   "scripts": {
     "dev": "slidev",

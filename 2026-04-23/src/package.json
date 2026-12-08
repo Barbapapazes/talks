@@ -28,6 +28,68 @@
   },
   "private": true,
   "recording": "https://youtu.be/mO_QtztG4Sc",
+  "gallery": [
+    {
+      "file": "gallery/01.webp",
+      "timestamp": 30,
+      "alt": {
+        "en": "Title slide 'Au cœur d'une pipeline : démystifions Vite et ses plugins' alongside Estéban Soubiran on stage at Devoxx France 2026.",
+        "fr": "Diapositive de titre « Au cœur d'une pipeline : démystifions Vite et ses plugins » aux côtés d'Estéban Soubiran sur la scène de Devoxx France 2026."
+      },
+      "caption": {
+        "en": "Opening the Vite pipeline and plugins session at Devoxx France 2026.",
+        "fr": "Ouverture de la conférence sur la pipeline et les plugins Vite à Devoxx France 2026."
+      }
+    },
+    {
+      "file": "gallery/02.webp",
+      "timestamp": 291,
+      "alt": {
+        "en": "Architecture diagram connecting localhost:5173 HTTP requests through Vite to the project filesystem, with Estéban presenting on stage.",
+        "fr": "Schéma d'architecture reliant les requêtes HTTP de localhost:5173 à travers Vite vers le système de fichiers du projet, présenté par Estéban sur scène."
+      },
+      "caption": {
+        "en": "Following how Vite bridges browser HTTP requests and project files on demand.",
+        "fr": "Comment Vite relie à la demande les requêtes HTTP du navigateur aux fichiers du projet."
+      }
+    },
+    {
+      "file": "gallery/03.webp",
+      "timestamp": 900,
+      "alt": {
+        "en": "vite-plugin-inspect showing CSS files and the Vite transform pipeline applied to each module, alongside Estéban at Devoxx France 2026.",
+        "fr": "vite-plugin-inspect affichant les fichiers CSS et la pipeline de transformation Vite appliquée à chaque module, aux côtés d'Estéban à Devoxx France 2026."
+      },
+      "caption": {
+        "en": "Inspecting Vite's transform stack live with vite-plugin-inspect.",
+        "fr": "Inspection en direct de la pile de transformations Vite avec vite-plugin-inspect."
+      }
+    },
+    {
+      "file": "gallery/04.webp",
+      "timestamp": 1770,
+      "alt": {
+        "en": "Slide showcasing Vite plugin capabilities beyond transforms: HMR, Middleware, Command Runner, Inter-process Communication, Macros, and Server Framework, with Estéban on stage.",
+        "fr": "Diapositive présentant les capacités des plugins Vite au-delà des transformations (HMR, Middleware, Command Runner, IPC, Macros, Server Framework), avec Estéban sur scène."
+      },
+      "caption": {
+        "en": "Going beyond transforms: HMR, middlewares, macros, and full-stack server integrations.",
+        "fr": "Au-delà des transformations : HMR, middlewares, macros et intégrations serveur full-stack."
+      }
+    },
+    {
+      "file": "gallery/05.webp",
+      "timestamp": 2031,
+      "alt": {
+        "en": "Recap slide 'What to Keep in Mind' summarizing Vite's pipeline, virtual modules, and plugin extensibility alongside Estéban on stage at Devoxx France 2026.",
+        "fr": "Diapositive récapitulative « What to Keep in Mind » résumant la pipeline Vite, les modules virtuels et l'extensibilité des plugins, aux côtés d'Estéban à Devoxx France 2026."
+      },
+      "caption": {
+        "en": "Three key takeaways to keep in mind when writing custom Vite plugins.",
+        "fr": "Trois points clés à retenir pour concevoir ses propres plugins Vite."
+      }
+    }
+  ],
   "scripts": {
     "dev": "slidev",
     "build": "slidev build --base /2026-04-23/devoxxfr/ --out ../../dist/2026-04-23/devoxxfr",

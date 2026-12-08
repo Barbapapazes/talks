@@ -1,4 +1,5 @@
 ---
+lang: fr
 htmlAttrs:
   lang: fr
   dir: ltr
@@ -14,7 +15,8 @@ theme: slidev-theme-personal
 addons:
   - slidev-addon-inalia
 title: "Inertia: Un Anneau pour les gouverner tous"
-titleTemplate: '%s - Estéban Soubiran'
+info: "Découvrez comment Inertia.js modernise le monolithe web en associant Laravel à Vue, React ou Svelte pour des interfaces réactives sans API REST séparée."
+titleTemplate: "%s · Vue.js Paris - Estéban Soubiran"
 author: Estéban Soubiran
 keywords: inertiajs,laravel,vue,react,svelte,full-stack,monolith
 event: Vue.js Paris

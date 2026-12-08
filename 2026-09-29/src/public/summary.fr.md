@@ -1,1 +1,1 @@
-Cette conférence n'a pas encore de transcription. Veuillez revenir plus tard.
+Cinq heures devant vous, un dépôt vide et une démo à livrer avant la fin de la journée. Quels outils choisir pour aller vite ? Découvrez comment Nuxt UI, Nuxt Content et Comark permettent de personnaliser une interface rapidement et d'afficher du Markdown généré par IA avec des composants Vue interactifs. La présentation partage aussi des conseils pragmatiques de hackathon pour cadrer un projet ambitieux, préparer le terrain pour l'IA et gérer les imprévus.

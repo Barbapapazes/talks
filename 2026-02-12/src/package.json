@@ -26,6 +26,68 @@
     }
   },
   "recording": "https://youtu.be/LBc7S0yv9xY",
+  "gallery": [
+    {
+      "file": "gallery/01.webp",
+      "timestamp": 30,
+      "alt": {
+        "en": "Title slide 'La réactivité et les signaux : démystifions la magie du frontend' with Estéban Soubiran on stage in the Touraine Tech 2026 frame.",
+        "fr": "Diapositive de titre « La réactivité et les signaux : démystifions la magie du frontend » avec Estéban Soubiran sur scène à Touraine Tech 2026."
+      },
+      "caption": {
+        "en": "Opening the signals and reactivity talk at Touraine Tech 2026.",
+        "fr": "Ouverture de la conférence sur la réactivité et les signaux à Touraine Tech 2026."
+      }
+    },
+    {
+      "file": "gallery/02.webp",
+      "timestamp": 103,
+      "alt": {
+        "en": "Live audience poll 'Quel framework pour le frontend ?' showing Vue, Angular, and React votes alongside the Touraine Tech 2026 stage camera.",
+        "fr": "Sondage en direct « Quel framework pour le frontend ? » affichant les votes pour Vue, Angular et React, avec la caméra de scène de Touraine Tech 2026."
+      },
+      "caption": {
+        "en": "Surveying which frontend frameworks the Touraine Tech audience uses.",
+        "fr": "Sondage en direct sur les frameworks frontend utilisés par le public de Touraine Tech."
+      }
+    },
+    {
+      "file": "gallery/03.webp",
+      "timestamp": 764,
+      "alt": {
+        "en": "Slide pairing alien-signals code with a live reactive graph of Quantity, Price, Total, and Effect nodes over a chalkboard background, with Estéban on stage.",
+        "fr": "Diapositive associant le code alien-signals à un graphe réactif reliant Quantity, Price, Total et Effect sur fond de tableau noir, avec Estéban sur scène."
+      },
+      "caption": {
+        "en": "Mapping signal, computed, and effect calls directly to their dependency graph.",
+        "fr": "Relier directement les appels signal, computed et effect à leur graphe de dépendances."
+      }
+    },
+    {
+      "file": "gallery/04.webp",
+      "timestamp": 1131,
+      "alt": {
+        "en": "Push versus pull reactivity diagram comparing propagation arrows across Quantity, Price, Total, and Effect, alongside the Touraine Tech stage camera.",
+        "fr": "Schéma comparant les approches push et pull sur Quantity, Price, Total et Effect, aux côtés de la caméra de scène à Touraine Tech."
+      },
+      "caption": {
+        "en": "Comparing push and pull evaluation in modern signal implementations.",
+        "fr": "Comparaison de l'évaluation push et pull dans les implémentations modernes de signaux."
+      }
+    },
+    {
+      "file": "gallery/05.webp",
+      "timestamp": 1718,
+      "alt": {
+        "en": "LEGO-background slide illustrating a signal counter updating document.body.innerHTML inside an effect, with Estéban presenting at Touraine Tech 2026.",
+        "fr": "Diapositive sur fond de LEGO illustrant un compteur signal mettant à jour le DOM via un effect, avec Estéban sur scène à Touraine Tech 2026."
+      },
+      "caption": {
+        "en": "Connecting fine-grained signals directly to DOM updates.",
+        "fr": "Connecter directement des signaux fins aux mises à jour du DOM."
+      }
+    }
+  ],
   "private": true,
   "scripts": {
     "dev": "slidev",

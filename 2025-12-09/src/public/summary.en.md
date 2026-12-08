@@ -1,3 +1,1 @@
-JavaScript package managers make it easy to add dependencies, but the resulting tree can contain packages no one chose directly. Starting with `is-string`, this talk examines what gets installed and how to find packages that could be replaced by native code or lighter alternatives.
-
-It introduces dependency inspection tools and e18e, a project focused on cleaning up and improving the JavaScript ecosystem. The talk also encourages developers to inspect their own projects before adding another package.
+Installing one npm package takes two seconds, yet it often pulls in an entire tree of libraries nobody asked for. Starting with `is-string`, learn how to inspect what really enters your project and spot utilities you can swap for native JavaScript or lighter alternatives. You will meet dependency analysis tools and the e18e initiative so you can audit your stack before adding the next package.

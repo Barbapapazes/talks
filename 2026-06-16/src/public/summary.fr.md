@@ -1,1 +1,1 @@
-Cette présentation introduit l'agentivité comme une manière de continuer à avancer et à prendre des décisions dans un monde instable.
+Quand les outils, les organisations et les priorités changent sans cesse, attendre la certitude finit par paralyser. Découvrez l'agentivité comme une compétence concrète pour décider de manière intentionnelle et agir malgré l'incertitude. Vous repartirez avec des repères pour vous adapter et continuer d'avancer dans un monde instable.

@@ -1,6 +1,7 @@
 ---
+lang: en
 htmlAttrs:
-  lang: fr
+  lang: en
   dir: ltr
 fonts:
   sans: DM Sans
@@ -11,8 +12,9 @@ themeConfig:
 codeCopy: false
 transition: fade-out
 theme: slidev-theme-personal
-title: "Le futur du développeur : IA, compétences et obsolescence"
-titleTemplate: '%s - Estéban Soubiran'
+title: "The developer's future: AI, skills, and obsolescence"
+info: "Examine how AI changes the developer's job, the skills to maintain, and ways to stay active in your career as automation advances."
+titleTemplate: "%s · MiXiT - Estéban Soubiran"
 author: Estéban Soubiran
 keywords: artificial-intelligence,software-development,developer-careers,professional-skills,automation,technology-trends
 event: NCL Days

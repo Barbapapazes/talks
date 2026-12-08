@@ -1,3 +1,1 @@
-Le paquet `is-string` permet d'observer un paradoxe courant de l'écosystème JavaScript. Il est présent dans de nombreux projets sans être installé directement, car il arrive par les dépendances d'autres paquets.
-
-Cette présentation montre comment inspecter ces arbres avec plusieurs outils, puis présente e18e et ses travaux autour de la réduction des dépendances, de la performance et du remplacement de modules.
+Un minuscule utilitaire que vous n'avez jamais choisi peut se glisser dans vos dépendances et gonfler votre dossier `node_modules`. Suivez le cas `is-string` pour comprendre comment les dépendances indirectes alourdissent les projets JavaScript. La présentation passe ensuite aux outils concrets d'inspection des arbres et de taille de paquets, avant de détailler les actions d'e18e sur le nettoyage, la performance et le remplacement de modules.

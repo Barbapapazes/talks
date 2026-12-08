@@ -1,3 +1,1 @@
-Ajouter une dépendance JavaScript est simple, mais le projet récupère aussi tout l'arbre qui l'accompagne. À partir de `is-string`, cette présentation montre comment identifier les paquets installés indirectement et repérer ceux qui peuvent être remplacés par du code natif ou une solution plus légère.
-
-Elle présente plusieurs outils d'analyse ainsi qu'e18e, un projet qui travaille à améliorer l'écosystème JavaScript. L'objectif est de prendre le temps d'observer ses dépendances avant d'en ajouter une nouvelle.
+Ajouter un paquet npm prend deux secondes, mais il entraîne souvent tout un arbre de bibliothèques que personne n'a demandées. En partant de `is-string`, apprenez à repérer les paquets installés indirectement et ceux qu'une API native ou une alternative plus légère peut remplacer. Vous découvrirez des outils d'analyse concrets et le projet e18e pour examiner vos dépendances avant d'en ajouter une nouvelle.

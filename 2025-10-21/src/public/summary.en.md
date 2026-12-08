@@ -1,3 +1,1 @@
-How does a frontend know which code to run after state changes? This talk answers the question with `ui = fn(state)`, an Excel example, and a small reactive system built with `alien-signals`.
-
-It introduces dependency graphs and doubly linked lists, then explores subscribers, computed values, effects, propagation strategies, and several unresolved problems such as glitches, cycles, mutable state, and changing dependency graphs. The last examples show how these mechanisms map to Vue.
+How does a frontend know the exact piece of code to re-run after a state update? Follow `ui = fn(state)`, an Excel example, and a minimal reactive engine built with `alien-signals` to see dependency graphs and doubly linked lists in action. You will examine subscribers, computed values, effects, propagation strategies, and tough problems like glitches, cycles, mutable state, and changing dependency graphs, then connect those mechanics to Vue.

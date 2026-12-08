@@ -23,6 +23,10 @@ export interface TalkGraph {
   diagnostics: string[]
 }
 
+export function visualizationBaseUrl(location: { pathname: string, origin: string }) {
+  return new URL(`${location.pathname.replace(/\/$/, '')}/`, location.origin)
+}
+
 export function buildGraph(slides: GraphSlide[], title = 'Talk visualization', routerMode = 'history'): TalkGraph {
   const diagnostics: string[] = []
   const nodes = slides.map((slide, index): GraphNode => {

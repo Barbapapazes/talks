@@ -2,6 +2,13 @@ import { z } from 'zod'
 
 const locales = ['en', 'fr'] as const
 
+export const talkGalleryItemSchema = z.object({
+  url: z.string().url(),
+  alt: z.string().min(1),
+  caption: z.string().min(1).optional(),
+  timestamp: z.number().int().nonnegative().optional(),
+})
+
 export const talkMetadataSchema = z.object({
   id: z.string(),
   locale: z.enum(locales),
@@ -37,6 +44,7 @@ export const talkMetadataSchema = z.object({
     summary: z.string(),
     transcript: z.string().optional(),
   }),
+  gallery: z.array(talkGalleryItemSchema).min(1).optional(),
 })
 
 // Resources have no page identity. Their owning article supplies the contentId.
@@ -54,6 +62,7 @@ export type SourceLanguage = TalkMetadata['sourceLanguage']
 export type Location = NonNullable<TalkMetadata['event']['location']>
 export type Event = TalkMetadata['event']
 export type LocalizedTalkArtifacts = TalkMetadata['artifacts']
+export type TalkGalleryItem = z.infer<typeof talkGalleryItemSchema>
 export type TalkLinks = TalkMetadata['links']
 export type LocalizedTalkMetadata<L extends Locale = Locale> = Omit<TalkMetadata, 'locale'> & { locale: L }
 export type LocalizedTalkCatalog<L extends Locale = Locale> = LocalizedTalkMetadata<L>[]

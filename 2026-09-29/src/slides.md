@@ -1,4 +1,5 @@
 ---
+lang: en
 ready: true
 htmlAttrs:
   lang: en
@@ -10,8 +11,9 @@ fonts:
 codeCopy: false
 transition: fade-out
 theme: slidev-theme-personal
-title: A Component Library, Some Markdown, and a Deadline
-titleTemplate: '%s - Estéban Soubiran'
+title: "A Component Library, Some Markdown, and a Deadline"
+info: "Explore how Nuxt UI, Nuxt Content, and Comark can support a small prototype, then share practical ways to keep a hackathon team focused and get to a demo."
+titleTemplate: "%s · PragVue - Estéban Soubiran"
 author: Estéban Soubiran
 keywords: nuxt-ui,nuxt-content,comark,hackathons,prototyping,teamwork
 event: PragVue

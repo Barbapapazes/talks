@@ -6,13 +6,20 @@ import { join } from 'node:path'
 import { build, createServer } from 'vite'
 import { describe, expect, it } from 'vitest'
 import visualize from '../plugins/visualize'
-import { buildGraph, formatTotalTiming, graphToMermaid } from '../plugins/visualize/graph'
+import { buildGraph, formatTotalTiming, graphToMermaid, visualizationBaseUrl } from '../plugins/visualize/graph'
 
 function slide(title: string, frontmatter: Record<string, unknown> = {}) {
   return { title, frontmatter }
 }
 
 describe('talk graph', () => {
+  it.each(['/deck/_visualize', '/deck/_visualize/', '/deck/_visualize?theme=dark'])('resolves graph assets and slide links from %s', (path) => {
+    const base = visualizationBaseUrl(new URL(path, 'https://example.com'))
+    expect(new URL('graph.json', base).href).toBe('https://example.com/deck/_visualize/graph.json')
+    expect(new URL('update-timing', base).href).toBe('https://example.com/deck/_visualize/update-timing')
+    expect(new URL('../', base).href).toBe('https://example.com/deck/')
+  })
+
   it('uses unique IDs for repeated titles and connects linear slides', () => {
     const graph = buildGraph([slide('Same'), slide('Same'), slide('Last')])
     expect(graph.nodes.map(node => node.id)).toEqual(['slide_1', 'slide_2', 'slide_3'])
