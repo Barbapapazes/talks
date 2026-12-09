@@ -7,7 +7,14 @@ import viteFileSystem from './plugins/vite-file-system.ts'
 import viteTransformedFile from './plugins/vite-transformed-file.ts'
 
 export default defineConfig({
-  plugins: [inspect(), growthChart(), viteFileSystem(), viteTransformedFile(), viteBuild(), info()],
+  plugins: [
+    inspect(),
+    growthChart(),
+    viteFileSystem(),
+    viteTransformedFile(),
+    viteBuild(),
+    info(),
+  ],
   optimizeDeps: {
     include: [
       '@soubiran/slidev-addon-vite > @dagrejs/dagre',
@@ -34,5 +41,7 @@ export default defineConfig({
       '@soubiran/slidev-addon-vite > tailwind-variants',
     ],
   },
-  server: { hmr: { overlay: false } },
+  server: {
+    hmr: { overlay: false },
+  },
 })

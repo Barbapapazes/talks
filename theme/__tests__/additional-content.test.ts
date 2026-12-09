@@ -11,8 +11,16 @@ vi.mock('@slidev/client', () => ({
 }))
 
 vi.mock('slidev-addon-inalia', () => ({
-  InaliaQR: { name: 'InaliaQR', props: ['url'], template: '<div />' },
-  InaliaShortUrl: { name: 'InaliaShortUrl', props: ['url'], template: '<a />' },
+  InaliaQR: {
+    name: 'InaliaQR',
+    props: ['url'],
+    template: '<div />',
+  },
+  InaliaShortUrl: {
+    name: 'InaliaShortUrl',
+    props: ['url'],
+    template: '<a />',
+  },
 }))
 
 afterEach(() => {
@@ -67,7 +75,9 @@ describe('additional content QR', () => {
 
   it('can explicitly hide the QR with an empty URL prop', () => {
     state.$frontmatter.additionalContentUrl = 'https://example.com/deck'
-    const wrapper = shallowMount(AdditionalContent, { props: { url: '' } })
+    const wrapper = shallowMount(AdditionalContent, {
+      props: { url: '' },
+    })
 
     expect(wrapper.findComponent({ name: 'InaliaQR' }).exists()).toBe(false)
     expect(wrapper.findComponent({ name: 'InaliaShortUrl' }).exists()).toBe(false)

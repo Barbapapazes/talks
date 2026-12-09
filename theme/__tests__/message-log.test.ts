@@ -4,15 +4,32 @@ import { defineComponent, h } from 'vue'
 import MessageLog from '../components/MessageLog.vue'
 
 const items = [
-  { id: 'request', label: 'initialize', revealAt: 0, actionLabel: 'View message' },
-  { id: 'response', label: 'initialize result', revealAt: 1, actionLabel: 'View message' },
-  { id: 'notification', label: 'notifications/initialized', revealAt: 2, actionLabel: 'View message' },
+  {
+    id: 'request',
+    label: 'initialize',
+    revealAt: 0,
+    actionLabel: 'View message',
+  },
+  {
+    id: 'response',
+    label: 'initialize result',
+    revealAt: 1,
+    actionLabel: 'View message',
+  },
+  {
+    id: 'notification',
+    label: 'notifications/initialized',
+    revealAt: 2,
+    actionLabel: 'View message',
+  },
 ]
 
 function render(step = 0) {
   return mount(MessageLog, {
     props: { title: 'Connection log', items, step },
-    slots: { default: ({ item }: { item: typeof items[number] }) => h('span', item.label) },
+    slots: {
+      default: ({ item }: { item: typeof items[number] }) => h('span', item.label),
+    },
   })
 }
 
@@ -40,13 +57,23 @@ describe('message log', () => {
     const wrapper = render(2)
     await wrapper.findAll('button')[2].trigger('click')
     await wrapper.findAll('button')[0].trigger('click')
-    expect(wrapper.emitted('select')).toEqual([[items[2]], [items[0]]])
+    expect(wrapper.emitted('select')).toEqual([
+      [items[2]],
+      [items[0]],
+    ])
   })
 
   it('supports entries without actions or reveal steps and an empty log', async () => {
     const wrapper = mount(MessageLog, {
-      props: { title: 'HTTP logs', items: [{ id: 'plain', label: 'GET /' }] },
-      slots: { default: ({ item }: { item: { label: string } }) => item.label },
+      props: {
+        title: 'HTTP logs',
+        items: [
+          { id: 'plain', label: 'GET /' },
+        ],
+      },
+      slots: {
+        default: ({ item }: { item: { label: string } }) => item.label,
+      },
     })
     expect(wrapper.text()).toContain('GET /')
     expect(wrapper.find('button').exists()).toBe(false)
@@ -60,7 +87,9 @@ describe('message log', () => {
     const onKeydown = vi.fn()
     const wrapper = mount(defineComponent({
       setup: () => () => h('div', { onClick, onKeydown }, [
-        h(MessageLog, { title: 'Connection log', items }, { default: () => 'Message' }),
+        h(MessageLog, { title: 'Connection log', items }, {
+          default: () => 'Message',
+        }),
       ]),
     }))
     await wrapper.get('button').trigger('click')
@@ -75,7 +104,9 @@ describe('message log', () => {
   it('keeps row identity when earlier entries are removed', async () => {
     const wrapper = render(2)
     const responseButton = wrapper.findAll('button')[1].element
-    await wrapper.setProps({ items: items.slice(1) })
+    await wrapper.setProps({
+      items: items.slice(1),
+    })
     expect(wrapper.findAll('button')[0].element).toBe(responseButton)
   })
 })

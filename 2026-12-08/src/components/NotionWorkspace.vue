@@ -16,18 +16,78 @@ type Phase = 'page' | 'agent' | 'typing' | 'ready' | 'reading' | 'table' | 'rena
 
 // IDs never change: the agent reorganizes the existing pages, not copies of them.
 const pages: WikiPage[] = [
-  { id: 'launch', original: 'launch todo (final?)', title: 'Launch checklist', topic: 'product' },
-  { id: 'acme', original: 'acme call 12-02', title: 'Acme interview', topic: 'research' },
-  { id: 'onboarding', original: 'new joiner stuff', title: 'Onboarding guide', topic: 'team' },
-  { id: 'api', original: 'api v2 notes', title: 'API decisions', topic: 'engineering' },
-  { id: 'ideas', original: 'ideas dump', title: 'Feature ideas', topic: 'product' },
-  { id: 'beta', original: 'beta feedback copy', title: 'Beta feedback', topic: 'research' },
-  { id: 'architecture', original: 'how it all fits', title: 'Architecture overview', topic: 'engineering' },
-  { id: 'sync', original: 'monday notes', title: 'Weekly sync', topic: 'team' },
-  { id: 'roadmap', original: 'roadmap v3 NEW', title: 'Product roadmap', topic: 'product' },
-  { id: 'support', original: 'support - nov', title: 'Support insights', topic: 'research' },
-  { id: 'directory', original: 'who does what', title: 'Team directory', topic: 'team' },
-  { id: 'incident', original: 'postmortem draft 2', title: 'Incident review', topic: 'engineering' },
+  {
+    id: 'launch',
+    original: 'launch todo (final?)',
+    title: 'Launch checklist',
+    topic: 'product',
+  },
+  {
+    id: 'acme',
+    original: 'acme call 12-02',
+    title: 'Acme interview',
+    topic: 'research',
+  },
+  {
+    id: 'onboarding',
+    original: 'new joiner stuff',
+    title: 'Onboarding guide',
+    topic: 'team',
+  },
+  {
+    id: 'api',
+    original: 'api v2 notes',
+    title: 'API decisions',
+    topic: 'engineering',
+  },
+  {
+    id: 'ideas',
+    original: 'ideas dump',
+    title: 'Feature ideas',
+    topic: 'product',
+  },
+  {
+    id: 'beta',
+    original: 'beta feedback copy',
+    title: 'Beta feedback',
+    topic: 'research',
+  },
+  {
+    id: 'architecture',
+    original: 'how it all fits',
+    title: 'Architecture overview',
+    topic: 'engineering',
+  },
+  {
+    id: 'sync',
+    original: 'monday notes',
+    title: 'Weekly sync',
+    topic: 'team',
+  },
+  {
+    id: 'roadmap',
+    original: 'roadmap v3 NEW',
+    title: 'Product roadmap',
+    topic: 'product',
+  },
+  {
+    id: 'support',
+    original: 'support - nov',
+    title: 'Support insights',
+    topic: 'research',
+  },
+  {
+    id: 'directory',
+    original: 'who does what',
+    title: 'Team directory',
+    topic: 'team',
+  },
+  {
+    id: 'incident',
+    original: 'postmortem draft 2',
+    title: 'Incident review',
+    topic: 'engineering',
+  },
 ]
 
 const topics = [
@@ -45,7 +105,12 @@ const agentPanel = ref<HTMLElement>()
 let typingTimer: ReturnType<typeof setInterval> | undefined
 
 const panelOpen = computed(() => phase.value !== 'page')
-const sent = computed(() => ['reading', 'table', 'renamed', 'sorted'].includes(phase.value))
+const sent = computed(() => [
+  'reading',
+  'table',
+  'renamed',
+  'sorted',
+].includes(phase.value))
 const tableCreated = computed(() => ['table', 'renamed', 'sorted'].includes(phase.value))
 const renamed = computed(() => ['renamed', 'sorted'].includes(phase.value))
 const sorted = computed(() => phase.value === 'sorted')
@@ -58,7 +123,10 @@ const tableRows = computed(() => {
   if (!sorted.value)
     return rows
   return rows
-    .map(row => ({ ...row, pages: [...row.pages].sort((a, b) => a.title.localeCompare(b.title, 'en')) }))
+    .map(row => ({
+      ...row,
+      pages: [...row.pages].sort((a, b) => a.title.localeCompare(b.title, 'en')),
+    }))
     .sort((a, b) => a.title.localeCompare(b.title, 'en'))
 })
 

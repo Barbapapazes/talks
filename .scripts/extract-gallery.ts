@@ -45,7 +45,9 @@ function parseCli(): CliOptions {
     explicitLocale = values.locale as Locale
   }
 
-  const count = values.count ? Number.parseInt(values.count, 10) : DEFAULT_CANDIDATE_COUNT
+  const count = values.count
+    ? Number.parseInt(values.count, 10)
+    : DEFAULT_CANDIDATE_COUNT
   if (!Number.isInteger(count) || count < 1 || count > 100) {
     throw new Error(`Invalid --count "${values.count}". Expected an integer between 1 and 100.`)
   }
@@ -97,7 +99,9 @@ function formatTimestamp(seconds: number): string {
   const mins = Math.floor((seconds % 3600) / 60)
   const secs = seconds % 60
   const pad = (n: number) => String(n).padStart(2, '0')
-  return hrs > 0 ? `${hrs}:${pad(mins)}:${pad(secs)}` : `${pad(mins)}:${pad(secs)}`
+  return hrs > 0
+    ? `${hrs}:${pad(mins)}:${pad(secs)}`
+    : `${pad(mins)}:${pad(secs)}`
 }
 
 async function ensureVideo(recordingUrl: string, cacheDir: string): Promise<string> {
@@ -159,7 +163,9 @@ async function extractCandidates(videoPath: string, cacheDir: string, count: num
 
   const timestamps: number[] = []
   for (let i = 0; i < count; i++) {
-    const ratio = count === 1 ? 0.5 : i / (count - 1)
+    const ratio = count === 1
+      ? 0.5
+      : i / (count - 1)
     timestamps.push(Math.round(start + ratio * span))
   }
 
@@ -261,7 +267,9 @@ async function saveGalleryFrames(
   timestamps: number[],
   localizedSubdir?: Locale,
 ): Promise<void> {
-  const relativeDir = localizedSubdir ? `gallery/${localizedSubdir}` : 'gallery'
+  const relativeDir = localizedSubdir
+    ? `gallery/${localizedSubdir}`
+    : 'gallery'
   const outputDir = join(talkDir, 'src', 'public', relativeDir)
   await mkdir(outputDir, { recursive: true })
 

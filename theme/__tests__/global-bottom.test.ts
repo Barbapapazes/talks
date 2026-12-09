@@ -7,8 +7,14 @@ import GlobalBottom from '../global-bottom.vue'
 vi.mock('@slidev/client', async () => {
   const { ref } = await import('vue')
   return {
-    useNav: () => ({ currentFrontmatter: ref({ name: 'Example', ready: true }) }),
-    useSlideContext: () => ({ $slidev: { configs: { defaultTheme: 'flowers' } } }),
+    useNav: () => ({
+      currentFrontmatter: ref({ name: 'Example', ready: true }),
+    }),
+    useSlideContext: () => ({
+      $slidev: {
+        configs: { defaultTheme: 'flowers' },
+      },
+    }),
   }
 })
 

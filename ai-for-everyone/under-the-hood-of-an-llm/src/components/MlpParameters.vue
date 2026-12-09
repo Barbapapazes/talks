@@ -5,7 +5,16 @@ import { computed } from 'vue'
 
 const { $clicks } = useSlideContext()
 const activated = computed(() => $clicks.value >= 2)
-const values = [-0.5, 0.8, -0.3, 0.6, 0.9, -0.7, 0.4, 0.2]
+const values = [
+  -0.5,
+  0.8,
+  -0.3,
+  0.6,
+  0.9,
+  -0.7,
+  0.4,
+  0.2,
+]
 </script>
 
 <template>

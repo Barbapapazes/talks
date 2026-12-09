@@ -7,8 +7,16 @@ const state = vi.hoisted(() => ({
 }))
 
 vi.mock('slidev-addon-inalia', () => ({
-  InaliaQR: { name: 'InaliaQR', props: ['url'], template: '<div />' },
-  InaliaShortUrl: { name: 'InaliaShortUrl', props: ['url'], template: '<div />' },
+  InaliaQR: {
+    name: 'InaliaQR',
+    props: ['url'],
+    template: '<div />',
+  },
+  InaliaShortUrl: {
+    name: 'InaliaShortUrl',
+    props: ['url'],
+    template: '<div />',
+  },
   useInaliaTalk: () => ({ talk: state.talk }),
 }))
 
@@ -33,14 +41,18 @@ describe('feedback QR', () => {
   })
 
   it('uses the connected talk feedback URL', () => {
-    state.talk = { urls: { tiny_feedback: 'https://api.inalia.app/f/talk' } }
+    state.talk = {
+      urls: { tiny_feedback: 'https://api.inalia.app/f/talk' },
+    }
     const wrapper = shallowMount(Feedback)
 
     expect(wrapper.getComponent({ name: 'InaliaQR' }).props('url')).toBe('https://api.inalia.app/f/talk')
   })
 
   it('gives an explicit URL precedence over the connected talk', () => {
-    state.talk = { urls: { tiny_feedback: 'https://api.inalia.app/f/talk' } }
+    state.talk = {
+      urls: { tiny_feedback: 'https://api.inalia.app/f/talk' },
+    }
     const wrapper = shallowMount(Feedback, {
       props: { customFeedbackUrl: 'https://feedback.example.org/session' },
     })
@@ -49,7 +61,9 @@ describe('feedback QR', () => {
   })
 
   it('only uses example.com when placeholders are explicitly enabled', () => {
-    const wrapper = shallowMount(Feedback, { props: { enablePlaceholder: true } })
+    const wrapper = shallowMount(Feedback, {
+      props: { enablePlaceholder: true },
+    })
 
     expect(wrapper.getComponent({ name: 'InaliaQR' }).props('url')).toBe('https://example.com')
   })

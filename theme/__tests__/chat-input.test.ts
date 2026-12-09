@@ -4,7 +4,9 @@ import ChatInput from '../components/Chat/ChatInput.vue'
 
 describe('chat input', () => {
   it('keeps the composer simulated and labels its send control', () => {
-    const wrapper = mount(ChatInput, { props: { value: 'Hello', showCursor: true } })
+    const wrapper = mount(ChatInput, {
+      props: { value: 'Hello', showCursor: true },
+    })
     expect(wrapper.find('textarea, input, [contenteditable]').exists()).toBe(false)
     expect(wrapper.get('button').attributes('aria-label')).toBe('Send message')
     expect(wrapper.get('button').attributes('type')).toBe('button')
@@ -12,7 +14,9 @@ describe('chat input', () => {
   })
 
   it('hides the cursor and shows a placeholder when disabled', () => {
-    const wrapper = mount(ChatInput, { props: { disabled: true, showCursor: true } })
+    const wrapper = mount(ChatInput, {
+      props: { disabled: true, showCursor: true },
+    })
     expect(wrapper.get('button').attributes('disabled')).toBeDefined()
     expect(wrapper.find('.chat-cursor').exists()).toBe(false)
     expect(wrapper.text()).toContain('Type your message...')
@@ -28,7 +32,9 @@ describe('chat input', () => {
   })
 
   it('uses the shared composer style without context', () => {
-    const wrapper = mount(ChatInput, { props: { value: 'Hello' } })
+    const wrapper = mount(ChatInput, {
+      props: { value: 'Hello' },
+    })
     expect(wrapper.classes()).toContain('chat-input')
     expect(wrapper.classes()).not.toContain('rounded-full')
     expect(wrapper.text()).toContain('Hello')

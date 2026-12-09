@@ -6,9 +6,24 @@ type Phase = 'idle' | 'typing' | 'ready' | 'searching' | 'fetching' | 'done'
 
 const question = 'Why do lighthouses flash in different patterns?'
 const sources = [
-  { name: 'Trinity House', domain: 'trinityhouse.co.uk', title: 'How lighthouses help ships navigate', icon: 'i-ph-lighthouse' },
-  { name: 'IALA', domain: 'iala.int', title: 'Understanding marine lights', icon: 'i-ph-compass' },
-  { name: 'US Coast Guard', domain: 'uscg.gov', title: 'Light characteristics and nautical charts', icon: 'i-ph-lifebuoy' },
+  {
+    name: 'Trinity House',
+    domain: 'trinityhouse.co.uk',
+    title: 'How lighthouses help ships navigate',
+    icon: 'i-ph-lighthouse',
+  },
+  {
+    name: 'IALA',
+    domain: 'iala.int',
+    title: 'Understanding marine lights',
+    icon: 'i-ph-compass',
+  },
+  {
+    name: 'US Coast Guard',
+    domain: 'uscg.gov',
+    title: 'Light characteristics and nautical charts',
+    icon: 'i-ph-lifebuoy',
+  },
 ]
 const phase = ref<Phase>('idle')
 const typedQuestion = ref('')

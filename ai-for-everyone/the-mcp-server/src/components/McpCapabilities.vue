@@ -5,15 +5,60 @@ import CardTitle from 'slidev-theme-personal/components/CardTitle.vue'
 import { protocolVersion } from '../data/mcp-protocol'
 
 const capabilities = [
-  { name: 'Tools', icon: 'i-lucide-wrench', description: 'Expose functions the model can request the application to call.', status: 'Core' },
-  { name: 'Resources', icon: 'i-lucide-file-text', description: 'Expose content the application can add to the model context.', status: 'Core' },
-  { name: 'Prompts', icon: 'i-lucide-message-square', description: 'Provide reusable messages with arguments supplied by the user.', status: 'Core' },
-  { name: 'Completions', icon: 'i-lucide-list-filter', description: 'Suggest values for prompt arguments and resource template parameters.', status: 'Core' },
-  { name: 'Elicitation', icon: 'i-lucide-message-circle-question-mark', description: 'Ask the user for additional information through the client.', status: 'Core · client' },
-  { name: 'Authorization extensions', icon: 'i-lucide-shield-check', description: 'Support machine-to-machine and enterprise-managed access.', status: 'Extension' },
-  { name: 'MCP Apps', icon: 'i-lucide-panels-top-left', description: 'Display interactive interfaces alongside tool results.', status: 'Extension' },
-  { name: 'Tasks', icon: 'i-lucide-clock', description: 'Track long-running work and retrieve its result later.', status: 'Extension' },
-  { name: 'Skills over MCP', icon: 'i-lucide-book-open', description: 'Discover and load reusable workflow instructions.', status: 'Extension' },
+  {
+    name: 'Tools',
+    icon: 'i-lucide-wrench',
+    description: 'Expose functions the model can request the application to call.',
+    status: 'Core',
+  },
+  {
+    name: 'Resources',
+    icon: 'i-lucide-file-text',
+    description: 'Expose content the application can add to the model context.',
+    status: 'Core',
+  },
+  {
+    name: 'Prompts',
+    icon: 'i-lucide-message-square',
+    description: 'Provide reusable messages with arguments supplied by the user.',
+    status: 'Core',
+  },
+  {
+    name: 'Completions',
+    icon: 'i-lucide-list-filter',
+    description: 'Suggest values for prompt arguments and resource template parameters.',
+    status: 'Core',
+  },
+  {
+    name: 'Elicitation',
+    icon: 'i-lucide-message-circle-question-mark',
+    description: 'Ask the user for additional information through the client.',
+    status: 'Core · client',
+  },
+  {
+    name: 'Authorization extensions',
+    icon: 'i-lucide-shield-check',
+    description: 'Support machine-to-machine and enterprise-managed access.',
+    status: 'Extension',
+  },
+  {
+    name: 'MCP Apps',
+    icon: 'i-lucide-panels-top-left',
+    description: 'Display interactive interfaces alongside tool results.',
+    status: 'Extension',
+  },
+  {
+    name: 'Tasks',
+    icon: 'i-lucide-clock',
+    description: 'Track long-running work and retrieve its result later.',
+    status: 'Extension',
+  },
+  {
+    name: 'Skills over MCP',
+    icon: 'i-lucide-book-open',
+    description: 'Discover and load reusable workflow instructions.',
+    status: 'Extension',
+  },
 ]
 </script>
 

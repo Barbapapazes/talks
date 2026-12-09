@@ -13,12 +13,17 @@ import Outro from '../layouts/outro.vue'
 
 const slideContext = {
   $frontmatter: {} as Record<string, unknown>,
-  $slidev: { configs: { defaultTheme: 'default' } },
+  $slidev: {
+    configs: { defaultTheme: 'default' },
+  },
 }
 
 vi.mock('@slidev/client', async () => {
   const actual = await vi.importActual<typeof import('@slidev/client')>('@slidev/client')
-  return { ...actual, useSlideContext: () => slideContext }
+  return {
+    ...actual,
+    useSlideContext: () => slideContext,
+  }
 })
 
 vi.mock('slidev-addon-inalia', () => ({
@@ -28,7 +33,11 @@ vi.mock('slidev-addon-inalia', () => ({
 }))
 
 function mountOutro() {
-  return shallowMount(Outro, { global: { stubs: { Card } } })
+  return shallowMount(Outro, {
+    global: {
+      stubs: { Card },
+    },
+  })
 }
 
 afterEach(() => {

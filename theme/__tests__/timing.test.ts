@@ -22,7 +22,12 @@ describe('updateSlideTimings', () => {
   it('updates existing timings, inserts missing frontmatter, and preserves content', async () => {
     const content = '---\ntitle: Test\ntiming: 9\n---\n# First\n\n<!--\none two three four five six seven eight nine ten\n-->\n\n---\n\n# Second\n\nSome content.\n\n---\nlayout: center\n---\n# Third\n\n<!--\none two three four five six seven eight nine ten\n-->\n'
     await fixture(content, async (path) => {
-      expect(await updateSlideTimings(path)).toEqual({ updatedCount: 3, totalWords: 20, wpm: 100, totalMinutes: 0 })
+      expect(await updateSlideTimings(path)).toEqual({
+        updatedCount: 3,
+        totalWords: 20,
+        wpm: 100,
+        totalMinutes: 0,
+      })
       const updated = await readFile(path, 'utf8')
       const parsed = parseSync(updated, path)
       expect(parsed.slides.map(slide => slide.frontmatter.timing)).toEqual([0.1, 0, 0.1])
@@ -43,7 +48,12 @@ describe('updateSlideTimings', () => {
     })
   })
 
-  it.each([0, -10, Number.NaN, Number.POSITIVE_INFINITY])('rejects invalid WPM %s without writing', async (wpm) => {
+  it.each([
+    0,
+    -10,
+    Number.NaN,
+    Number.POSITIVE_INFINITY,
+  ])('rejects invalid WPM %s without writing', async (wpm) => {
     await fixture('# First\n', async (path) => {
       await expect(updateSlideTimings(path, { wpm })).rejects.toThrow('positive number')
       expect(await readFile(path, 'utf8')).toBe('# First\n')

@@ -22,7 +22,9 @@ describe('modelParameters', () => {
   })
 
   it('accepts sizing and positioning classes from the slide', () => {
-    const wrapper = mount(ModelParameters, { attrs: { class: 'w-200px' } })
+    const wrapper = mount(ModelParameters, {
+      attrs: { class: 'w-200px' },
+    })
     expect(wrapper.classes()).toContain('w-200px')
   })
 })

@@ -16,13 +16,20 @@ describe('frontmatter image assets', () => {
   })
 
   it('supports themed images, parent paths, and explicit disabling', () => {
-    const result = transform({ img: { default: '../photo.webp', dark: false, light: 'https://example.com/photo.webp' } })!
+    const result = transform({
+      img: { default: '../photo.webp', dark: false, light: 'https://example.com/photo.webp' },
+    })!
     expect(result.code).toContain('from "/photo.webp"')
     expect(result.code).toContain('"dark":false')
     expect(result.code).toContain('"light":"https://example.com/photo.webp"')
   })
 
-  it.each([undefined, false, '/public/photo.webp', 'https://example.com/photo.webp'])('preserves existing non-relative images (%s)', (img) => {
+  it.each([
+    undefined,
+    false,
+    '/public/photo.webp',
+    'https://example.com/photo.webp',
+  ])('preserves existing non-relative images (%s)', (img) => {
     expect(transform({ img })).toBeUndefined()
   })
 

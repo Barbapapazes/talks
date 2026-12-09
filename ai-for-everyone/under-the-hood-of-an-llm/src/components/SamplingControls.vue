@@ -47,10 +47,14 @@ function schedule(delay: number, action: () => void) {
 // Restore settled earlier panels on direct entry and backwards navigation.
 watch($clicks, (click) => {
   clearTimers()
-  temperature.value = click >= 1 ? 1.5 : 1
+  temperature.value = click >= 1
+    ? 1.5
+    : 1
   kNormalized.value = click > 2
   pNormalized.value = click > 3
-  cumulativeCount.value = click > 3 ? pCount : 0
+  cumulativeCount.value = click > 3
+    ? pCount
+    : 0
   if (click === 1) {
     temperature.value = 0.5
     schedule(1700, () => {
@@ -80,10 +84,16 @@ function probability(panel: number, row: number) {
     return temperatureProbabilities.value[row]!
   if (excluded(panel, row))
     return 0
-  const normalized = panel === 1 ? kNormalized.value : pNormalized.value
-  const count = panel === 1 ? k : pCount
+  const normalized = panel === 1
+    ? kNormalized.value
+    : pNormalized.value
+  const count = panel === 1
+    ? k
+    : pCount
   const total = candidates.slice(0, count).reduce((sum, item) => sum + item.probability, 0)
-  return normalized ? original / total * 100 : original
+  return normalized
+    ? original / total * 100
+    : original
 }
 </script>
 

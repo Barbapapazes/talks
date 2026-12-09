@@ -13,7 +13,9 @@ function reveal() {
 
 // Fixed trajectories keep the effect identical when replaying or exporting.
 const particles = Array.from({ length: 48 }, (_, index) => {
-  const direction = index % 2 === 0 ? -1 : 1
+  const direction = index % 2 === 0
+    ? -1
+    : 1
   const distance = 90 + (index * 37) % 340
   return {
     '--travel-x': `${direction * distance}px`,

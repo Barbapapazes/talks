@@ -25,11 +25,13 @@ export const mcpExchanges: Record<'resources' | 'prompts', RpcExchange[]> = {
       resources: mcpResources.map(({ uri, name, description, mimeType }) => ({ uri, name, description, mimeType })),
     }),
     exchange('resources/read', 4, { uri: briefUri }, {
-      contents: [{
-        uri: briefUri,
-        mimeType: 'text/markdown',
-        text: '# Project Dashboard\nManage projects and track their status.',
-      }],
+      contents: [
+        {
+          uri: briefUri,
+          mimeType: 'text/markdown',
+          text: '# Project Dashboard\nManage projects and track their status.',
+        },
+      ],
     }),
   ],
   prompts: [
@@ -40,7 +42,15 @@ export const mcpExchanges: Record<'resources' | 'prompts', RpcExchange[]> = {
       name: reviewPullRequestPrompt.name,
       arguments: { ...defaultReviewArguments },
     }, {
-      messages: [{ role: 'user', content: { type: 'text', text: buildReviewMessage(defaultReviewArguments) } }],
+      messages: [
+        {
+          role: 'user',
+          content: {
+            type: 'text',
+            text: buildReviewMessage(defaultReviewArguments),
+          },
+        },
+      ],
     }),
   ],
 }

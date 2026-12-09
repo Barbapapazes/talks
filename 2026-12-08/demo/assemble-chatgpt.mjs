@@ -15,11 +15,36 @@ const directory = dirname(fileURLToPath(import.meta.url))
 const assets = resolve(directory, '../src/assets')
 const [installationDirectory, queriesDirectory] = process.argv.slice(2)
 const cuts = [
-  { source: 0, start: 0, end: 2, description: 'ChatGPT Plugins directory' },
-  { source: 0, start: 81.7, end: 88.7, description: 'Install plugin and review connection consent' },
-  { source: 0, start: 95.7, end: 103.7, description: 'Connect Soubiran.dev and show installed confirmation' },
-  { source: 1, start: 0, end: 16, description: 'Open the installed plugin and submit the first query' },
-  { source: 1, start: 25.5, end: 52.13, description: 'Real article results, second query, and real talk result' },
+  {
+    source: 0,
+    start: 0,
+    end: 2,
+    description: 'ChatGPT Plugins directory',
+  },
+  {
+    source: 0,
+    start: 81.7,
+    end: 88.7,
+    description: 'Install plugin and review connection consent',
+  },
+  {
+    source: 0,
+    start: 95.7,
+    end: 103.7,
+    description: 'Connect Soubiran.dev and show installed confirmation',
+  },
+  {
+    source: 1,
+    start: 0,
+    end: 16,
+    description: 'Open the installed plugin and submit the first query',
+  },
+  {
+    source: 1,
+    start: 25.5,
+    end: 52.13,
+    description: 'Real article results, second query, and real talk result',
+  },
 ]
 
 async function run(command, args) {
@@ -35,7 +60,15 @@ async function main() {
   await mkdir(assets, { recursive: true })
   const sources = [installationDirectory, queriesDirectory].map(path => join(resolve(path), 'raw.mp4'))
   for (const source of sources) {
-    const probe = JSON.parse(await run('ffprobe', ['-v', 'error', '-show_streams', '-show_format', '-of', 'json', source]))
+    const probe = JSON.parse(await run('ffprobe', [
+      '-v',
+      'error',
+      '-show_streams',
+      '-show_format',
+      '-of',
+      'json',
+      source,
+    ]))
     const video = probe.streams.find(stream => stream.codec_type === 'video')
     if (video?.width !== 1920 || video?.height !== 1080)
       throw new Error(`Expected a 1920×1080 source: ${source}`)
@@ -69,7 +102,14 @@ async function main() {
     '+faststart',
     join(assets, 'chatgpt-mcp-demo.mp4'),
   ])
-  await run('cwebp', ['-quiet', '-q', '90', join(resolve(queriesDirectory), 'turn-1.png'), '-o', join(assets, 'chatgpt-mcp-demo-poster.webp')])
+  await run('cwebp', [
+    '-quiet',
+    '-q',
+    '90',
+    join(resolve(queriesDirectory), 'turn-1.png'),
+    '-o',
+    join(assets, 'chatgpt-mcp-demo-poster.webp'),
+  ])
   await writeFile(join(resolve(queriesDirectory), 'edit.json'), `${JSON.stringify({ sources, cuts }, null, 2)}\n`)
   console.warn(`Saved ${(cuts.reduce((seconds, cut) => seconds + cut.end - cut.start, 0)).toFixed(2)}s demo and poster to ${assets}`)
 }

@@ -50,7 +50,13 @@ function pause(ms) {
 }
 
 function mark(event, extra = {}) {
-  const entry = { seconds: start ? Number(((performance.now() - start) / 1000).toFixed(2)) : 0, event, ...extra }
+  const entry = {
+    seconds: start
+      ? Number(((performance.now() - start) / 1000).toFixed(2))
+      : 0,
+    event,
+    ...extra,
+  }
   events.push(entry)
   log(JSON.stringify(entry))
 }
@@ -145,8 +151,19 @@ async function main() {
     if (!catalog.success)
       throw new Error('Could not inspect the editor setup tools.')
     for (const [name, input] of [
-      ['set_code', { code: initialCode }],
-      ['set_code_options', { language: 'markdown', gradient: 'purple', title: '', watermark: '' }],
+      [
+        'set_code',
+        { code: initialCode },
+      ],
+      [
+        'set_code_options',
+        {
+          language: 'markdown',
+          gradient: 'purple',
+          title: '',
+          watermark: '',
+        },
+      ],
     ]) {
       const tool = catalog.data.tools.find(tool => tool.name === name && tool.origin === url.origin)
       if (!tool)
@@ -169,9 +186,19 @@ async function main() {
     await pause(1700)
     await prompt('Use set_code only. Set this code:', 1, { code: demoCode }, 'set_code', true)
     await pause(2000)
-    await prompt('Use set_code_options only: language typescript, gradient blue, title Price with VAT. Stop after that.', 2, { code: demoCode, language: 'typescript', gradient: 'blue', title: demoTitle }, 'set_code_options')
+    await prompt('Use set_code_options only: language typescript, gradient blue, title Price with VAT. Stop after that.', 2, {
+      code: demoCode,
+      language: 'typescript',
+      gradient: 'blue',
+      title: demoTitle,
+    }, 'set_code_options')
     await pause(2500)
-    await prompt('Use capture_code to download the image.', 3, { code: demoCode, language: 'typescript', gradient: 'blue', title: demoTitle }, 'capture_code')
+    await prompt('Use capture_code to download the image.', 3, {
+      code: demoCode,
+      language: 'typescript',
+      gradient: 'blue',
+      title: demoTitle,
+    }, 'capture_code')
     await pause(4000)
     mark('finish')
     await ab('screenshot', frame)
@@ -187,18 +214,54 @@ async function main() {
     }
     if (!images.some(file => file.bytes > 0))
       throw new Error('No downloaded code image found.')
-    const metadata = { url: url.origin, offline: true, nativeAutoScroll: true, events, downloads: images }
+    const metadata = {
+      url: url.origin,
+      offline: true,
+      nativeAutoScroll: true,
+      events,
+      downloads: images,
+    }
     await writeFile(join(take, 'take.json'), `${JSON.stringify(metadata, null, 2)}\n`)
 
     if (!rehearse) {
-      const probe = JSON.parse(await run('ffprobe', ['-v', 'error', '-show_streams', '-show_format', '-of', 'json', raw]))
+      const probe = JSON.parse(await run('ffprobe', [
+        '-v',
+        'error',
+        '-show_streams',
+        '-show_format',
+        '-of',
+        'json',
+        raw,
+      ]))
       const video = probe.streams.find(stream => stream.codec_type === 'video')
       const duration = Number(probe.format.duration)
       if (duration > 60 || video.width !== 1920 || video.height !== 1080) {
         throw new Error(`Take needs review: ${duration}s, ${video.width}×${video.height}. Raw recording retained at ${raw}`)
       }
-      await run('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-i', raw, '-map', '0:v:0', '-c:v', 'copy', '-an', '-movflags', '+faststart', join(assets, 'prompt-api-demo.mp4')])
-      await run('cwebp', ['-quiet', '-q', '90', frame, '-o', join(assets, 'prompt-api-demo-poster.webp')])
+      await run('ffmpeg', [
+        '-y',
+        '-hide_banner',
+        '-loglevel',
+        'error',
+        '-i',
+        raw,
+        '-map',
+        '0:v:0',
+        '-c:v',
+        'copy',
+        '-an',
+        '-movflags',
+        '+faststart',
+        join(assets, 'prompt-api-demo.mp4'),
+      ])
+      await run('cwebp', [
+        '-quiet',
+        '-q',
+        '90',
+        frame,
+        '-o',
+        join(assets, 'prompt-api-demo-poster.webp'),
+      ])
       log(`Saved ${duration.toFixed(2)}s recording and poster to ${assets}`)
     }
     log(`Take details and downloaded images: ${take}`)

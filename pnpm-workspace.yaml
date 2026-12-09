@@ -1,18 +1,27 @@
 catalogMode: prefer
-minimumReleaseAge: 0
 
+minimumReleaseAge: 0
 minimumReleaseAgeExclude:
   - slidev-addon-inalia@0.2.10
   - slidev-addon-inalia@0.2.11
-shellEmulator: true
+
 trustPolicy: off
+shellEmulator: true
+
 packages:
   - '**/src'
   - '.packages/@soubiran/*'
   - theme
+
 overrides:
   # Comark 0.4 no longer imports markdown-it internals removed from v15 exports.
   '@comark/markdown-it': ^0.4.0
+
+# The addon imports @slidev/types at runtime but does not declare it.
+packageExtensions:
+  slidev-addon-inalia@0.2.11:
+    dependencies:
+      '@slidev/types': 52.19.0
 
 patchedDependencies:
   slidev-addon-graph: patches/slidev-addon-graph.patch
@@ -47,7 +56,7 @@ catalogs:
     '@iconify-json/unjs': ^1.2.4
     '@iconify-json/vscode-icons': ^1.2.59
   lint:
-    '@antfu/eslint-config': ^9.1.0
+    '@antfu/eslint-config': ^10.0.0
     '@unocss/eslint-plugin': ^66.7.2
     eslint: ^10.5.0
   release:
@@ -110,8 +119,3 @@ catalogs:
   vite-talk:
     vite-plugin-info: ^0.4.1
     vite-plugin-inspect: 11.3.3
-# The addon imports @slidev/types at runtime but does not declare it.
-packageExtensions:
-  slidev-addon-inalia@0.2.11:
-    dependencies:
-      '@slidev/types': 52.19.0

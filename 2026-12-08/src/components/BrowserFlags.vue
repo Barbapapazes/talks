@@ -36,7 +36,10 @@ function reset() {
   applied.value = 'Default'
 }
 
-watch([slideActive, () => props.experiment], reset)
+watch([
+  slideActive,
+  () => props.experiment,
+], reset)
 </script>
 
 <template>

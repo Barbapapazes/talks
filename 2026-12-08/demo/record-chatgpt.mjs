@@ -55,7 +55,11 @@ function pause(ms) {
 }
 
 function mark(event, extra = {}) {
-  const entry = { seconds: Number(((performance.now() - start) / 1000).toFixed(2)), event, ...extra }
+  const entry = {
+    seconds: Number(((performance.now() - start) / 1000).toFixed(2)),
+    event,
+    ...extra,
+  }
   events.push(entry)
   log(JSON.stringify(entry))
 }
@@ -216,7 +220,13 @@ async function main() {
     recording = false
     if (!capture.success)
       throw new Error('Recording did not stop successfully.')
-    await writeFile(join(take, 'take.json'), `${JSON.stringify({ plugin: `https://chatgpt.com${pluginPath}`, prompts, events, state, capture: capture.data }, null, 2)}\n`)
+    await writeFile(join(take, 'take.json'), `${JSON.stringify({
+      plugin: `https://chatgpt.com${pluginPath}`,
+      prompts,
+      events,
+      state,
+      capture: capture.data,
+    }, null, 2)}\n`)
     log(`Raw recording and diagnostics: ${take}`)
     log(`Review the take before publishing video and poster to ${assets}.`)
   }

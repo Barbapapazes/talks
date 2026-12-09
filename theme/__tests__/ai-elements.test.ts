@@ -60,7 +60,9 @@ describe('aI Elements message composition', () => {
   })
 
   it('uses Message and Bubble for users and leaves assistant HTML rendering intact', () => {
-    const user = mount(ChatMessage, { props: { type: 'user', content: 'Prompt' } })
+    const user = mount(ChatMessage, {
+      props: { type: 'user', content: 'Prompt' },
+    })
     expect(user.attributes('data-slot')).toBe('message')
     expect(user.attributes('data-align')).toBe('end')
     expect(user.get('[data-slot="message-content"] [data-slot="bubble-content"]').text()).toBe('Prompt')
@@ -139,7 +141,12 @@ describe('aI Elements prompt input composition', () => {
 describe('aI Elements reasoning and tool composition', () => {
   it('renders trace titles, status, and decorative icons', () => {
     const wrapper = mount(defineComponent({
-      components: { Trace, TraceLine, TraceIcon, TraceTitle },
+      components: {
+        Trace,
+        TraceLine,
+        TraceIcon,
+        TraceTitle,
+      },
       template: '<Trace><TraceLine status="running"><TraceIcon>icon</TraceIcon><TraceTitle>Thinking</TraceTitle></TraceLine></Trace>',
     }))
     expect(wrapper.attributes('data-slot')).toBe('trace')
@@ -213,7 +220,9 @@ describe('aI Elements reasoning and tool composition', () => {
 
   it('highlights JSON with light and dark colors while preserving whitespace and escaping HTML', async () => {
     const code = '{\n  "message": "<img src=x onerror=alert(1)>",\n  "count": 42, "ok": true, "value": null\n}\n'
-    const wrapper = mount(CodeBlockContent, { props: { code, language: 'json', wrap: true } })
+    const wrapper = mount(CodeBlockContent, {
+      props: { code, language: 'json', wrap: true },
+    })
     expect(wrapper.get('code').element.textContent).toBe(code)
     expect(wrapper.find('img').exists()).toBe(false)
     const tokens = wrapper.findAll('.syntax-token[style]')
@@ -232,7 +241,12 @@ describe('aI Elements reasoning and tool composition', () => {
 
   it('highlights tool input and completed output, including prop updates', async () => {
     const wrapper = mount(ChatToolCall, {
-      props: { name: 'search', arguments: '{"query":"Vue"}', result: '{"count":1}', status: 'running' },
+      props: {
+        name: 'search',
+        arguments: '{"query":"Vue"}',
+        result: '{"count":1}',
+        status: 'running',
+      },
     })
     expect(wrapper.get('code .syntax-token').exists()).toBe(true)
     expect(wrapper.findAll('code')).toHaveLength(1)
@@ -246,7 +260,12 @@ describe('aI Elements reasoning and tool composition', () => {
 
   it('uses Trace and Code Block without exposing tool results before completion', async () => {
     const wrapper = mount(ChatToolCall, {
-      props: { name: 'get_time', status: 'running', arguments: '{}', result: '14:32' },
+      props: {
+        name: 'get_time',
+        status: 'running',
+        arguments: '{}',
+        result: '14:32',
+      },
     })
     expect(wrapper.attributes('data-slot')).toBe('trace')
     expect(wrapper.get('[data-slot="trace-line"]').attributes('data-status')).toBe('running')

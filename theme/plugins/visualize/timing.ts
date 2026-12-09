@@ -10,7 +10,9 @@ export async function updateSlideTimings(entryPath: string, { wpm = DEFAULT_WPM 
 
   const content = await readFile(entryPath, 'utf8')
   const parsed = parseSync(content, entryPath)
-  const newline = content.includes('\r\n') ? '\r\n' : '\n'
+  const newline = content.includes('\r\n')
+    ? '\r\n'
+    : '\n'
   const lines = content.split(/\r?\n/)
   let totalWords = 0
 
@@ -47,5 +49,10 @@ export async function updateSlideTimings(entryPath: string, { wpm = DEFAULT_WPM 
   if (updated !== content)
     await writeFile(entryPath, updated, 'utf8')
 
-  return { updatedCount: parsed.slides.length, totalWords, wpm, totalMinutes: Math.round(totalWords / wpm) }
+  return {
+    updatedCount: parsed.slides.length,
+    totalWords,
+    wpm,
+    totalMinutes: Math.round(totalWords / wpm),
+  }
 }

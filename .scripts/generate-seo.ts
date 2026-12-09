@@ -10,7 +10,16 @@ import { validateTalkPackages } from './_validation.ts'
 function lastModified(dir: string) {
   try {
     // Use the content's last commit, never the deployment time or scheduled event date.
-    return execFileSync('git', ['log', '-1', '--format=%cI', '--', join(dir, 'src')], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim() || undefined
+    return execFileSync('git', [
+      'log',
+      '-1',
+      '--format=%cI',
+      '--',
+      join(dir, 'src'),
+    ], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim() || undefined
   }
   catch {
     // Source archives do not always contain Git history.
@@ -27,7 +36,10 @@ async function generateSeo() {
     const prefix = talkPrefix(dir, packageJson)
     const output = join('dist', prefix)
     const index = join(output, 'index.html')
-    const [html, deck] = await Promise.all([readFile(index, 'utf8'), loadDeck(dir)])
+    const [html, deck] = await Promise.all([
+      readFile(index, 'utf8'),
+      loadDeck(dir),
+    ])
     const locale = deck.headmatter.lang
     if (locale !== 'en' && locale !== 'fr')
       throw new Error(`Set lang in ${dir}/src/slides.md to the slide content's language (en or fr), independently of the recording.`)
@@ -42,7 +54,9 @@ async function generateSeo() {
     // Valid application routes are rewritten explicitly by generate:redirects.
     await Promise.all(['404.html', '_redirects'].map(file => rm(join(output, file), { force: true })))
     const modified = lastModified(dir)
-    return `<url><loc>${escapeHtml(`${SLIDES_ORIGIN}/${prefix}`)}</loc>${modified ? `<lastmod>${escapeHtml(modified)}</lastmod>` : ''}</url>`
+    return `<url><loc>${escapeHtml(`${SLIDES_ORIGIN}/${prefix}`)}</loc>${modified
+      ? `<lastmod>${escapeHtml(modified)}</lastmod>`
+      : ''}</url>`
   }))
   await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

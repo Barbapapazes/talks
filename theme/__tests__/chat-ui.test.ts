@@ -24,7 +24,9 @@ describe('chat UI components', () => {
   })
 
   it('forwards disabled state and uses neutral defaults', () => {
-    const wrapper = mount(Button, { attrs: { disabled: true } })
+    const wrapper = mount(Button, {
+      attrs: { disabled: true },
+    })
     expect(wrapper.attributes('disabled')).toBeDefined()
     expect(wrapper.attributes('data-variant')).toBe('default')
     expect(wrapper.attributes('data-size')).toBe('default')
@@ -56,7 +58,12 @@ describe('chat UI components', () => {
 
   it('connects a collapsible trigger to its content and toggles state', async () => {
     const wrapper = mount(defineComponent({
-      components: { Collapsible, CollapsibleContent, CollapsibleTrigger, Button },
+      components: {
+        Collapsible,
+        CollapsibleContent,
+        CollapsibleTrigger,
+        Button,
+      },
       template: `<Collapsible>
         <CollapsibleTrigger as-child><Button>Details</Button></CollapsibleTrigger>
         <CollapsibleContent><pre>Tool output</pre></CollapsibleContent>
@@ -80,7 +87,9 @@ describe('chat UI components', () => {
     const button = wrapper.get('button')
     expect(button.attributes('aria-expanded')).toBe('false')
     await button.trigger('click')
-    expect(wrapper.emitted('update:expanded')).toEqual([[true]])
+    expect(wrapper.emitted('update:expanded')).toEqual([
+      [true],
+    ])
     expect(button.attributes('aria-expanded')).toBe('false')
     expect(wrapper.text()).not.toContain('Private reasoning')
     await wrapper.setProps({ expanded: true })
@@ -92,7 +101,9 @@ describe('chat UI components', () => {
   it('lets a caller bind reasoning expansion with v-model', async () => {
     const wrapper = mount(defineComponent({
       components: { ChatReasoning },
-      setup: () => ({ expanded: ref(true) }),
+      setup: () => ({
+        expanded: ref(true),
+      }),
       template: '<ChatReasoning v-model:expanded="expanded">Steps</ChatReasoning>',
     }))
     await wrapper.get('button').trigger('click')
@@ -102,7 +113,9 @@ describe('chat UI components', () => {
   })
 
   it('announces search and thinking states without reading decorative dots', async () => {
-    const wrapper = mount(ChatStatusIndicator, { props: { status: 'searching' } })
+    const wrapper = mount(ChatStatusIndicator, {
+      props: { status: 'searching' },
+    })
     expect(wrapper.get('[role="status"]').text()).toBe('Searching...')
     expect(wrapper.get('.spinner').attributes('aria-hidden')).toBe('true')
     await wrapper.setProps({ status: 'thinking' })

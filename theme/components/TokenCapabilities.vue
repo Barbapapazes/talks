@@ -25,9 +25,37 @@ useResizeObserver(tokenRows, () => {
 })
 
 const capabilities = [
-  { label: 'Text', tokens: ['The capital', ' of France', ' is Paris', '.'] },
-  { label: 'Reasoning', tokens: ['17 × 20', ' = 340', ', ', '17 × 4', ' = 68', '…'] },
-  { label: 'Tool calling', tokens: ['get_time', '({', '"city"', ': ', '"Paris"', '})'] },
+  {
+    label: 'Text',
+    tokens: [
+      'The capital',
+      ' of France',
+      ' is Paris',
+      '.',
+    ],
+  },
+  {
+    label: 'Reasoning',
+    tokens: [
+      '17 × 20',
+      ' = 340',
+      ', ',
+      '17 × 4',
+      ' = 68',
+      '…',
+    ],
+  },
+  {
+    label: 'Tool calling',
+    tokens: [
+      'get_time',
+      '({',
+      '"city"',
+      ': ',
+      '"Paris"',
+      '})',
+    ],
+  },
 ]
 </script>
 

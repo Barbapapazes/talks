@@ -6,7 +6,13 @@ type DownloadsByDay = Record<string, number>
 type DownloadsByMonth = Record<string, number>
 type DataRecord = [string, number]
 
-const preferredOrder = ['webpack', 'vite', 'rspack-core', 'snowpack', 'swc-core']
+const preferredOrder = [
+  'webpack',
+  'vite',
+  'rspack-core',
+  'snowpack',
+  'swc-core',
+]
 
 function groupByMonth(data: DownloadsByDay): DownloadsByMonth {
   const result: DownloadsByMonth = {}
@@ -67,7 +73,9 @@ export default function growthChart(): PluginOption {
           }
         }))
 
-        const months = [...new Set(datasets.flatMap(dataset => Object.keys(dataset.valuesByMonth)))].sort()
+        const months = [
+          ...new Set(datasets.flatMap(dataset => Object.keys(dataset.valuesByMonth))),
+        ].sort()
 
         const series = datasets.map(dataset => ({
           id: dataset.id,

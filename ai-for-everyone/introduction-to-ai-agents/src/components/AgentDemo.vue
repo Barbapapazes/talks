@@ -22,7 +22,9 @@ const chatHistory = computed(() => {
       ...delegationToolCalls.flatMap((call) => {
         if (step.value < call.requestedAt)
           return []
-        return step.value >= call.completedAt ? [call.request, call.result] : [call.request]
+        return step.value >= call.completedAt
+          ? [call.request, call.result]
+          : [call.request]
       }),
     ]
   }
@@ -32,9 +34,15 @@ const chatEvents = computed(() => chatHistory.value
   .map((event, index) => ({
     ...event,
     index,
-    toolName: event.actor === 'Model request' ? event.detail.slice(0, event.detail.indexOf('(')) : undefined,
-    toolArguments: event.actor === 'Model request' ? event.detail.slice(event.detail.indexOf('(') + 1, -1) : undefined,
-    result: chatHistory.value[index + 1]?.actor === 'Harness → tool result' ? chatHistory.value[index + 1]?.detail : undefined,
+    toolName: event.actor === 'Model request'
+      ? event.detail.slice(0, event.detail.indexOf('('))
+      : undefined,
+    toolArguments: event.actor === 'Model request'
+      ? event.detail.slice(event.detail.indexOf('(') + 1, -1)
+      : undefined,
+    result: chatHistory.value[index + 1]?.actor === 'Harness → tool result'
+      ? chatHistory.value[index + 1]?.detail
+      : undefined,
   }))
   .filter(event => ['Model request', 'Coordinator', 'Assistant'].includes(event.actor)))
 const complete = computed(() => props.mode !== 'conversation' && step.value === scenario.value.events.length - 1)

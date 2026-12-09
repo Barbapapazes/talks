@@ -8,7 +8,13 @@ import latestArticles from '../plugins/latest-articles'
 import { fetchLatestArticles } from '../utils/latest-articles'
 
 function article(id: number, uri = `/articles/${id}`): Article {
-  return { id, uri, title: `Article ${id}`, url: `https://soubiran.dev${uri}`, date: `2026-01-${String(id).padStart(2, '0')}` }
+  return {
+    id,
+    uri,
+    title: `Article ${id}`,
+    url: `https://soubiran.dev${uri}`,
+    date: `2026-01-${String(id).padStart(2, '0')}`,
+  }
 }
 
 function pluginHooks() {
@@ -40,12 +46,26 @@ async function snapshotPath(content: string) {
 
 describe('fetchLatestArticles', () => {
   it('selects the four newest English articles, independently of response order', async () => {
-    const articles = [article(2), article(7, '/fr/articles/7'), article(5), article(1), article(4), article(3)]
+    const articles = [
+      article(2),
+      article(7, '/fr/articles/7'),
+      article(5),
+      article(1),
+      article(4),
+      article(3),
+    ]
     const fetch = vi.fn().mockResolvedValue(new Response(JSON.stringify(articles)))
     vi.stubGlobal('fetch', fetch)
 
-    expect(await fetchLatestArticles()).toEqual([article(5), article(4), article(3), article(2)])
-    expect(fetch).toHaveBeenCalledWith('https://soubiran.dev/meta.json', { signal: expect.any(AbortSignal) })
+    expect(await fetchLatestArticles()).toEqual([
+      article(5),
+      article(4),
+      article(3),
+      article(2),
+    ])
+    expect(fetch).toHaveBeenCalledWith('https://soubiran.dev/meta.json', {
+      signal: expect.any(AbortSignal),
+    })
   })
 
   it('supports an empty feed', async () => {
@@ -73,7 +93,10 @@ describe('latestArticles plugin', () => {
   })
 
   it('uses the exact snapshot without fetching again or reordering it', async () => {
-    const articles = [article(1), article(3)]
+    const articles = [
+      article(1),
+      article(3),
+    ]
     await snapshotPath(JSON.stringify(articles))
     const fetch = vi.fn()
     vi.stubGlobal('fetch', fetch)
@@ -95,8 +118,12 @@ describe('latestArticles plugin', () => {
 
   it('fetches articles for standalone builds', async () => {
     vi.stubEnv('TALKS_ARTICLES_SNAPSHOT', '')
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(JSON.stringify([article(1)]))))
-    expect(await pluginHooks().load(virtualId)).toBe(`export default ${JSON.stringify([article(1)])}`)
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(JSON.stringify([
+      article(1),
+    ]))))
+    expect(await pluginHooks().load(virtualId)).toBe(`export default ${JSON.stringify([
+      article(1),
+    ])}`)
   })
 
   it('preserves the empty-feed fallback for standalone builds', async () => {

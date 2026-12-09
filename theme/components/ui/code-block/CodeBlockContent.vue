@@ -32,7 +32,11 @@ const tokens = computed(() => {
     defaultColor: false,
     themes: { light: 'github-light', dark: 'github-dark' },
   }).tokens.flatMap((line, index) => [
-    ...(index ? [{ content: '\n', htmlStyle: {} }] : []),
+    ...(index
+      ? [
+          { content: '\n', htmlStyle: {} },
+        ]
+      : []),
     ...line,
   ])
 })

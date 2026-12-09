@@ -3,7 +3,9 @@ import { mount } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
 import TokenCapabilities from '../components/TokenCapabilities.vue'
 
-const resize = vi.hoisted(() => ({ notify: () => {} }))
+const resize = vi.hoisted(() => ({
+  notify: () => {},
+}))
 
 vi.mock('@vueuse/core', async () => {
   const { onMounted } = await import('vue')
@@ -25,7 +27,9 @@ const click: Directive = {
 function mountCapabilities(props = {}) {
   return mount(TokenCapabilities, {
     props,
-    global: { directives: { click } },
+    global: {
+      directives: { click },
+    },
   })
 }
 

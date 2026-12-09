@@ -524,7 +524,9 @@ const regularPrice = signal(15)
 const salePrice = signal(12)
 
 const total = computed(() =>
-  discounted() ? salePrice() : regularPrice()
+  discounted()
+    ? salePrice()
+    : regularPrice()
 )
 
 effect(() => {

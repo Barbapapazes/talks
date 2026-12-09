@@ -35,7 +35,9 @@ export default function frontmatterImages(): Plugin {
         return
 
       const fields = Object.entries(frontmatter).map(([key, value]) =>
-        `${JSON.stringify(key)}:${key === 'img' ? image : JSON.stringify(value)}`,
+        `${JSON.stringify(key)}:${key === 'img'
+          ? image
+          : JSON.stringify(value)}`,
       )
       return {
         code: `${imports.join('\n')}\n${code.replace(declaration[0], `export const frontmatterData = {${fields.join(',')}}`)}`,

@@ -14,7 +14,10 @@ const result = JSON.stringify({
 }, null, 2)
 const reply = 'Created issue <a href="https://github.com/acme/project-dashboard/issues/42">#42: Confirm project deletion</a>.'
 const words = 'Created issue'.split(' ')
-const replyFrames = [...words.map((_, index) => words.slice(0, index + 1).join(' ')), reply]
+const replyFrames = [
+  ...words.map((_, index) => words.slice(0, index + 1).join(' ')),
+  reply,
+]
 </script>
 
 <template>

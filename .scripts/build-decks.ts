@@ -16,7 +16,9 @@ async function main() {
   const cacheVersion = 'v2'
   const localCache = join(root, 'node_modules/.cache/talks-build', cacheVersion)
   const ci = process.env.CI && process.env.CI !== 'false' && process.env.CI !== '0'
-  let cacheRoot = process.env.TALKS_BUILD_CACHE_DIR ? resolve(process.env.TALKS_BUILD_CACHE_DIR) : localCache
+  let cacheRoot = process.env.TALKS_BUILD_CACHE_DIR
+    ? resolve(process.env.TALKS_BUILD_CACHE_DIR)
+    : localCache
   if (ci && !process.env.TALKS_BUILD_CACHE_DIR) {
     try {
       const { stdout } = await execa('pnpm', ['store', 'path', '--silent'])
@@ -40,8 +42,16 @@ async function main() {
   let saved = 0
 
   // Include untracked source files locally, but never ignored build output.
-  const { stdout } = await execa('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'])
-  const files = [...new Set(stdout.split('\0').filter(Boolean))].sort()
+  const { stdout } = await execa('git', [
+    'ls-files',
+    '-z',
+    '--cached',
+    '--others',
+    '--exclude-standard',
+  ])
+  const files = [
+    ...new Set(stdout.split('\0').filter(Boolean)),
+  ].sort()
   const deckPath = /^(?:\d{4}-[^/]+|ai-for-everyone\/[^/]+)\//
   const packages = files.filter(file => deckPath.test(file) && file.endsWith('/src/package.json'))
   const decks: { directory: string, output: string }[] = []
@@ -58,7 +68,10 @@ async function main() {
     if (!output.startsWith(`${join(root, 'dist')}/`)) {
       throw new Error(`Deck output must be inside dist: ${file}`)
     }
-    decks.push({ directory: dirname(file), output })
+    decks.push({
+      directory: dirname(file),
+      output,
+    })
   }
 
   // Bound I/O while keeping large public assets out of memory. Memoization means
@@ -81,10 +94,14 @@ async function main() {
   }
 
   async function hashFiles(paths: string[], seed: string) {
-    const sorted = [...new Set(paths)].sort()
+    const sorted = [
+      ...new Set(paths),
+    ].sort()
     const hashes: string[] = []
     let next = 0
-    await Promise.all(Array.from({ length: Math.min(8, sorted.length) }, async () => {
+    await Promise.all(Array.from({
+      length: Math.min(8, sorted.length),
+    }, async () => {
       while (next < sorted.length) {
         const index = next++
         const file = sorted[index]
@@ -111,7 +128,12 @@ async function main() {
     .filter(([key]) => key.startsWith('VITE_') || key === 'NODE_ENV')
     .sort(([a], [b]) => a.localeCompare(b)))
   // Vite also loads ignored .env files; include those when present.
-  const envNames = ['.env', '.env.local', '.env.production', '.env.production.local']
+  const envNames = [
+    '.env',
+    '.env.local',
+    '.env.production',
+    '.env.production.local',
+  ]
   sharedFiles.push(...envNames, ...envNames.map(name => `theme/${name}`))
   const sharedHash = await hashFiles(sharedFiles, JSON.stringify({
     node: process.version,
@@ -138,7 +160,9 @@ async function main() {
   async function buildDeck(deck: typeof decks[number]) {
     // AI for Everyone decks import sibling components. Hash this small source
     // group together rather than silently reusing stale importer outputs.
-    const sourceRoot = deck.directory.startsWith('ai-for-everyone/') ? 'ai-for-everyone/' : `${deck.directory}/`
+    const sourceRoot = deck.directory.startsWith('ai-for-everyone/')
+      ? 'ai-for-everyone/'
+      : `${deck.directory}/`
     const sourceFiles = files.filter(file => file.startsWith(sourceRoot))
     sourceFiles.push(...envNames.map(name => join(deck.directory, name)))
     const hash = await hashFiles(sourceFiles, `${sharedHash}\0${snapshot}`)
@@ -201,10 +225,18 @@ async function main() {
     // Always assemble a fresh site so deleted decks and stale assets disappear.
     await rm('dist', { recursive: true, force: true })
     await mkdir('dist', { recursive: true })
-    await execa('pnpm', ['--filter', './.packages/**', '-r', 'run', 'build'], { stdio: 'inherit' })
+    await execa('pnpm', [
+      '--filter',
+      './.packages/**',
+      '-r',
+      'run',
+      'build',
+    ], { stdio: 'inherit' })
     // Bounded workers avoid launching every Slidev/Vite build simultaneously.
     let next = 0
-    const results = await Promise.allSettled(Array.from({ length: Math.min(concurrency, decks.length) }, async () => {
+    const results = await Promise.allSettled(Array.from({
+      length: Math.min(concurrency, decks.length),
+    }, async () => {
       while (next < decks.length) {
         const deck = decks[next++]
         await buildDeck(deck)

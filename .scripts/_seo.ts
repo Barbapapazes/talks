@@ -12,18 +12,31 @@ export const AUTHOR_ID = 'https://soubiran.dev/#identity'
 export async function loadDeck(dir: string) {
   const userRoot = resolve(dir, 'src')
   const entry = resolve(userRoot, 'slides.md')
-  const data = await load({ roots: [userRoot], userRoot, allowedRoots: [resolve('.')] }, entry, undefined, 'build')
+  const data = await load({
+    roots: [userRoot],
+    userRoot,
+    allowedRoots: [
+      resolve('.'),
+    ],
+  }, entry, undefined, 'build')
   const errors = Object.values(data.markdownFiles).flatMap(file => file.errors ?? [])
   if (errors.length)
     throw new Error(`Cannot generate SEO for ${dir}: ${errors.map(error => error.message).join('; ')}`)
 
-  return { ...data, config: resolveConfig(data.headmatter, {}, entry) }
+  return {
+    ...data,
+    config: resolveConfig(data.headmatter, {}, entry),
+  }
 }
 
 export function readingUrl(dir: string, pkg: Package, locale: 'en' | 'fr' = 'en') {
   const prefix = talkPrefix(dir, pkg)
-  const path = pkg.publication === 'article-resource' ? prefix : `talks/${prefix}`
-  return `${WEBSITE_ORIGIN}/${locale === 'fr' ? 'fr/' : ''}${path}`
+  const path = pkg.publication === 'article-resource'
+    ? prefix
+    : `talks/${prefix}`
+  return `${WEBSITE_ORIGIN}/${locale === 'fr'
+    ? 'fr/'
+    : ''}${path}`
 }
 
 export function escapeHtml(value: string) {
@@ -42,8 +55,16 @@ export function presentationSchema(dir: string, pkg: Package, locale: Locale) {
     'inLanguage': locale,
     'keywords': pkg.topics,
     'image': `${url}/thumbnail.png`,
-    'author': { '@type': 'Person', '@id': AUTHOR_ID, 'name': 'Estéban Soubiran', 'url': 'https://soubiran.dev' },
-    'subjectOf': { '@type': 'WebPage', 'url': readingUrl(dir, pkg, locale) },
+    'author': {
+      '@type': 'Person',
+      '@id': AUTHOR_ID,
+      'name': 'Estéban Soubiran',
+      'url': 'https://soubiran.dev',
+    },
+    'subjectOf': {
+      '@type': 'WebPage',
+      'url': readingUrl(dir, pkg, locale),
+    },
     'encoding': { '@type': 'MediaObject', 'encodingFormat': 'application/pdf', 'contentUrl': `${url}/pdf` },
   }
 }
@@ -63,7 +84,13 @@ export function enrichDeckHtml(html: string, dir: string, pkg: Package, locale: 
     ['property', 'og:url', url],
     ['property', 'og:image', image],
     ['property', 'og:image:alt', `Title slide: ${title}`],
-    ['property', 'og:locale', locale === 'fr' ? 'fr_FR' : 'en_US'],
+    [
+      'property',
+      'og:locale',
+      locale === 'fr'
+        ? 'fr_FR'
+        : 'en_US',
+    ],
     ['name', 'twitter:card', 'summary_large_image'],
     ['name', 'twitter:site', '@soubiran_'],
     ['name', 'twitter:title', pageTitle],

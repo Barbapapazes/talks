@@ -414,7 +414,9 @@ describe('tree', () => {
 
     await wrapper.get('[role="treeitem"]').trigger('click')
 
-    expect(wrapper.emitted('select')).toEqual([[items[0]]])
+    expect(wrapper.emitted('select')).toEqual([
+      [items[0]],
+    ])
   })
 
   it('infers icons from folder names and file extensions while keeping explicit icons', () => {
@@ -509,15 +511,24 @@ describe('modal', () => {
 
     await wrapper.get('[aria-label="Close modal"]').trigger('click')
 
-    expect(wrapper.emitted('update:open')).toEqual([[false]])
+    expect(wrapper.emitted('update:open')).toEqual([
+      [false],
+    ])
   })
 })
 
 describe('progressiveList', () => {
   it('renders object labels with HTML and inline code', () => {
     const wrapper = mount(ProgressiveList, {
-      props: { items: [{ label: '<span>Portfolio</span>' }, { label: 'Build `apps`' }] },
-      global: { directives: { click: {} } },
+      props: {
+        items: [
+          { label: '<span>Portfolio</span>' },
+          { label: 'Build `apps`' },
+        ],
+      },
+      global: {
+        directives: { click: {} },
+      },
     })
 
     const items = wrapper.findAll('[data-progressive-list-item]')
@@ -539,7 +550,9 @@ describe('progressiveList', () => {
 
       return mount(ProgressiveList, {
         props: { items },
-        global: { directives: { click: {} } },
+        global: {
+          directives: { click: {} },
+        },
       })
     }
 
@@ -567,7 +580,11 @@ describe('progressiveList', () => {
 
       return mount(ProgressiveList, {
         props: {
-          items: [{ label: 'Glitches' }, { label: 'Cyclic dependencies' }, { label: 'Mutable state' }],
+          items: [
+            { label: 'Glitches' },
+            { label: 'Cyclic dependencies' },
+            { label: 'Mutable state' },
+          ],
         },
         global: {
           directives: {

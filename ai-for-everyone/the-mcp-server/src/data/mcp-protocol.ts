@@ -13,9 +13,18 @@ export const serverMetadata = {
 }
 
 export function mcpRequest(method: string, id: number, params: Record<string, unknown> = {}) {
-  return { jsonrpc: '2.0', id, method, params: { ...params, _meta: clientMetadata } }
+  return {
+    jsonrpc: '2.0',
+    id,
+    method,
+    params: { ...params, _meta: clientMetadata },
+  }
 }
 
 export function mcpResult(id: number, result: Record<string, unknown>) {
-  return { jsonrpc: '2.0', id, result: { resultType: 'complete', ...result, _meta: serverMetadata } }
+  return {
+    jsonrpc: '2.0',
+    id,
+    result: { resultType: 'complete', ...result, _meta: serverMetadata },
+  }
 }

@@ -35,7 +35,12 @@ describe('slide conventions', () => {
     for (const slide of slides) {
       const fm = slide.frontmatter
       expect(['outro2', 'center-top-card', 'ai']).not.toContain(fm.layout)
-      for (const key of ['cardClass', 'chooseYourOwnAdventure', 'stickers', 'speakerProfile'])
+      for (const key of [
+        'cardClass',
+        'chooseYourOwnAdventure',
+        'stickers',
+        'speakerProfile',
+      ])
         expect(fm).not.toHaveProperty(key)
       if (fm.img && typeof fm.img === 'object') {
         expect(fm.img).not.toHaveProperty('futuristic')

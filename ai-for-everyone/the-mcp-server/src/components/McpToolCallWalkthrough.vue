@@ -40,7 +40,9 @@ const tool = {
 // https://github.com/openai/openai-openapi/blob/main/openapi.json
 const request = {
   model: 'gpt-4.1',
-  input: [{ role: 'user', content: prompt }],
+  input: [
+    { role: 'user', content: prompt },
+  ],
   tools: [tool],
 }
 // Keep parameter types compact in the full request.
@@ -67,7 +69,9 @@ const directSteps = [
   {
     direction: 'Model API → application',
     label: 'Response · function call',
-    payload: { output: [call] },
+    payload: {
+      output: [call],
+    },
   },
   {
     direction: 'Application → GitHub API',
@@ -87,14 +91,28 @@ const directSteps = [
       input: [
         ...request.input,
         call,
-        { type: 'function_call_output', call_id: 'call_42', output: JSON.stringify(issue) },
+        {
+          type: 'function_call_output',
+          call_id: 'call_42',
+          output: JSON.stringify(issue),
+        },
       ],
     },
   },
   {
     direction: 'Model API → application',
     label: 'Response · assistant message',
-    payload: { output: [{ type: 'message', role: 'assistant', content: [{ type: 'output_text', text: reply }] }] },
+    payload: {
+      output: [
+        {
+          type: 'message',
+          role: 'assistant',
+          content: [
+            { type: 'output_text', text: reply },
+          ],
+        },
+      ],
+    },
   },
 ]
 const mcpTool = { name: tool.name, description: tool.description, inputSchema: tool.parameters }
@@ -107,7 +125,11 @@ const mcpSteps = [
   {
     direction: 'MCP server → application',
     label: 'tools/list response',
-    payload: mcpResult(1, { tools: [mcpTool], ttlMs: 300000, cacheScope: 'public' }),
+    payload: mcpResult(1, {
+      tools: [mcpTool],
+      ttlMs: 300000,
+      cacheScope: 'public',
+    }),
   },
   {
     direction: 'Application → MCP server',
@@ -122,7 +144,15 @@ const mcpSteps = [
   {
     direction: 'MCP server → application',
     label: 'tools/call response · after GitHub returns issue #42',
-    payload: mcpResult(2, { content: [{ type: 'text', text: JSON.stringify(issue) }], isError: false }),
+    payload: mcpResult(2, {
+      content: [
+        {
+          type: 'text',
+          text: JSON.stringify(issue),
+        },
+      ],
+      isError: false,
+    }),
   },
   {
     direction: 'Model API → application',
@@ -134,15 +164,24 @@ const steps = computed(() => props.withMcp ? mcpSteps : directSteps)
 const step = computed(() => Math.min($clicks.value, steps.value.length - 1))
 const current = computed(() => steps.value[step.value]!)
 const focus = computed(() => {
-  if (props.withMcp)
-    return step.value === 3 ? 'api' : step.value === 5 ? 'model' : 'server'
-  return step.value === 2 || step.value === 3 ? 'api' : 'model'
+  if (props.withMcp) {
+    return step.value === 3
+      ? 'api'
+      : step.value === 5
+        ? 'model'
+        : 'server'
+  }
+  return step.value === 2 || step.value === 3
+    ? 'api'
+    : 'model'
 })
 const toolVisible = computed(() => step.value >= (props.withMcp ? 2 : 1))
 const toolStatus = computed(() => {
   if (step.value >= (props.withMcp ? 4 : 3))
     return 'completed'
-  return step.value === (props.withMcp ? 2 : 1) ? 'requested' : 'running'
+  return step.value === (props.withMcp ? 2 : 1)
+    ? 'requested'
+    : 'running'
 })
 const schema = computed(() => !props.withMcp && step.value === 0)
 </script>

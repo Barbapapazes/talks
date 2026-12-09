@@ -14,13 +14,21 @@ export async function deckRedirects(dir: string, pkg: Package): Promise<string[]
   // html_handling's redirect and discard the requested slide or presenter mode.
   const rewrite = (route: string) => `/${prefix}/${route} /${prefix} 200`
   const redirects = deck.slides.flatMap((slide, index) => {
-    const routes = [String(index + 1)]
+    const routes = [
+      String(index + 1),
+    ]
     if (slide.frontmatter.routeAlias)
       routes.push(String(slide.frontmatter.routeAlias))
     return routes.map(rewrite)
   })
   if (deck.config.presenter === true || deck.config.presenter === 'build') {
-    redirects.push(...['presenter', 'entry', 'overview', 'notes', 'notes-edit'].map(rewrite))
+    redirects.push(...[
+      'presenter',
+      'entry',
+      'overview',
+      'notes',
+      'notes-edit',
+    ].map(rewrite))
     redirects.push(rewrite('presenter/:no'))
   }
   if ([true, 'true', 'auto'].includes(deck.config.download))
