@@ -14,11 +14,40 @@ const nonEmptyString = z
   .string({ invalid_type_error: 'a non-empty string', required_error: 'a non-empty string' })
   .refine(value => value.trim().length > 0, 'a non-empty string')
 
+const relativePublicFile = nonEmptyString.refine(
+  value => !value.startsWith('/') && !value.includes('\\') && !value.split('/').includes('..'),
+  'a relative path inside src/public without ".."',
+)
+
+const localizedTextSchema = z.object({
+  en: nonEmptyString,
+  fr: nonEmptyString,
+})
+
+const timestampSchema = z.number({ invalid_type_error: 'a non-negative integer', required_error: 'a non-negative integer' })
+  .int('a non-negative integer')
+  .nonnegative('a non-negative integer')
+
+const packageGalleryItemSchema = z.object({
+  file: relativePublicFile,
+  alt: localizedTextSchema,
+  caption: localizedTextSchema.optional(),
+  timestamp: timestampSchema.optional(),
+})
+
+const localeGalleryItemSchema = z.object({
+  file: relativePublicFile,
+  alt: nonEmptyString,
+  caption: nonEmptyString.optional(),
+  timestamp: timestampSchema.optional(),
+})
+
 const localeMetadataSchema = z.object({
   id: nonEmptyString.refine(id => UUID_V4_RE.test(id), 'a UUID v4').optional(),
   title: nonEmptyString,
   description: nonEmptyString,
   recording: nonEmptyString.optional(),
+  gallery: z.array(localeGalleryItemSchema).nonempty('a non-empty array of gallery items').optional(),
 })
 
 const packageSchema = z.object({
@@ -68,6 +97,7 @@ const packageSchema = z.object({
   description: nonEmptyString.optional(),
   recording: nonEmptyString.optional(),
   article: nonEmptyString.optional(),
+  gallery: z.array(packageGalleryItemSchema).nonempty('a non-empty array of gallery items').optional(),
 })
 
 export interface TalkPackageSource {
@@ -178,6 +208,27 @@ export async function validateTalkArtifacts(dir: string, packageJson: Package): 
         'no transcript file because no recording is set for this locale',
         'present',
       )
+    }
+  }
+
+  const galleryFiles = new Set<string>()
+  for (const item of packageJson.gallery ?? []) {
+    galleryFiles.add(item.file)
+  }
+  for (const locale of LOCALES) {
+    for (const item of packageJson.locales[locale].gallery ?? []) {
+      galleryFiles.add(item.file)
+    }
+  }
+
+  const galleryStates = await Promise.all([...galleryFiles].map(async file => ({
+    exists: await isFile(join(dir, 'src', 'public', file)),
+    file,
+  })))
+
+  for (const image of galleryStates) {
+    if (!image.exists) {
+      fail(talk, `gallery.${image.file}`, 'an existing image file in src/public', 'missing')
     }
   }
 }

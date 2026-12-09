@@ -27,6 +27,68 @@
     }
   },
   "recording": "https://youtu.be/LiA9zksePho",
+  "gallery": [
+    {
+      "file": "gallery/01.webp",
+      "timestamp": 30,
+      "alt": {
+        "en": "Estéban Soubiran on stage at MiXiT 2026 holding a microphone in front of the projected title slide for 'Au cœur d'une pipeline : démystifions Vite et ses plugins'.",
+        "fr": "Estéban Soubiran sur scène à MiXiT 2026, micro en main devant la diapositive de titre « Au cœur d'une pipeline : démystifions Vite et ses plugins »."
+      },
+      "caption": {
+        "en": "Opening the session on stage at MiXiT 2026 in Lyon.",
+        "fr": "Ouverture de la conférence sur scène à MiXiT 2026 à Lyon."
+      }
+    },
+    {
+      "file": "gallery/02.webp",
+      "timestamp": 548,
+      "alt": {
+        "en": "Interactive audience poll slide showing live votes for CSS imported in TypeScript, images loaded in TypeScript, and JSX loaded naturally, with Estéban presenting in the corner.",
+        "fr": "Diapositive de vote en direct du public entre l'import CSS en TypeScript, le chargement d'images en TypeScript et le JSX natif, avec Estéban en vignette."
+      },
+      "caption": {
+        "en": "The audience votes live on which Vite transformation to explore next.",
+        "fr": "Le public vote en direct pour choisir la prochaine transformation Vite à explorer."
+      }
+    },
+    {
+      "file": "gallery/03.webp",
+      "timestamp": 992,
+      "alt": {
+        "en": "vite-plugin-inspect interface listing Vue components and the Vite plugins applied to each file, with Estéban explaining the output.",
+        "fr": "Interface de vite-plugin-inspect listant les composants Vue et les plugins Vite appliqués à chaque fichier, commentée par Estéban."
+      },
+      "caption": {
+        "en": "Inspecting how plugins transform each module step by step with vite-plugin-inspect.",
+        "fr": "Inspection pas à pas des transformations appliquées à chaque module avec vite-plugin-inspect."
+      }
+    },
+    {
+      "file": "gallery/04.webp",
+      "timestamp": 1362,
+      "alt": {
+        "en": "Diagram showing browser HTTP requests hitting Vite's resolveId and load hooks to read files from the filesystem, with Estéban presenting.",
+        "fr": "Schéma montrant les requêtes HTTP du navigateur passant par les hooks resolveId et load de Vite pour lire le système de fichiers, avec Estéban en vignette."
+      },
+      "caption": {
+        "en": "How resolveId and load bridge browser requests and virtual modules.",
+        "fr": "Comment resolveId et load font le lien entre les requêtes du navigateur et les modules virtuels."
+      }
+    },
+    {
+      "file": "gallery/05.webp",
+      "timestamp": 2028,
+      "alt": {
+        "en": "Summary diagram of Vite's unified pipeline mapping browser requests and events through resolveId, load, and transform, with Estéban gesturing toward the screen.",
+        "fr": "Schéma récapitulatif de la pipeline unifiée de Vite reliant requêtes et événements navigateur aux hooks resolveId, load et transform, avec Estéban pointant l'écran."
+      },
+      "caption": {
+        "en": "Recap of Vite's unified plugin pipeline across transforms, virtual modules, and HMR.",
+        "fr": "Récapitulatif de la pipeline unifiée de Vite entre transformations, modules virtuels et HMR."
+      }
+    }
+  ],
   "private": true,
   "scripts": {
     "dev": "slidev",
@@ -39,32 +101,14 @@
     "optimize:thumbnails": "optipng -o2 -quiet ./public/thumbnail*.png"
   },
   "dependencies": {
-    "@dagrejs/dagre": "catalog:ui",
-    "@shikijs/langs": "catalog:ui",
-    "@shikijs/themes": "catalog:ui",
-    "@shikijs/transformers": "catalog:ui",
     "@slidev/client": "catalog:slidev",
-    "@tsparticles/engine": "catalog:ui",
-    "@tsparticles/plugin-emitters": "catalog:ui",
-    "@tsparticles/slim": "catalog:ui",
-    "@unovis/ts": "catalog:ui",
-    "@unovis/vue": "catalog:ui",
-    "@vue-flow/background": "catalog:ui",
-    "@vue-flow/core": "catalog:ui",
-    "@vueuse/core": "catalog:ui",
-    "@vueuse/shared": "catalog:ui",
-    "reka-ui": "catalog:ui",
-    "shiki": "catalog:ui",
+    "@soubiran/slidev-addon-vite": "workspace:*",
     "slidev-addon-inalia": "catalog:slidev",
-    "slidev-theme-personal": "workspace:*",
-    "tailwind-variants": "catalog:ui",
-    "vue-demi": "catalog:ui"
+    "slidev-theme-personal": "workspace:*"
   },
   "devDependencies": {
     "@slidev/cli": "catalog:build",
     "typescript": "catalog:build",
-    "vite": "catalog:build",
-    "vite-plugin-info": "catalog:vite-talk",
-    "vite-plugin-inspect": "catalog:vite-talk"
+    "vite": "catalog:build"
   }
 }

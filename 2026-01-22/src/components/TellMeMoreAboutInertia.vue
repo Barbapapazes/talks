@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import ChatAnimation from '@theme/components/Chat/ChatAnimation.vue'
+import ChatAnimation from 'slidev-theme-personal/components/Chat/ChatAnimation.vue'
 import { assistantHtmlFrames } from 'virtual:ai:tell-me-more-about-inertia'
 
 const props = defineProps<{

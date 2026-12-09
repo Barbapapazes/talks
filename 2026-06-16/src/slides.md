@@ -1,6 +1,7 @@
 ---
+lang: en
 htmlAttrs:
-  lang: fr
+  lang: en
   dir: ltr
 fonts:
   sans: DM Sans
@@ -11,8 +12,9 @@ themeConfig:
 codeCopy: false
 transition: fade-out
 theme: slidev-theme-personal
-title: "Rester en mouvement dans un monde instable : l'agentivité comme levier"
-titleTemplate: '%s - Estéban Soubiran'
+title: "Staying in motion in an unstable world: agency as a skill"
+info: "Explore agency as a skill for adapting: make intentional decisions, act despite uncertainty, and keep moving in an unstable environment."
+titleTemplate: "%s · NCL Days - Estéban Soubiran"
 author: Estéban Soubiran
 keywords: agency,decision-making,adaptability,professional-development,uncertainty,personal-growth
 event: MiXiT

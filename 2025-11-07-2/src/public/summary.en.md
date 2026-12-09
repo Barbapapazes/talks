@@ -1,3 +1,1 @@
-Signals turn changes in application state into updates for the values and effects that depend on them. This talk builds that model step by step with `alien-signals`, starting from a simple calculation and moving through dependency graphs and linked lists.
-
-It then examines the implementation of signals, computed values, and effects, including push and pull propagation. The discussion closes with the practical difficulties reactive systems must handle and the way Vue attaches reactive effects to component scopes.
+Watch a reactive system come together piece by piece with `alien-signals`, starting from one simple calculation and building up to dependency graphs and linked lists. You will read the code behind signals, computed values, and effects to see how push and pull propagation keep updates fast. The session closes with the hard edge cases reactive engines face and how Vue ties reactive effects to component scopes.

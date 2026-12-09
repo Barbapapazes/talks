@@ -18,7 +18,7 @@ const { question, data } = useInaliaQuestion(() => questionId.value, {
     data: undefined,
   },
 })
-const { activeTheme, setCurrentTheme, syncThemeDocument } = useTheme()
+const { setCurrentTheme } = useTheme()
 watch(question, () => {
   if (!question.value) {
     return
@@ -39,11 +39,9 @@ watchDeep(data, () => {
 
   if (entry && entry.count > 0) {
     setCurrentTheme(entry.label)
-    syncThemeDocument()
   }
   else {
     setCurrentTheme(undefined)
-    syncThemeDocument(activeTheme.value)
   }
 }, { immediate: true })
 </script>

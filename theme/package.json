@@ -12,9 +12,9 @@
     "@slidev/types": "catalog:slidev",
     "@tsparticles/confetti": "catalog:ui",
     "@vueuse/core": "catalog:ui",
-    "fireworks-js": "catalog:ui",
     "mermaid": "catalog:ui",
     "reka-ui": "catalog:ui",
+    "shiki": "catalog:ui",
     "slidev-addon-graph": "catalog:slidev",
     "slidev-addon-inalia": "catalog:slidev",
     "tailwind-variants": "catalog:ui"

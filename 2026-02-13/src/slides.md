@@ -1,4 +1,5 @@
 ---
+lang: fr
 htmlAttrs:
   lang: fr
   dir: ltr
@@ -14,7 +15,8 @@ theme: slidev-theme-personal
 addons:
   - slidev-addon-inalia
 title: "En JavaScript, il y a un paquet pour tout... et souvent pour rien."
-titleTemplate: '%s - Estéban Soubiran'
+info: "Analysez le coût des dépendances JavaScript superflues et apprenez à réduire l'empreinte des packages, du bundle et de la chaîne de production."
+titleTemplate: "%s · Touraine Tech - Estéban Soubiran"
 author: Estéban Soubiran
 keywords: javascript,dependencies,package-management,bundle-size,performance,e18e
 event: Touraine Tech
@@ -175,30 +177,3 @@ Storybook 8.2
 ---
 layout: outro
 ---
-
-<h1 class="text-4xl font-serif">
-  Looking for more?
-</h1>
-
-<ul class="op-80">
-  <li>
-    Check out the e18e website on <a href="https://e18e.dev/" target="_blank">e18e.dev</a>
-  </li>
-  <li>
-    Explore the <a href="https://github.com/es-tooling/module-replacements" target="_blank">module replacement repository</a> on GitHub.
-  </li>
-    <li>
-    Try the <a href="https://github.com/es-tooling/eslint-plugin-depend" target="_blank">eslint-plugin-depend</a> within your project.
-  </li>
-  <li>
-    Join the community on <a href="https://chat.e18e.dev/"  target="_blank">Discord</a>.
-  </li>
-</ul>
-
-<!--
-
-// ...
-
-Et finalement, se renseigner sur ce mouvement, prendre le temps de regarder et d'introspecter les paquets de nos propres projets, c'est déjà mettre un pas dans ce mouvement !
-
--->

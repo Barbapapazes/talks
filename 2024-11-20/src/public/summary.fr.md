@@ -1,3 +1,1 @@
-Après une action, l'interface doit donner à l'utilisateur un retour compréhensible. Cette présentation compare les loaders, l'optimistic UI et les skeleton fallbacks, en reliant chaque solution au contexte de l'action, à la gestion des erreurs et au temps de réponse attendu.
-
-Les exemples montrent comment utiliser Vue et Pinia Colada pour construire des interactions optimistes et gérer la récupération des données.
+Après chaque clic, l'utilisateur attend un retour clair, et un mauvais choix de chargement donne vite une impression de lenteur. Comparez les loaders, l'optimistic UI et les skeleton fallbacks pour choisir la bonne réponse selon le temps d'attente, la gestion des erreurs et le contexte de l'action. Des exemples concrets avec Vue et Pinia Colada montrent comment bâtir des interactions optimistes et une récupération de données réactive.

@@ -1,0 +1,55 @@
+{
+  "name": "dev-with-ai",
+  "date": "2026-12-08",
+  "sourceLanguage": "fr",
+  "topics": [
+    "webmcp",
+    "prompt-api",
+    "ai-agents",
+    "browser-apis",
+    "accessibility",
+    "local-inference"
+  ],
+  "locales": {
+    "en": {
+      "id": "17330c85-940d-422c-bbfc-5367ac5013fd",
+      "title": "Website as a search bar: the web learns to act",
+      "description": "What if using the web meant asking for an outcome instead of navigating every step? Explore two complementary approaches: delegating tasks to an agent and working alongside one. From accessible HTML to WebMCP tools and the Prompt API, discover the building blocks for agents that understand and act on web applications, with remote or local inference and explicit safeguards for sensitive actions."
+    },
+    "fr": {
+      "id": "56032a66-0068-4f64-a0d4-8ec6b440d1ac",
+      "title": "Website as a search bar : le web apprend à agir",
+      "description": "Et si utiliser le web consistait à demander un résultat plutôt qu’à parcourir chaque étape ? Explorons deux approches complémentaires : déléguer des tâches à un agent et travailler en tandem avec lui. Du HTML accessible aux outils WebMCP et à la Prompt API, découvrons les briques permettant aux agents de comprendre nos applications web et d’y agir, avec une inférence distante ou locale et des garde-fous explicites pour les actions sensibles."
+    }
+  },
+  "type": "module",
+  "event": {
+    "name": "Dev With AI Meetup #26",
+    "url": "https://devw.ai/meetups/43/meetup-26-wescale-paris-08-decembre-2026",
+    "location": {
+      "city": "Paris",
+      "country": "France",
+      "latitude": 48.8566,
+      "longitude": 2.3522
+    }
+  },
+  "private": true,
+  "scripts": {
+    "dev": "slidev",
+    "build": "slidev build --base /2026-12-08/dev-with-ai/ --out ../../dist/2026-12-08/dev-with-ai",
+    "export": "slidev export --per-slide --output ../2026-12-08-dev-with-ai.pdf",
+    "thumbnail:cp": "ffmpeg -y -i slides-export/01.png -vf scale=-1:720 -compression_level 100 ./public/thumbnail.png",
+    "thumbnail": "slidev export --per-slide --range 1 --format png",
+    "thumbnail:dark": "slidev export --per-slide --range 1 --dark --format png",
+    "thumbnail:cp:dark": "ffmpeg -y -i slides-export/01.png -vf scale=-1:720 -compression_level 100 ./public/thumbnail-dark.png",
+    "optimize:thumbnails": "optipng -o2 -quiet ./public/thumbnail*.png"
+  },
+  "dependencies": {
+    "slidev-addon-inalia": "catalog:slidev",
+    "slidev-theme-personal": "workspace:*"
+  },
+  "devDependencies": {
+    "@slidev/cli": "catalog:build",
+    "vite": "catalog:build"
+  }
+}

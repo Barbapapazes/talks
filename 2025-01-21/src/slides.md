@@ -1,4 +1,5 @@
 ---
+lang: fr
 htmlAttrs:
   lang: fr
   dir: ltr
@@ -14,8 +15,9 @@ transition: fade-out
 theme: slidev-theme-personal
 addons:
   - slidev-addon-inalia
-title: Deviens full-stack avec TypeScript
-titleTemplate: '%s - Estéban Soubiran'
+title: "Deviens full-stack avec TypeScript"
+info: "Découvrez comment AdonisJS met TypeScript au service du backend avec routage, ORM, validation, authentification, autorisation, tests et architecture applicative."
+titleTemplate: "%s · Paris TypeScript - Estéban Soubiran"
 author: Estéban Soubiran
 keywords: adonisjs,typescript,backend,full-stack,web-architecture,testing
 event: Paris TypeScript
@@ -692,11 +694,3 @@ name: "Inalia: Et maintenant, envie d'essayer Adonis ?"
 name: Fin
 layout: outro
 ---
-
-<h1>Intéressé(e)... ?</h1>
-
-<ul>
-  <li>Consulte la documentation <a href="https://docs.adonisjs.com" target="_blank">docs.adonisjs.com</a></li>
-  <li>Apprends avec <a href="https://adocasts.com" target="_blank">adocasts.com</a></li>
-  <li>Rejoins la communauté sur <a href="https://discord.com/invite/vDcEjq6" target="_blank">Discord</a></li>
-</ul>

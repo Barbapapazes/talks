@@ -1,0 +1,43 @@
+{
+  "name": "@soubiran/slidev-addon-vite",
+  "type": "module",
+  "private": true,
+  "exports": {
+    "./*": "./*"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:types": "tsc -p tsconfig.node.json"
+  },
+  "dependencies": {
+    "@dagrejs/dagre": "catalog:ui",
+    "@shikijs/langs": "catalog:ui",
+    "@shikijs/themes": "catalog:ui",
+    "@shikijs/transformers": "catalog:ui",
+    "@slidev/client": "catalog:slidev",
+    "@tsparticles/engine": "catalog:ui",
+    "@tsparticles/plugin-emitters": "catalog:ui",
+    "@tsparticles/slim": "catalog:ui",
+    "@unovis/ts": "catalog:ui",
+    "@unovis/vue": "catalog:ui",
+    "@vue-flow/background": "catalog:ui",
+    "@vue-flow/core": "catalog:ui",
+    "@vueuse/core": "catalog:ui",
+    "reka-ui": "catalog:ui",
+    "shiki": "catalog:ui",
+    "slidev-theme-personal": "workspace:*",
+    "tailwind-variants": "catalog:ui",
+    "vite": "catalog:build",
+    "vite-plugin-info": "catalog:vite-talk",
+    "vite-plugin-inspect": "catalog:vite-talk",
+    "vue": "catalog:test"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:build",
+    "@vitejs/plugin-vue": "catalog:build",
+    "@vue/test-utils": "catalog:test",
+    "happy-dom": "catalog:test",
+    "typescript": "catalog:build",
+    "vitest": "catalog:test"
+  }
+}

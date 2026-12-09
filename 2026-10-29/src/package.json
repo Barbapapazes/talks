@@ -1,0 +1,115 @@
+{
+  "name": "bdx-io",
+  "date": "2026-10-29",
+  "sourceLanguage": "fr",
+  "topics": ["vite", "bundlers", "esm", "plugin-development", "module-transforms", "virtual-modules", "hot-module-replacement", "middleware"],
+  "locales": {
+    "en": {
+      "id": "2c1283c4-5123-4b3c-a4d2-18c33f309d74",
+      "title": "Inside a pipeline: demystifying Vite and its plugins",
+      "description": "See how Vite processes each request with transformations, plugins, virtual modules, middleware, and HMR to extend modern web development."
+    },
+    "fr": {
+      "id": "a74b3d96-d475-40c2-a156-8364e0898b65",
+      "title": "Au cœur d'une pipeline : démystifions Vite et ses plugins",
+      "description": "Décryptez comment Vite traite chaque requête avec ses transformations, plugins, modules virtuels, middleware et HMR afin d'étendre le développement web moderne."
+    }
+  },
+  "type": "module",
+  "event": {
+    "name": "BDX I/O",
+    "url": "https://bdxio.fr/",
+    "location": {
+      "city": "Talence",
+      "country": "France",
+      "latitude": 44.8066,
+      "longitude": -0.6055
+    }
+  },
+  "recording": "https://youtu.be/tbn-V95hs8U",
+  "gallery": [
+    {
+      "file": "gallery/01.webp",
+      "timestamp": 30,
+      "alt": {
+        "en": "Wide auditorium shot at BDX I/O 2026 showing the audience seated in front of Estéban Soubiran on stage.",
+        "fr": "Plan large de la salle à BDX I/O 2026 montrant le public face à Estéban Soubiran sur scène."
+      },
+      "caption": {
+        "en": "Opening the Vite pipeline talk in front of the BDX I/O 2026 audience in Bordeaux.",
+        "fr": "Ouverture de la conférence sur la pipeline Vite devant le public de BDX I/O 2026 à Bordeaux."
+      }
+    },
+    {
+      "file": "gallery/02.webp",
+      "timestamp": 601,
+      "alt": {
+        "en": "Slide displaying Vite's built-in features grid (HTML, JSX, CSS, Static Assets, JSON, Glob Import, Dynamic Import, WebAssembly, Web Workers) with Estéban in the corner.",
+        "fr": "Diapositive affichant la grille des fonctionnalités intégrées de Vite (HTML, JSX, CSS, Static Assets, JSON, Glob Import, Dynamic Import, WebAssembly, Web Workers) avec Estéban en vignette."
+      },
+      "caption": {
+        "en": "Reviewing the file types and module features powered by Vite's internal plugins.",
+        "fr": "Tour d'horizon des types de fichiers et fonctionnalités portés par les plugins internes de Vite."
+      }
+    },
+    {
+      "file": "gallery/03.webp",
+      "timestamp": 1172,
+      "alt": {
+        "en": "vite-plugin-inspect showing the client transform stack and side-by-side CSS diff for app.css, alongside Estéban presenting.",
+        "fr": "vite-plugin-inspect affichant la pile de transformation client et le diff CSS côte à côte pour app.css, commenté par Estéban."
+      },
+      "caption": {
+        "en": "Inspecting each CSS transformation step side by side in vite-plugin-inspect.",
+        "fr": "Inspection côte à côte de chaque étape de transformation CSS dans vite-plugin-inspect."
+      }
+    },
+    {
+      "file": "gallery/04.webp",
+      "timestamp": 2070,
+      "alt": {
+        "en": "Slide highlighting Vite plugin capabilities around the pipeline: HMR, Middleware, Command Runner, Inter-process Communication, Macros, and Server Framework, with Estéban in the corner.",
+        "fr": "Diapositive mettant en avant les capacités des plugins autour de la pipeline Vite (HMR, Middleware, Command Runner, IPC, Macros, Server Framework), avec Estéban en vignette."
+      },
+      "caption": {
+        "en": "Extending Vite beyond module transforms with HMR, middlewares, and server frameworks.",
+        "fr": "Étendre Vite au-delà des transformations avec le HMR, les middlewares et les frameworks serveur."
+      }
+    },
+    {
+      "file": "gallery/05.webp",
+      "timestamp": 2396,
+      "alt": {
+        "en": "Full-stage shot of Estéban Soubiran wrapping up the talk on stage at BDX I/O 2026.",
+        "fr": "Plan sur scène d'Estéban Soubiran concluant sa conférence à BDX I/O 2026."
+      },
+      "caption": {
+        "en": "Wrapping up the session on stage at BDX I/O 2026.",
+        "fr": "Conclusion de la session sur la scène de BDX I/O 2026."
+      }
+    }
+  ],
+  "private": true,
+  "scripts": {
+    "dev": "slidev",
+    "build": "slidev build --base /2026-10-29/bdx-io/ --out ../../dist/2026-10-29/bdx-io",
+    "export": "slidev export --per-slide --wait-until none --output ../2026-10-29-bdx-io.pdf",
+    "thumbnail:cp": "ffmpeg -y -i slides-export/01.png -vf scale=-1:720 -compression_level 100 ./public/thumbnail.png",
+    "thumbnail": "slidev export --per-slide --range 1 --format png",
+    "thumbnail:dark": "slidev export --per-slide --range 1 --dark --format png",
+    "thumbnail:cp:dark": "ffmpeg -y -i slides-export/01.png -vf scale=-1:720 -compression_level 100 ./public/thumbnail-dark.png",
+    "optimize:thumbnails": "optipng -o2 -quiet ./public/thumbnail*.png"
+  },
+  "dependencies": {
+    "@slidev/client": "catalog:slidev",
+    "@soubiran/slidev-addon-vite": "workspace:*",
+    "slidev-addon-inalia": "catalog:slidev",
+    "slidev-theme-personal": "workspace:*"
+  },
+  "devDependencies": {
+    "@slidev/cli": "catalog:build",
+    "@vue/tsconfig": "catalog:build",
+    "typescript": "catalog:build",
+    "vite": "catalog:build"
+  }
+}

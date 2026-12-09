@@ -8,7 +8,7 @@ interface ProgressiveListItem {
 }
 
 interface ProgressiveListProps {
-  items: (string | ProgressiveListItem)[]
+  items: ProgressiveListItem[]
 }
 
 const props = defineProps<ProgressiveListProps>()
@@ -26,21 +26,16 @@ function formatItem(text: string) {
   <div class="font-semibold text-xl leading-10">
     <div
       v-for="(item, index) in props.items"
-      :key="`${index}-${typeof item === 'string' ? item : item.label}`"
+      :key="`${index}-${item.label}`"
       v-click
       data-progressive-list-item
       :class="{
-        'flex items-center gap-2': typeof item !== 'string' && !!item.icon,
+        'flex items-center gap-2': !!item.icon,
         ['opacity-20']: index < props.items.length - 1 && $clicks > index + 1 && $clicks <= props.items.length,
       }"
     >
-      <template v-if="typeof item === 'string'">
-        <span v-html="formatItem(item)" />
-      </template>
-      <template v-else>
-        <Icon v-if="item.icon" :name="item.icon" class="size-6 shrink-0" />
-        <span v-html="formatItem(item.label)" />
-      </template>
+      <Icon v-if="item.icon" :name="item.icon" class="size-6 shrink-0" />
+      <span v-html="formatItem(item.label)" />
     </div>
   </div>
 </template>

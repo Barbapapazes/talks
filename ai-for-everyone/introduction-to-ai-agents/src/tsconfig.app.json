@@ -1,0 +1,7 @@
+{
+  "extends": "slidev-theme-personal/tsconfig.base.json",
+  "include": [
+    "../../../theme/modules.d.ts",
+    "./components/*.vue"
+  ]
+}

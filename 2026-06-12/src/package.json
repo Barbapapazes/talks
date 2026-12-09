@@ -27,6 +27,68 @@
     }
   },
   "recording": "https://youtu.be/AwhemfKsd8k",
+  "gallery": [
+    {
+      "file": "gallery/01.webp",
+      "timestamp": 30,
+      "alt": {
+        "en": "Wide stage shot of Estéban Soubiran at DevLille 2026 standing in front of the projected title slide 'Au cœur d'une pipeline : démystifions Vite et ses plugins'.",
+        "fr": "Plan large d'Estéban Soubiran sur la scène de DevLille 2026 devant la diapositive de titre projetée « Au cœur d'une pipeline : démystifions Vite et ses plugins »."
+      },
+      "caption": {
+        "en": "Opening the Vite pipeline talk on stage at DevLille 2026.",
+        "fr": "Ouverture de la conférence sur la pipeline Vite sur la scène de DevLille 2026."
+      }
+    },
+    {
+      "file": "gallery/02.webp",
+      "timestamp": 515,
+      "alt": {
+        "en": "Slide listing Vite's built-in module capabilities including HTML, JSX, CSS, Static Assets, JSON, Glob Import, Dynamic Import, WebAssembly, and Web Workers, alongside Estéban.",
+        "fr": "Diapositive listant les capacités intégrées de Vite (HTML, JSX, CSS, Static Assets, JSON, Glob Import, Dynamic Import, WebAssembly, Web Workers), aux côtés d'Estéban."
+      },
+      "caption": {
+        "en": "Everything Vite handles out of the box through its built-in plugin pipeline.",
+        "fr": "Tout ce que Vite gère nativement grâce à sa pipeline de plugins intégrés."
+      }
+    },
+    {
+      "file": "gallery/03.webp",
+      "timestamp": 918,
+      "alt": {
+        "en": "Diagram stepping through resolveId, load, and transform hooks alongside the compiled Vue component output, with Estéban presenting at DevLille 2026.",
+        "fr": "Schéma parcourant les hooks resolveId, load et transform avec le code compilé d'un composant Vue, présenté par Estéban à DevLille 2026."
+      },
+      "caption": {
+        "en": "Tracing a Vue single-file component through resolveId, load, and transform.",
+        "fr": "Suivi d'un composant Vue à travers resolveId, load et transform."
+      }
+    },
+    {
+      "file": "gallery/04.webp",
+      "timestamp": 1807,
+      "alt": {
+        "en": "Recap slide 'Virtualization in 3 Points' summarizing virtual modules and the resolveId and load hooks, alongside Estéban.",
+        "fr": "Diapositive récapitulative « Virtualization in 3 Points » résumant les modules virtuels et les hooks resolveId et load, aux côtés d'Estéban."
+      },
+      "caption": {
+        "en": "Summarizing how virtual modules generate code on the fly without touching disk.",
+        "fr": "Synthèse sur les modules virtuels générés à la volée sans fichier sur disque."
+      }
+    },
+    {
+      "file": "gallery/05.webp",
+      "timestamp": 2130,
+      "alt": {
+        "en": "Unified Vite pipeline diagram connecting browser requests and events to resolveId, load, and transform, with Estéban on stage at DevLille 2026.",
+        "fr": "Schéma unifié de la pipeline Vite reliant requêtes et événements navigateur à resolveId, load et transform, avec Estéban à DevLille 2026."
+      },
+      "caption": {
+        "en": "Full recap: every Vite feature flows through the same plugin pipeline.",
+        "fr": "Récapitulatif global : chaque fonctionnalité de Vite passe par la même pipeline."
+      }
+    }
+  ],
   "private": true,
   "scripts": {
     "dev": "slidev",
@@ -39,33 +101,15 @@
     "optimize:thumbnails": "optipng -o2 -quiet ./public/thumbnail*.png"
   },
   "dependencies": {
-    "@dagrejs/dagre": "catalog:ui",
-    "@shikijs/langs": "catalog:ui",
-    "@shikijs/themes": "catalog:ui",
-    "@shikijs/transformers": "catalog:ui",
     "@slidev/client": "catalog:slidev",
-    "@tsparticles/engine": "catalog:ui",
-    "@tsparticles/plugin-emitters": "catalog:ui",
-    "@tsparticles/slim": "catalog:ui",
-    "@unovis/ts": "catalog:ui",
-    "@unovis/vue": "catalog:ui",
-    "@vue-flow/background": "catalog:ui",
-    "@vue-flow/core": "catalog:ui",
-    "@vueuse/core": "catalog:ui",
-    "@vueuse/shared": "catalog:ui",
-    "reka-ui": "catalog:ui",
-    "shiki": "catalog:ui",
+    "@soubiran/slidev-addon-vite": "workspace:*",
     "slidev-addon-inalia": "catalog:slidev",
-    "slidev-theme-personal": "workspace:*",
-    "tailwind-variants": "catalog:ui",
-    "vue-demi": "catalog:ui"
+    "slidev-theme-personal": "workspace:*"
   },
   "devDependencies": {
     "@slidev/cli": "catalog:build",
     "@vue/tsconfig": "catalog:build",
     "typescript": "catalog:build",
-    "vite": "catalog:build",
-    "vite-plugin-info": "catalog:vite-talk",
-    "vite-plugin-inspect": "catalog:vite-talk"
+    "vite": "catalog:build"
   }
 }

@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Comprendre et inspecter MCP : rôles, outils, ressources, prompts, transports, sécurité et parcours pratique avec GitLab, MCP Inspector et OpenCode.">
+  <meta name="color-scheme" content="light">
+  <title>Le serveur MCP · Fiche mémo · AI for Everyone</title>
+  <style>
+    :root {
+      --primary: #6c1eb9;
+      --tint: #f7f2fc;
+      --ink: #171717;
+      --muted: #626262;
+      --line: #e5e5e5;
+      font-family: "DM Sans", "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: #f4f4f5;
+      font-synthesis: none;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-size: 14px; line-height: 1.45; }
+    .toolbar { max-width: 1120px; margin: 20px auto 12px; padding: 0 12px; display: flex; justify-content: space-between; align-items: center; gap: 16px; color: var(--muted); font-size: 12px; }
+    button { font: inherit; color: var(--ink); background: white; border: 1px solid #ccc; border-radius: 6px; padding: 8px 14px; cursor: pointer; }
+    button:hover { border-color: var(--primary); color: var(--primary); }
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
+    .sheet { max-width: 1120px; margin: 0 auto 32px; padding: 40px 44px 24px; background: #fff; border: 1px solid var(--line); }
+    .eyebrow { display: flex; justify-content: space-between; gap: 16px; font-size: 11px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); }
+    .eyebrow span:first-child { color: var(--primary); }
+    h1 { margin: 15px 0 6px; font-size: clamp(34px, 5vw, 49px); line-height: 1.05; letter-spacing: -.045em; }
+    .subtitle { margin: 0; color: var(--muted); font-size: 15px; }
+    .principle { margin: 22px 0; padding: 14px 18px; border-left: 3px solid var(--primary); background: var(--tint); }
+    .principle strong { display: block; font-size: 19px; letter-spacing: -.025em; }
+    .principle p { margin: 4px 0 0; }
+    h2 { margin: 0 0 10px; display: flex; align-items: baseline; gap: 9px; font-size: 17px; line-height: 1.2; letter-spacing: -.025em; }
+    .num { color: var(--primary); font: 11px Consolas, monospace; letter-spacing: 0; }
+    p { margin: 0 0 8px; }
+    p:last-child { margin-bottom: 0; }
+    strong { font-weight: 650; }
+    code { font-family: Consolas, "Liberation Mono", monospace; font-size: .87em; overflow-wrap: anywhere; }
+    a { color: inherit; text-decoration-color: #bda2d6; text-underline-offset: 3px; }
+    a:hover { color: var(--primary); }
+    .architecture { margin-bottom: 20px; }
+    .flow { display: grid; grid-template-columns: 1fr 70px 1.5fr 70px 1.15fr 70px 1fr; align-items: stretch; }
+    .node { padding: 13px 10px; border: 1px solid var(--line); border-radius: 6px; background: #fafafa; text-align: center; }
+    .node strong { display: block; font-size: 14px; }
+    .node small { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; line-height: 1.35; }
+    .node.host { border-color: #d3b8eb; background: var(--tint); }
+    .client { display: block; margin-top: 8px; padding: 4px; border: 1px solid #dcc7ee; border-radius: 3px; color: var(--primary); font-size: 11px; }
+    .connection { display: flex; flex-direction: column; justify-content: center; text-align: center; color: var(--muted); font-size: 10px; }
+    .connection b { font-weight: 500; font-size: 24px; line-height: 1.25; }
+    .connection.mcp { color: var(--primary); font-weight: 700; }
+    .caption { margin-top: 8px; color: var(--muted); font-size: 12px; }
+    .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 20px; }
+    .panel { padding-top: 14px; border-top: 1px solid var(--line); break-inside: avoid; }
+    .steps { list-style: none; padding: 0; margin: 0; counter-reset: step; }
+    .steps li { position: relative; padding-left: 23px; margin-bottom: 6px; counter-increment: step; }
+    .steps li::before { content: counter(step); position: absolute; left: 0; top: 2px; display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; color: var(--primary); background: var(--tint); font: 10px Consolas, monospace; }
+    .note { margin-top: 10px; padding: 9px 11px; border: 1px dashed #d4d4d4; border-radius: 4px; font-size: 12px; }
+    .capabilities { margin-bottom: 20px; break-inside: avoid; }
+    .table-wrap { border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th { text-align: left; color: var(--muted); background: #fafafa; font-size: 10px; text-transform: uppercase; letter-spacing: .07em; font-weight: 600; }
+    th, td { padding: 10px 12px; vertical-align: top; }
+    td { border-top: 1px solid var(--line); }
+    td:first-child { width: 14%; font-weight: 650; color: var(--primary); }
+    td:nth-child(2) { width: 32%; }
+    td:nth-child(3) { width: 28%; }
+    td small { display: block; color: var(--muted); font-size: 11px; margin-top: 3px; }
+    .methods { white-space: nowrap; }
+    .compact { margin: 0; padding-left: 16px; }
+    .compact li { margin-bottom: 5px; }
+    .transports { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 8px; }
+    .transport { padding: 10px 12px; background: #fafafa; border: 1px solid var(--line); border-radius: 5px; }
+    .transport h3 { margin: 0 0 5px; font-size: 13px; }
+    .transport p { font-size: 12px; }
+    .tool-definition { margin: 14px 0 0; }
+    .tool-definition figcaption { margin-bottom: 6px; color: var(--muted); font-size: 11px; }
+    .tool-definition pre { margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 6px; background: #fafafa; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; line-height: 1.4; }
+    .tool-definition code { font-size: inherit; }
+    .json-key { color: var(--primary); }
+    .bottom-line { margin: 0; padding: 13px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 15px; letter-spacing: -.02em; }
+    .bottom-line span { color: var(--primary); font-weight: 650; }
+    footer { display: flex; justify-content: space-between; gap: 20px; margin-top: 14px; color: var(--muted); font-size: 10px; }
+    footer p { margin: 0; }
+    @page { size: A4 portrait; margin: 8mm; }
+    @media print {
+      :root { background: white; }
+      body { font-size: 9pt; line-height: 1.35; }
+      .toolbar { display: none; }
+      .sheet {
+        --print-scale: .84;
+        display: flex;
+        flex-direction: column;
+        min-height: calc(280mm / var(--print-scale));
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        zoom: var(--print-scale);
+      }
+      .sheet > * { flex-shrink: 0; }
+      .eyebrow { font-size: 7pt; }
+      h1 { margin-top: 10px; font-size: 31pt; }
+      .subtitle { font-size: 9pt; }
+      .principle { margin: 10px 0; padding: 9px 12px; }
+      .principle strong { font-size: 12pt; }
+      h2 { margin-bottom: 7px; font-size: 11pt; }
+      .num { font-size: 7pt; }
+      .architecture, .capabilities, .columns { margin-bottom: 10px; }
+      .sheet > :is(.architecture, .capabilities, .columns) { margin-bottom: auto; padding-bottom: 10px; }
+      .flow { grid-template-columns: 1fr 43px 1.5fr 43px 1.15fr 43px 1fr; }
+      .node { padding: 8px 6px; }
+      .node strong { font-size: 9pt; }
+      .node small, .client { font-size: 7pt; }
+      .client { margin-top: 5px; padding: 3px; }
+      .connection { font-size: 6.5pt; }
+      .connection b { font-size: 16pt; }
+      .caption, .note { font-size: 7.5pt; }
+      .caption { margin-top: 5px; }
+      .columns { gap: 17px; }
+      .panel { padding-top: 8px; }
+      .steps li { margin-bottom: 4px; padding-left: 19px; }
+      .steps li::before { top: 1px; width: 13px; height: 13px; font-size: 7pt; }
+      .note { margin-top: 7px; padding: 6px 8px; }
+      table { font-size: 8pt; }
+      th { font-size: 6.5pt; }
+      th, td { padding: 7px 8px; }
+      td small { font-size: 7pt; }
+      .transports { gap: 8px; }
+      .transport { padding: 7px 8px; }
+      .transport h3 { font-size: 8pt; }
+      .transport p { font-size: 7.5pt; }
+      .compact li { margin-bottom: 4px; }
+      .tool-definition { margin-top: 9px; }
+      .tool-definition figcaption { font-size: 7pt; }
+      .tool-definition pre { padding: 8px; font-size: 7pt; line-height: 1.3; }
+      .bottom-line { padding: 9px 0; font-size: 10pt; }
+      footer { margin-top: 9px; font-size: 6.5pt; }
+    }
+    @media screen and (max-width: 760px) {
+      .toolbar { margin-top: 12px; }
+      .sheet { padding: 26px 20px 20px; margin-bottom: 0; border-right: 0; border-left: 0; }
+      .eyebrow { font-size: 9px; letter-spacing: .08em; }
+      .columns { grid-template-columns: 1fr; gap: 18px; }
+      .flow { grid-template-columns: 1fr; gap: 0; }
+      .node { padding: 12px; }
+      .connection { flex-direction: row; align-items: center; gap: 8px; padding: 5px; }
+      .connection b { font-size: 0; }
+      .connection b::after { content: "↕"; font-size: 20px; }
+      .table-wrap { overflow-x: auto; }
+      table { min-width: 620px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span>Fiche mémo · Lecture hors ligne · Impression A4</span>
+    <button type="button" onclick="window.print()">Imprimer / PDF</button>
+  </div>
+  <main class="sheet">
+    <header>
+      <div class="eyebrow"><span>AI for Everyone · Guide pratique</span><span>L'essentiel à garder en tête</span></div>
+      <h1>Le serveur MCP</h1>
+      <p class="subtitle">De la conversation à l'action. Qui demande, qui décide, qui exécute ?</p>
+    </header>
+
+    <aside class="principle" aria-label="Principe fondamental">
+      <strong>Le modèle demande. Le code exécute.</strong>
+      <p>MCP, <span lang="en">Model Context Protocol</span>, est un protocole commun pour connecter une application IA à des outils et des données externes. Le modèle génère du texte ou une demande d'outil, appelée <em>tool call</em>. Du logiciel doit ensuite exécuter cette demande.</p>
+    </aside>
+
+    <section class="architecture" aria-labelledby="architecture-title">
+      <h2 id="architecture-title"><span class="num">01</span> Qui fait quoi ?</h2>
+      <div class="flow" aria-label="Le modèle échange avec le host via l'API du modèle. Le client du host échange avec le serveur via MCP. Le serveur appelle l'API du service.">
+        <div class="node"><strong>Modèle</strong><small>Génère du texte ou une demande d'outil</small></div>
+        <div class="connection"><span>API modèle</span><b aria-hidden="true">↔</b></div>
+        <div class="node host"><strong>Host · application IA</strong><small>Conversation, contexte, permissions et routage</small><span class="client">Client MCP intégré</span></div>
+        <div class="connection mcp"><span>MCP</span><b aria-hidden="true">↔</b></div>
+        <div class="node"><strong>Serveur MCP</strong><small>Propose des outils et des données, traite les demandes</small></div>
+        <div class="connection"><span>API service</span><b aria-hidden="true">↔</b></div>
+        <div class="node"><strong>Service externe</strong><small>Messagerie, fichiers, suivi de projets…</small></div>
+      </div>
+    </section>
+
+    <div class="columns">
+      <section class="panel" aria-labelledby="why-title">
+        <h2 id="why-title"><span class="num">02</span> Ce que MCP change vraiment</h2>
+        <p>Une application peut proposer un outil au modèle et appeler elle-même l'API GitLab, sans MCP. Pour une seule intégration, cela peut suffire. Mais chaque application doit alors écrire et maintenir ses propres appels à GitLab.</p>
+        <p><strong>Avec MCP, le code qui appelle GitLab est placé dans un serveur réutilisable.</strong> Plusieurs applications peuvent lui demander les mêmes opérations. Le serveur continue d'utiliser l'API GitLab pour les réaliser.</p>
+        <p>L'application utilise toujours l'API du modèle pour la conversation. MCP standardise une autre liaison, celle entre son client et le serveur qui donne accès aux services.</p>
+      </section>
+      <section class="panel" aria-labelledby="context-title">
+        <h2 id="context-title"><span class="num">03</span> Ce qui entre dans le contexte du modèle</h2>
+        <p>Le contexte est l'ensemble des informations fournies au modèle pour produire sa réponse. L'application peut y ajouter :</p>
+        <ul class="compact">
+          <li>Les <strong>définitions des outils</strong>, noms, descriptions et paramètres, adaptées au format de l'API du modèle. Pas leur code d'exécution.</li>
+          <li>Les <strong>messages du prompt choisi</strong>, remplis avec les arguments de l'utilisateur.</li>
+          <li>Le <strong>contenu des ressources sélectionnées</strong>, par exemple un brief produit récupéré par l'application.</li>
+          <li>Les <strong>résultats des outils</strong>, ajoutés après leur exécution pour permettre au modèle de poursuivre.</li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="capabilities" aria-labelledby="capabilities-title">
+      <h2 id="capabilities-title"><span class="num">04</span> Trois capacités, trois usages</h2>
+      <div class="table-wrap" role="region" aria-label="Comparaison des capacités MCP" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Capacité</th><th scope="col">Ce qu'on récupère</th><th scope="col">Qui pilote habituellement</th><th scope="col">Découvrir → utiliser</th></tr></thead>
+          <tbody>
+            <tr><td>Tool<small>Outil</small></td><td>Une opération appelable<small>Créer une issue, chercher, lire la météo</small></td><td>Le modèle demande, le host autorise et déclenche l'exécution par le serveur MCP.</td><td class="methods"><code>tools/list</code><br>→ <code>tools/call</code></td></tr>
+            <tr><td>Resource<small>Ressource</small></td><td>Du contenu identifié par une URI<small>Brief produit, document de référence</small></td><td>L'application sélectionne et ajoute le contenu au contexte.</td><td class="methods"><code>resources/list</code><br>→ <code>resources/read</code></td></tr>
+            <tr><td>Prompt<small>Modèle de message</small></td><td>Des messages réutilisables, paramétrables<small>Préparer une demande de revue de code</small></td><td>L'utilisateur choisit un modèle de message via le host.</td><td class="methods"><code>prompts/list</code><br>→ <code>prompts/get</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="columns">
+      <section class="panel" aria-labelledby="protocol-title">
+        <h2 id="protocol-title"><span class="num">05</span> Connexion et protocole</h2>
+        <div class="transports">
+          <div class="transport"><h3>stdio · processus local</h3><p>L'application lance le serveur sur la même machine et échange via ses entrées et sorties standard. Ce serveur peut aussi accéder au réseau.</p></div>
+          <div class="transport"><h3>Streamable HTTP · connexion web</h3><p>Le client contacte l'adresse HTTP du serveur, distant ou local. Une application en ligne peut ainsi utiliser un serveur hébergé ailleurs.</p></div>
+        </div>
+        <p><strong>Exemple : une revue de code GitLab.</strong></p>
+        <ol class="steps">
+          <li>L'utilisateur configure l'accès. Le client lance le serveur local ou contacte son adresse HTTP.</li>
+          <li>Avec MCP <code>2026-07-28</code>, le client peut appeler <code>server/discover</code> pour connaître versions et capacités du serveur. Cette découverte est optionnelle. Chaque requête porte la version et les capacités du client dans <code>_meta</code>, sans échange d'initialisation.</li>
+          <li>Via <code>prompts/list</code> et <code>tools/list</code>, il découvre le prompt <code>review_code</code>, l'outil <code>read_diff</code> et leurs paramètres.</li>
+          <li>L'utilisateur choisit le prompt, le projet et la demande de fusion. Le client envoie <code>prompts/get</code>. Le serveur renvoie les consignes, pas encore le code.</li>
+          <li>Le host transmet consignes et définition d'outil au modèle. Celui-ci demande <code>read_diff</code>. Après contrôle, le client envoie <code>tools/call</code>.</li>
+          <li>Le serveur récupère le code via l'API GitLab. Le host ajoute le résultat au contexte du modèle, qui rédige la revue.</li>
+        </ol>
+      </section>
+      <section class="panel" aria-labelledby="practice-title">
+        <h2 id="practice-title"><span class="num">06</span> Observer les deux côtés de l'application</h2>
+        <p><strong>Côté serveur MCP, avec Inspector.</strong> Lancer <code>npx @modelcontextprotocol/inspector</code> et connecter le serveur. Examiner les outils exposés, leurs descriptions et leurs schémas d'entrée. Appeler un outil de lecture pour voir les arguments envoyés et le résultat brut, sans passer par un modèle.</p>
+        <p><strong>Côté modèle, avec OpenCode.</strong> Utiliser le dépôt <a href="https://gitlab.master3.takima.io/esoubiran/inspect-opencode"><code>esoubiran/inspect-opencode</code></a> pour regarder les requêtes d'OpenCode. Cloner le dépôt et suivre ses instructions de démarrage. Observer les définitions d'outils transmises, la demande d'appel du modèle et le résultat réinjecté dans la conversation.</p>
+        <p>Pour comparer les deux, demander à l'agent de retrouver une issue GitLab, une fiche de tâche ou de bug, puis de la résumer. Suivre ses arguments jusqu'au serveur et le résultat jusqu'à la requête suivante au modèle.</p>
+        <figure class="tool-definition">
+          <figcaption>Définition renvoyée dans <code>tools/list</code></figcaption>
+          <pre><code class="language-json">{
+  <span class="json-key">"name"</span>: "read_diff",
+  <span class="json-key">"description"</span>: "Lire les modifications d'une demande de fusion GitLab.",
+  <span class="json-key">"inputSchema"</span>: {
+    <span class="json-key">"type"</span>: "object",
+    <span class="json-key">"properties"</span>: {
+      <span class="json-key">"project"</span>: { "type": "string" },
+      <span class="json-key">"merge_request"</span>: { "type": "integer" }
+    },
+    <span class="json-key">"required"</span>: ["project", "merge_request"]
+  }
+}</code></pre>
+        </figure>
+      </section>
+    </div>
+
+    <p class="bottom-line"><span>Avant de croire « c'est fait » :</span> quel outil a été demandé, quelle application l'a autorisé, quel serveur l'a exécuté et quel résultat est revenu ?</p>
+    <footer>
+      <p>Estéban Soubiran</p>
+      <p>AI for Everyone · Fiche mémo FR</p>
+    </footer>
+  </main>
+</body>
+</html>

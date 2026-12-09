@@ -27,6 +27,68 @@
     }
   },
   "recording": "https://youtu.be/wL8EbLLGaVo",
+  "gallery": [
+    {
+      "file": "gallery/01.webp",
+      "timestamp": 30,
+      "alt": {
+        "en": "Title slide 'Le futur du développeur : IA, compétences et obsolescence' with Estéban Soubiran presenting in the bottom-left corner at MiXiT 2026.",
+        "fr": "Diapositive de titre « Le futur du développeur : IA, compétences et obsolescence » avec Estéban Soubiran en vignette lors de MiXiT 2026."
+      },
+      "caption": {
+        "en": "Opening the talk on AI, skills, and developer evolution at MiXiT 2026.",
+        "fr": "Ouverture de la conférence sur l'IA, les compétences et l'évolution du métier à MiXiT 2026."
+      }
+    },
+    {
+      "file": "gallery/02.webp",
+      "timestamp": 216,
+      "alt": {
+        "en": "Estéban Soubiran speaking on stage with a microphone beside the MiXiT 2026 banner.",
+        "fr": "Estéban Soubiran sur scène, micro en main, à côté de la bannière MiXiT 2026."
+      },
+      "caption": {
+        "en": "Discussing how AI tooling reshapes day-to-day software engineering.",
+        "fr": "Discussion sur la façon dont l'IA transforme le quotidien de l'ingénierie logicielle."
+      }
+    },
+    {
+      "file": "gallery/03.webp",
+      "timestamp": 865,
+      "alt": {
+        "en": "Slide titled 'Les transformations du métier' illustrating how developers move between specification, feedback loops, and AI execution, with Estéban in the corner.",
+        "fr": "Diapositive « Les transformations du métier » illustrant l'articulation entre spécification, boucles de feedback et exécution par l'IA, avec Estéban en vignette."
+      },
+      "caption": {
+        "en": "Mapping how the engineering feedback loop shifts as execution is increasingly delegated.",
+        "fr": "Cartographie de la boucle de feedback d'ingénierie à mesure que l'exécution est déléguée."
+      }
+    },
+    {
+      "file": "gallery/04.webp",
+      "timestamp": 1700,
+      "alt": {
+        "en": "Estéban Soubiran gesturing on stage at MiXiT 2026 while contrasting two visions of AI adoption.",
+        "fr": "Estéban Soubiran sur scène à MiXiT 2026 illustrant l'opposition entre deux visions de l'adoption de l'IA."
+      },
+      "caption": {
+        "en": "Contrasting competing visions of what AI means for junior and senior developers.",
+        "fr": "Mise en regard de deux visions opposées sur l'impact de l'IA pour les développeurs."
+      }
+    },
+    {
+      "file": "gallery/05.webp",
+      "timestamp": 2071,
+      "alt": {
+        "en": "Slide titled 'L'évolution des compétences' stating that AI increases the value of judgment, which remains fed by experience and technical depth, alongside Estéban.",
+        "fr": "Diapositive « L'évolution des compétences » expliquant que l'IA augmente la valeur du jugement, toujours nourri par l'expérience et la technique, avec Estéban en vignette."
+      },
+      "caption": {
+        "en": "Why judgment, technical fundamentals, and critical thinking matter more than ever.",
+        "fr": "Pourquoi le jugement, les fondamentaux techniques et l'esprit critique comptent plus que jamais."
+      }
+    }
+  ],
   "private": true,
   "scripts": {
     "dev": "slidev",

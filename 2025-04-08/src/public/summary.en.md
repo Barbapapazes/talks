@@ -1,3 +1,1 @@
-Nuxt combines Vue.js and Nitro with built-in conventions for creating configurable and extensible full-stack applications. This talk starts with the structure of a Nuxt project, then looks at the needs of a web application and how Cloudflare's network and developer services address them.
-
-NuxtHub connects these services to Nuxt through a module, a CLI, and a dashboard. The examples cover storage, databases, queues, deployment, logs, and data management.
+Nuxt gives you Vue.js and Nitro with clear conventions, yet scaling a real app still requires databases, queues, storage, and reliable deployments. Discover how NuxtHub connects those Cloudflare services straight to your Nuxt project with a module, a CLI, and a dashboard. You will see concrete examples of storage, databases, queues, deployment workflows, logs, and live data management without managing raw infrastructure.

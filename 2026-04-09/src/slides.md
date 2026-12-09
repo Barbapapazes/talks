@@ -1,4 +1,5 @@
 ---
+lang: fr
 htmlAttrs:
   lang: fr
   dir: ltr
@@ -12,14 +13,15 @@ codeCopy: false
 transition: fade-out
 theme: slidev-theme-personal
 addons:
+  - "@soubiran/slidev-addon-vite"
   - slidev-addon-inalia
 title: "Au cœur d'une pipeline : démystifions Vite et ses plugins"
-titleTemplate: '%s - Estéban Soubiran'
+info: "Explorez la pipeline de Vite, où chaque requête traverse résolution, chargement et transformation, pour comprendre et créer des plugins, des modules virtuels et des intégrations sur mesure."
+titleTemplate: "%s · L'Atelier - Estéban Soubiran"
 author: Estéban Soubiran
 keywords: vite,bundlers,esm,plugin-development,module-transforms,virtual-modules
 event: L'Atelier
 date: 09 avril 2026
-chooseYourOwnAdventure: true
 ready: true
 timing: 0.2
 ---
@@ -56,7 +58,7 @@ ready: true
 timing: 0.8
 layout: center-card
 img:
-  default: ./vite-background.png
+  default: ./assets/vite-background.png
 transition: slide-up
 ---
 
@@ -154,7 +156,7 @@ name: Le fonctionnement de Vite
 group: Vite Core
 ready: true
 timing: 0.9
-layout: ai
+layout: full
 ---
 
 <ViteExplainedWithAI
@@ -180,7 +182,7 @@ ready: true
 timing: 0.8
 layout: center-card
 img:
-  default: ./vite-background.png
+  default: ./assets/vite-background.png
 clicks: 5
 ---
 
@@ -246,7 +248,7 @@ ready: true
 timing: 2
 layout: image
 img:
-  default: ./vite-background.png
+  default: ./assets/vite-background.png
 chooseNextSlide: true
 ---
 
@@ -316,8 +318,6 @@ img:
     https://images.unsplash.com/photo-1751780607021-5c9c036f8ad4?q=80&w=3432&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
   default: >-
     https://images.unsplash.com/photo-1579792685643-a4bb28186899?q=80&w=2340&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
-  futuristic: >-
-    https://images.unsplash.com/photo-1637166185518-058f5896a2e9?q=80&w=3520&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
 transition: slide-up
 ---
 
@@ -352,13 +352,11 @@ img:
     https://images.unsplash.com/photo-1751780607021-5c9c036f8ad4?q=80&w=3432&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
   default: >-
     https://images.unsplash.com/photo-1579792685643-a4bb28186899?q=80&w=2340&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
-  futuristic: >-
-    https://images.unsplash.com/photo-1637166185518-058f5896a2e9?q=80&w=3520&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
 ---
 
 <BackgroundImage />
 
-<CssImportedIntoTypeScript class="absolute top-20 left-40 -right-px -bottom-px" />
+<CssImportedIntoATypeScriptFile class="absolute top-20 left-40 -right-px -bottom-px" />
 
 <!--
 Pour en avoir le cœur net, je vous propose qu'on aille dans [click] l'inspecteur de notre navigateur. On va y observer les requêtes et les réponses.
@@ -381,8 +379,6 @@ img:
     https://images.unsplash.com/photo-1588421357574-87938a86fa28?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
   default: >-
     https://images.unsplash.com/photo-1565638469233-8347def1fa4b?q=80&w=3540&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
-  futuristic: >-
-    https://images.unsplash.com/photo-1511447333015-45b65e60f6d5?q=80&w=2755&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
 transition: slide-up
 ---
 
@@ -415,14 +411,12 @@ img:
     https://images.unsplash.com/photo-1588421357574-87938a86fa28?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
   default: >-
     https://images.unsplash.com/photo-1565638469233-8347def1fa4b?q=80&w=3540&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
-  futuristic: >-
-    https://images.unsplash.com/photo-1511447333015-45b65e60f6d5?q=80&w=2755&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
 transition: slide-up
 ---
 
 <BackgroundImage />
 
-<AnImageLoadedIntoTypeScript class="absolute top-20 left-40 -right-px -bottom-px" />
+<AnImageLoadedInATypeScriptFile class="absolute top-20 left-40 -right-px -bottom-px" />
 
 <!--
 Pour en avoir le cœur net, je vous propose qu'on aille dans [click] l'inspecteur de notre navigateur pour y observer les requêtes et les réponses.
@@ -447,11 +441,9 @@ img:
     https://images.unsplash.com/photo-1588421357574-87938a86fa28?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
   default: >-
     https://images.unsplash.com/photo-1565638469233-8347def1fa4b?q=80&w=3540&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
-  futuristic: >-
-    https://images.unsplash.com/photo-1511447333015-45b65e60f6d5?q=80&w=2755&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
 ---
 
-<AnImageLoadedIntoTypeScriptBuildTree />
+<AnImageLoadedInATypeScriptFileBuildTree />
 
 <!--
 Au build, Vite va inliner les images de moins de 4ko pour réduire le nombre de requêtes et ajouter un hash dans le nom des autres pour facilement invalider les caches.
@@ -468,8 +460,6 @@ img:
     https://images.unsplash.com/photo-1561016444-14f747499547?q=80&w=3431&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
   default: >-
     https://images.unsplash.com/photo-1667502102967-b952788b714e?q=80&w=2340&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
-  futuristic: >-
-    https://images.unsplash.com/photo-1633182203832-76ede0337ca2?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
 transition: slide-up
 ---
 
@@ -518,13 +508,11 @@ img:
     https://images.unsplash.com/photo-1561016444-14f747499547?q=80&w=3431&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
   default: >-
     https://images.unsplash.com/photo-1667502102967-b952788b714e?q=80&w=2340&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
-  futuristic: >-
-    https://images.unsplash.com/photo-1633182203832-76ede0337ca2?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
 ---
 
 <BackgroundImage />
 
-<JSXLoadedNaturallyIntoTypeScript class="absolute top-20 left-40 -right-px -bottom-px" />
+<JSXLoadedNaturally class="absolute top-20 left-40 -right-px -bottom-px" />
 
 <!--
 Pour en avoir le cœur net, je vous propose qu'on aille dans [click] l'inspecteur de notre navigateur pour y observer les requêtes et les réponses.
@@ -547,8 +535,9 @@ inalia:
   emoji: false
 ---
 
+<h1 v-click class="mx-auto mb-8 w-full max-w-5xl px-6 text-3xl font-semibold tracking-tight text-balance text-white">Vite en 3 points</h1>
+
 <RecapList
-  title="Vite en 3 points"
   :items="[
     {
       title: 'Un serveur web pour le développement',
@@ -591,8 +580,6 @@ img:
     https://images.unsplash.com/photo-1617957718614-8c23f060c2d0?q=80&w=3432&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
   default: >-
     https://images.unsplash.com/photo-1552084089-2abe7dc04d7a?q=80&w=2340&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
-  futuristic: >-
-    https://images.unsplash.com/photo-1476445704028-a36e0c798192?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
 transition: slide-up
 ---
 
@@ -659,8 +646,6 @@ img:
     https://images.unsplash.com/photo-1617957718614-8c23f060c2d0?q=80&w=3432&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
   default: >-
     https://images.unsplash.com/photo-1552084089-2abe7dc04d7a?q=80&w=2340&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
-  futuristic: >-
-    https://images.unsplash.com/photo-1476445704028-a36e0c798192?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
 transition: slide-up
 ---
 
@@ -700,8 +685,6 @@ img:
     https://images.unsplash.com/photo-1617957718614-8c23f060c2d0?q=80&w=3432&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
   default: >-
     https://images.unsplash.com/photo-1552084089-2abe7dc04d7a?q=80&w=2340&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
-  futuristic: >-
-    https://images.unsplash.com/photo-1476445704028-a36e0c798192?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
 transition: slide-up
 ---
 
@@ -768,8 +751,6 @@ img:
     https://images.unsplash.com/photo-1617957718614-8c23f060c2d0?q=80&w=3432&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
   default: >-
     https://images.unsplash.com/photo-1552084089-2abe7dc04d7a?q=80&w=2340&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
-  futuristic: >-
-    https://images.unsplash.com/photo-1476445704028-a36e0c798192?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
 transition: slide-up
 ---
 
@@ -871,8 +852,6 @@ img:
     https://images.unsplash.com/photo-1617957718614-8c23f060c2d0?q=80&w=3432&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
   default: >-
     https://images.unsplash.com/photo-1552084089-2abe7dc04d7a?q=80&w=2340&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
-  futuristic: >-
-    https://images.unsplash.com/photo-1476445704028-a36e0c798192?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
 ---
 
 ````md magic-move
@@ -988,8 +967,6 @@ img:
     https://images.unsplash.com/flagged/photo-1593005510329-8a4035a7238f?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
   default: >-
     https://images.unsplash.com/photo-1773981921708-3517523b3a7e?q=80&w=3264&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
-  futuristic: >-
-    https://images.unsplash.com/photo-1608249889684-e91ddbdd47cf?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
 ---
 
 ````md magic-move
@@ -1112,8 +1089,6 @@ img:
     https://images.unsplash.com/flagged/photo-1593005510329-8a4035a7238f?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
   default: >-
     https://images.unsplash.com/photo-1773981921708-3517523b3a7e?q=80&w=3264&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
-  futuristic: >-
-    https://images.unsplash.com/photo-1608249889684-e91ddbdd47cf?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
 ---
 
 ````md magic-move
@@ -1171,8 +1146,6 @@ img:
     https://images.unsplash.com/photo-1557682250-33bd709cbe85?q=80&w=2329&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
   default: >-
     https://images.unsplash.com/photo-1557264337-e8a93017fe92?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
-  futuristic: >-
-    https://images.unsplash.com/photo-1634834300387-8015d9fb7550?q=80&w=3432&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
 ---
 
 <BackgroundImage />
@@ -1205,8 +1178,9 @@ inalia:
   emoji: false
 ---
 
+<h1 v-click class="mx-auto mb-8 w-full max-w-5xl px-6 text-3xl font-semibold tracking-tight text-balance text-white">Le plugin Vite en 3 points</h1>
+
 <RecapList
-  title="Le plugin Vite en 3 points"
   :items="[
     {
       title: 'Un plugin Vite, c\'est une fonction qui retourne un objet',
@@ -1295,8 +1269,6 @@ img:
     https://images.unsplash.com/photo-1617957718587-60a442884bee?q=80&w=3432&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
   default: >-
     https://images.unsplash.com/photo-1767482061466-0b4cd8958c86?q=80&w=3264&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
-  futuristic: >-
-    https://images.unsplash.com/photo-1602917495378-afbaf25dc4fa?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
 transition: slide-up
 ---
 
@@ -1370,8 +1342,6 @@ img:
     https://images.unsplash.com/photo-1617957718587-60a442884bee?q=80&w=3432&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
   default: >-
     https://images.unsplash.com/photo-1767482061466-0b4cd8958c86?q=80&w=3264&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
-  futuristic: >-
-    https://images.unsplash.com/photo-1602917495378-afbaf25dc4fa?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
 transition: slide-up
 ---
 
@@ -1478,10 +1448,9 @@ ready: true
 timing: 0.4
 layout: bottom-center-card
 img:
-  brutalism: null
+  brutalism: false
   default: >-
     https://images.unsplash.com/photo-1654119862536-9f1dde8ea53f?q=80&w=2340&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
-  futuristic: null
 transition: slide-up
 ---
 
@@ -1516,10 +1485,9 @@ choices:
   - Les autres capacités des plugins
 layout: bottom-center-card
 img:
-  brutalism: null
+  brutalism: false
   default: >-
     https://images.unsplash.com/photo-1654119862536-9f1dde8ea53f?q=80&w=2340&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
-  futuristic: null
 ---
 
 ````md magic-move
@@ -1582,10 +1550,9 @@ ready: true
 timing: 0.9
 layout: center-card
 img:
-  brutalism: null
+  brutalism: false
   default: >-
     https://images.unsplash.com/photo-1750017675871-76518031b2e1?q=80&w=1632&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
-  futuristic: null
 transition: slide-up
 ---
 
@@ -1630,10 +1597,9 @@ choices:
   - Les autres capacités des plugins
 layout: center-card
 img:
-  brutalism: null
+  brutalism: false
   default: >-
     https://images.unsplash.com/photo-1750017675871-76518031b2e1?q=80&w=1632&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
-  futuristic: null
 ---
 
 ````md magic-move
@@ -1706,10 +1672,9 @@ ready: true
 timing: 0.5
 layout: center-card
 img:
-  brutalism: null
+  brutalism: false
   default: >-
     https://images.unsplash.com/photo-1643391144986-22915262cb85?q=80&w=2340&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
-  futuristic: null
 transition: slide-up
 ---
 
@@ -1744,10 +1709,9 @@ choices:
   - Les autres capacités des plugins
 layout: center-card
 img:
-  brutalism: null
+  brutalism: false
   default: >-
     https://images.unsplash.com/photo-1643391144986-22915262cb85?q=80&w=2340&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
-  futuristic: null
 ---
 
 ````md magic-move
@@ -1821,10 +1785,9 @@ ready: true
 timing: 0.6
 layout: center-card
 img:
-  brutalism: null
+  brutalism: false
   default: >-
     https://images.unsplash.com/photo-1663725143572-158403ee3c06?q=80&w=2340&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
-  futuristic: null
 transition: slide-up
 ---
 
@@ -1854,10 +1817,9 @@ choices:
   - Les autres capacités des plugins
 layout: center-card
 img:
-  brutalism: null
+  brutalism: false
   default: >-
     https://images.unsplash.com/photo-1663725143572-158403ee3c06?q=80&w=2340&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
-  futuristic: null
 ---
 
 ````md magic-move
@@ -1956,7 +1918,7 @@ ready: true
 timing: 0.7
 layout: image
 img:
-  default: ./vite-background.png
+  default: ./assets/vite-background.png
 chooseNextSlide: true
 ---
 
@@ -2018,10 +1980,9 @@ group: Advanced Capabilities
 ready: true
 timing: 0.5
 img:
-  brutalism: null
+  brutalism: false
   default: >-
     https://images.unsplash.com/photo-1559762691-617a33825bc6?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
-  futuristic: null
 transition: slide-up
 ---
 
@@ -2098,10 +2059,9 @@ choices:
   - Récap des récap
 layout: center-card
 img:
-  brutalism: null
+  brutalism: false
   default: >-
     https://images.unsplash.com/photo-1721052921257-f1ec18f80e0f?q=80&w=3264&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
-  futuristic: null
 ---
 
 ````md magic-move
@@ -2170,10 +2130,9 @@ ready: true
 timing: 1
 layout: bottom-center-card
 img:
-  brutalism: null
+  brutalism: false
   default: >-
     https://images.unsplash.com/photo-1714548213572-7943d5fd3528?q=80&w=3264&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
-  futuristic: null
 transition: slide-up
 ---
 
@@ -2233,10 +2192,9 @@ choices:
   - Récap des récap
 layout: bottom-center-card
 img:
-  brutalism: null
+  brutalism: false
   default: >-
     https://images.unsplash.com/photo-1714548213572-7943d5fd3528?q=80&w=3264&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
-  futuristic: null
 ---
 
 ````md magic-move
@@ -2305,10 +2263,9 @@ choices:
   - Récap des récap
 layout: bottom-center-card
 img:
-  brutalism: null
+  brutalism: false
   default: >-
     https://images.unsplash.com/photo-1662237693451-b484fb67c8dc?q=80&w=3264&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
-  futuristic: null
 ---
 
 ````md magic-move
@@ -2382,10 +2339,9 @@ ready: true
 timing: 0.4
 layout: center-card
 img:
-  brutalism: null
+  brutalism: false
   default: >-
     https://images.unsplash.com/photo-1760224254103-3dcc15e4ad9d?q=80&w=3264&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
-  futuristic: null
 transition: slide-up
 ---
 
@@ -2418,10 +2374,9 @@ choices:
   - Récap des récap
 layout: center-card
 img:
-  brutalism: null
+  brutalism: false
   default: >-
     https://images.unsplash.com/photo-1760224254103-3dcc15e4ad9d?q=80&w=3264&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
-  futuristic: null
 ---
 
 ````md magic-move
@@ -2539,10 +2494,9 @@ choices:
   - Récap des récap
 layout: bottom-center-card
 img:
-  brutalism: null
+  brutalism: false
   default: >-
     https://images.unsplash.com/photo-1698044047367-17eb43a7fd34?q=80&w=3264&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
-  futuristic: null
 ---
 
 ````md magic-move
@@ -2595,8 +2549,9 @@ inalia:
   emoji: false
 ---
 
+<h1 v-click class="mx-auto mb-8 w-full max-w-5xl px-6 text-3xl font-semibold tracking-tight text-balance text-white">Ce qu'il faut garder en tête</h1>
+
 <RecapList
-  title="Ce qu'il faut garder en tête"
   :items="[
     {
       title: 'Une pipeline entre vos fichiers et le navigateur',
@@ -2634,10 +2589,9 @@ ready: true
 timing: 1.5
 layout: bottom-left-card
 img:
-  brutalism: null
+  brutalism: false
   default: >-
     https://images.unsplash.com/photo-1553356126-71d9da2295e2?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
-  futuristic: null
 ---
 
 ````md magic-move
@@ -2785,7 +2739,7 @@ Finalement, en 45 minutes, on a découvert le nécessaire pour réaliser notre p
 name: Outro
 ready: true
 timing: 0.3
-layout: outro2
+layout: outro
 ---
 
 <!--

@@ -1,5 +1,7 @@
 import type { PluginOption } from 'vite'
-import type { Article } from '../types/article'
+import { readFile } from 'node:fs/promises'
+import process from 'node:process'
+import { fetchLatestArticles } from '../utils/latest-articles.ts'
 
 export default function latestArticles() {
   const virtualModuleId = 'virtual:latest-articles'
@@ -15,18 +17,17 @@ export default function latestArticles() {
     async load(id) {
       if (id === resolvedVirtualModuleId) {
         try {
-          const articles = await fetch('https://soubiran.dev/meta.json').then(res => res.json() as Promise<Article[]>)
-
-          // TODO: add types, lang, and description to meta.json
-
-          const latestArticles = articles
-            .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-            .filter(article => !article.uri.startsWith('/fr/'))
-            .slice(0, 4)
-
-          return `export default ${JSON.stringify(latestArticles)}`
+          const snapshot = process.env.TALKS_ARTICLES_SNAPSHOT
+          if (snapshot) {
+            // Fail rather than cache output that differs from the orchestrator's hash.
+            return `export default ${JSON.stringify(JSON.parse(await readFile(snapshot, 'utf8')))}`
+          }
+          return `export default ${JSON.stringify(await fetchLatestArticles())}`
         }
         catch (error) {
+          if (process.env.TALKS_ARTICLES_SNAPSHOT) {
+            throw error
+          }
           console.warn('Failed to fetch latest articles:', error)
           // Return empty array on failure
           return 'export default []'

@@ -1,3 +1,1 @@
-Comment une interface sait-elle quoi recalculer lorsqu'un état change ? Cette présentation répond à la question avec l'équation `ui = fn(state)`, une comparaison avec Excel et une petite implémentation basée sur `alien-signals`.
-
-Elle détaille les graphes de dépendances et les listes doublement chaînées, puis aborde les abonnés, les computed, les effects et les propagations push et pull. Elle présente enfin plusieurs difficultés de la réactivité et montre le lien avec Vue.
+Comment une interface sait-elle quoi recalculer dès qu'un état évolue ? À l'aide de `ui = fn(state)`, d'un exemple Excel et d'une petite implémentation basée sur `alien-signals`, découvrez les graphes de dépendances et les listes doublement chaînées. Vous passerez en revue les abonnés, les `computed`, les `effect`, les propagations push et pull, ainsi que les principaux pièges de la réactivité, avant de faire le lien avec Vue.

@@ -108,6 +108,18 @@ describe('confetti', () => {
     expect(mockConfetti).toHaveBeenCalledTimes(2)
   })
 
+  it.each(['2', 0, -1, Number.NaN, undefined])('does not coerce an invalid click threshold (%s)', async (threshold) => {
+    mockSlideContext.value!.$frontmatter.confettiClicks = threshold
+    mockSlideContext.value!.$clicks = 2
+    mockIsSlideActive.ref!.value = true
+    const wrapper = mount(Confetti)
+    await nextTick()
+    await flushMicrotasks()
+
+    expect(mockConfetti).not.toHaveBeenCalled()
+    wrapper.unmount()
+  })
+
   it('uses the current theme confetti palette', async () => {
     useTheme().setCurrentTheme('flowers')
 

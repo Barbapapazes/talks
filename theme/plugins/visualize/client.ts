@@ -1,12 +1,14 @@
 import type { TalkGraph } from './graph'
 import mermaid from 'mermaid'
-import { formatTotalTiming, graphToMermaid } from './graph'
+import { formatTotalTiming, graphToMermaid, visualizationBaseUrl } from './graph'
 import './style.css'
 
 function element<T extends HTMLElement>(id: string) {
   return document.getElementById(id) as T
 }
 
+// Cloudflare serves HTML without a trailing slash; dev uses one.
+const baseUrl = visualizationBaseUrl(window.location)
 const viewport = element('viewport')
 const canvas = element('canvas')
 const diagnostics = element('diagnostics')
@@ -74,7 +76,7 @@ async function refresh() {
   }
   loading = true
   try {
-    const response = await fetch(new URL('graph.json', window.location.href), { cache: 'no-store' })
+    const response = await fetch(new URL('graph.json', baseUrl), { cache: 'no-store' })
     const data = await response.json()
     if (!response.ok)
       throw new Error(data.error || `Graph request failed: ${response.status}`)
@@ -96,7 +98,7 @@ async function refresh() {
     rendered.setAttribute('width', String(width))
     rendered.setAttribute('height', String(height))
     rendered.style.maxWidth = 'none'
-    const presentation = new URL('../', window.location.href)
+    const presentation = new URL('../', baseUrl)
     for (const node of graph.nodes) {
       const group = rendered.querySelector<SVGGElement>(`.node[id*="flowchart-${node.id}-"]`)
       if (!group)
@@ -129,6 +131,35 @@ async function refresh() {
       void refresh()
     }
   }
+}
+
+const updateTiming = element<HTMLButtonElement>('update-timing')
+const timingStatus = element('timing-status')
+if (import.meta.hot) {
+  updateTiming.hidden = false
+  updateTiming.addEventListener('click', async () => {
+    updateTiming.disabled = true
+    updateTiming.textContent = 'Updating…'
+    timingStatus.hidden = false
+    timingStatus.textContent = 'Updating slide timings…'
+    try {
+      const response = await fetch(new URL('update-timing', baseUrl), { method: 'POST' })
+      const result = await response.json()
+      if (!response.ok)
+        throw new Error(result.error || `Timing update failed: ${response.status}`)
+      timingStatus.textContent = `Updated ${result.updatedCount} slides at ${result.wpm} words/min. Imported files unchanged.`
+      await refresh()
+    }
+    catch (error) {
+      timingStatus.textContent = `Could not update timings: ${error instanceof Error
+        ? error.message
+        : String(error)}`
+    }
+    finally {
+      updateTiming.disabled = false
+      updateTiming.textContent = 'Update timings'
+    }
+  })
 }
 
 element('fit').addEventListener('click', fit)

@@ -1,4 +1,5 @@
 ---
+lang: en
 ready: true
 htmlAttrs:
   lang: en
@@ -10,8 +11,9 @@ fonts:
 codeCopy: false
 transition: fade-out
 theme: slidev-theme-personal
-title: A Component Library, Some Markdown, and a Deadline
-titleTemplate: '%s - Estéban Soubiran'
+title: "A Component Library, Some Markdown, and a Deadline"
+info: "Explore how Nuxt UI, Nuxt Content, and Comark can support a small prototype, then share practical ways to keep a hackathon team focused and get to a demo."
+titleTemplate: "%s · PragVue - Estéban Soubiran"
 author: Estéban Soubiran
 keywords: nuxt-ui,nuxt-content,comark,hackathons,prototyping,teamwork
 event: PragVue
@@ -24,7 +26,7 @@ date: September 29, 2026
 name: Nuxt UI
 ready: true
 layout: bottom-left-card
-img: ./prague-2.jpeg
+img: ./assets/prague-2.jpeg
 ---
 
 <div class="flex flex-row items-center gap-2 text-4xl font-bold">
@@ -44,7 +46,7 @@ name: UI props - Powerful and flexible
 ready: true
 layout: center-card
 transition: slide-up
-img: ./prague-4.jpeg
+img: ./assets/prague-4.jpeg
 imgClass: object-bottom
 ---
 
@@ -87,7 +89,7 @@ imgClass: object-bottom
 name: Slots for everything - Fully customizable
 ready: true
 layout: center-card
-img: ./prague-6.jpeg
+img: ./assets/prague-6.jpeg
 imgClass: object-bottom
 ---
 
@@ -112,7 +114,7 @@ name: My go-to UI library
 ready: true
 layout: center-card
 clicks: 4
-img: ./prague-12.jpeg
+img: ./assets/prague-12.jpeg
 ---
 
 <ProgressiveList :items="[
@@ -125,7 +127,7 @@ img: ./prague-12.jpeg
 name: Nuxt Content
 ready: true
 layout: bottom-right-card
-img: ./prague-7.jpeg
+img: ./assets/prague-7.jpeg
 ---
 
 <div class="flex flex-row items-center gap-2 text-4xl font-bold">
@@ -135,7 +137,7 @@ img: ./prague-7.jpeg
 ---
 name: AI-generated UI
 ready: true
-layout: ai
+layout: full
 ---
 
 <WeatherWithComark />
@@ -144,7 +146,7 @@ layout: ai
 name: Comark
 ready: true
 layout: bottom-left-card
-img: ./prague-1.jpeg
+img: ./assets/prague-1.jpeg
 ---
 
 <div class="flex flex-row items-center gap-2 text-4xl font-bold">
@@ -155,7 +157,7 @@ img: ./prague-1.jpeg
 name: Comark Syntax
 ready: true
 layout: center-card
-img: ./prague-3.jpeg
+img: ./assets/prague-3.jpeg
 ---
 
 ```mdc
@@ -176,7 +178,7 @@ Try the :button[Live demo]{color="primary"}!
 name: Comark Usage
 ready: true
 layout: center-card
-img: ./prague-6.jpeg
+img: ./assets/prague-6.jpeg
 ---
 
 ```vue
@@ -202,8 +204,9 @@ ready: true
 layout: recap
 ---
 
+<h1 v-click class="mx-auto mb-8 w-full max-w-5xl px-6 text-3xl font-semibold tracking-tight text-balance text-white">What to remember</h1>
+
 <RecapList
-  title="What to remember"
   :items="[
     {
       title: 'Rely on a component library',
@@ -225,15 +228,15 @@ name: Hackathon tips
 ready: true
 layout: center-card
 clicks: 5
-img: ./prague-13.jpeg
+img: ./assets/prague-13.jpeg
 imgClass: object-bottom
 ---
 
 <ProgressiveList :items="[
-  'Raise the bar to explore new horizons',
-  'Prepare the field for AI',
-  'Vibe code as much as you can',
-  'Expect things to break',
+  { label: 'Raise the bar to explore new horizons' },
+  { label: 'Prepare the field for AI' },
+  { label: 'Vibe code as much as you can' },
+  { label: 'Expect things to break' },
 ]" />
 
 <!--
@@ -273,6 +276,6 @@ Unique opportunity to build, to try, to fail, and, more importantly, to learn
 ---
 name: Outro
 ready: true
-layout: outro2
+layout: outro
 feedback: false
 ---

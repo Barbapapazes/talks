@@ -1,4 +1,5 @@
 ---
+lang: fr
 htmlAttrs:
   lang: fr
   dir: ltr
@@ -13,19 +14,22 @@ glowSeed: 213
 transition: fade-out
 addons:
   - slidev-addon-inalia
-title: Fluidifier l'expérience utilisateur
-titleTemplate: '%s - Estéban Soubiran'
+title: "Fluidifier l'expérience utilisateur"
+info: "Concevez des retours d'interface fluides et fiables en choisissant entre loaders, optimistic UI et skeleton fallbacks, avec une mise en pratique dans Vue et Pinia Colada."
+titleTemplate: "%s · TakiMeet - Estéban Soubiran"
 author: Estéban Soubiran
 keywords: user-experience,optimistic-ui,loading-states,skeleton-screens,pinia-colada,vue
 ---
 
-<h1 class="text-center font-serif">
-  Fluidifier<br>l'expérience utilisateur
-</h1>
+<div class="absolute inset-0 flex flex-col items-center justify-center px-14 text-center">
+  <h1 class="font-serif">
+    Fluidifier<br>l'expérience utilisateur
+  </h1>
 
-<p class="text-center">
-  Par Estéban Soubiran
-</p>
+  <p>
+    Par Estéban Soubiran
+  </p>
+</div>
 
 <div class="absolute right-6 bottom-6 flex flex-col gap-4 items-end">
   <span class="text-sm op-40">TakiMeet</span>

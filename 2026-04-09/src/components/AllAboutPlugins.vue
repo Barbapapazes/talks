@@ -88,10 +88,4 @@ html[data-theme='brutalism'] {
     --at-apply: gap-8;
   }
 }
-
-html[data-theme='futuristic'] {
-  .grid {
-    --at-apply: gap-8;
-  }
-}
 </style>

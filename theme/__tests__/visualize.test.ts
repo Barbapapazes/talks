@@ -1,18 +1,25 @@
 // @vitest-environment node
 import type { ResolvedSlidevOptions } from '@slidev/types'
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { build, createServer } from 'vite'
 import { describe, expect, it } from 'vitest'
 import visualize from '../plugins/visualize'
-import { buildGraph, formatTotalTiming, graphToMermaid } from '../plugins/visualize/graph'
+import { buildGraph, formatTotalTiming, graphToMermaid, visualizationBaseUrl } from '../plugins/visualize/graph'
 
 function slide(title: string, frontmatter: Record<string, unknown> = {}) {
   return { title, frontmatter }
 }
 
 describe('talk graph', () => {
+  it.each(['/deck/_visualize', '/deck/_visualize/', '/deck/_visualize?theme=dark'])('resolves graph assets and slide links from %s', (path) => {
+    const base = visualizationBaseUrl(new URL(path, 'https://example.com'))
+    expect(new URL('graph.json', base).href).toBe('https://example.com/deck/_visualize/graph.json')
+    expect(new URL('update-timing', base).href).toBe('https://example.com/deck/_visualize/update-timing')
+    expect(new URL('../', base).href).toBe('https://example.com/deck/')
+  })
+
   it('uses unique IDs for repeated titles and connects linear slides', () => {
     const graph = buildGraph([
       slide('Same'),
@@ -102,7 +109,8 @@ describe('talk graph', () => {
 })
 
 async function fixture(run: (root: string, options: ResolvedSlidevOptions) => Promise<void>) {
-  const root = await mkdtemp(join(tmpdir(), 'talk-visualize-'))
+  // Vite resolves entry symlinks, so its root must use the same canonical path.
+  const root = await realpath(await mkdtemp(join(tmpdir(), 'talk-visualize-')))
   await writeFile(join(root, 'slides.md'), '---\ntitle: Test talk\n---\n# First\n\n---\nsrc: ./imported.md\n---\n')
   await writeFile(join(root, 'imported.md'), '# Imported\n\n---\nchoices: []\n---\n# End\n')
   const options = {
@@ -159,6 +167,58 @@ it('serves on demand under a base path and invalidates imported slides', async (
       const fixed = await fetch(`${url}graph.json`).then(response => response.json())
       expect(fixed.diagnostics).toEqual([])
       expect(fixed.nodes[1].title).toBe('Fixed')
+    }
+    finally {
+      await server.close()
+    }
+  })
+}, 30000)
+
+it('updates only the current entry through a same-origin POST and refreshes the graph', async () => {
+  await fixture(async (root, options) => {
+    await writeFile(options.entry, '---\ntitle: Test\ntiming: 9\n---\n# First\n\n<!--\none two three four five six seven eight nine ten\n-->\n\n---\nsrc: ./imported.md\n---\n')
+    const imported = await readFile(join(root, 'imported.md'), 'utf8')
+    const server = await createServer({
+      configFile: false,
+      root,
+      base: '/talk/',
+      plugins: [
+        visualize(options),
+      ],
+      server: { port: 0 },
+    })
+    try {
+      await server.listen()
+      const address = server.httpServer!.address() as { port: number }
+      const origin = `http://localhost:${address.port}`
+      const url = `${origin}/talk/_visualize/`
+      const graph = () => fetch(`${url}graph.json`).then(response => response.json())
+      expect((await graph()).nodes[0].timing).toBe(9)
+      expect((await fetch(`${url}update-timing`)).status).toBe(405)
+      expect((await fetch(`${url}update-timing`, {
+        method: 'POST',
+        headers: { Origin: 'https://other.example' },
+      })).status).toBe(403)
+      expect((await fetch(`${url}update-timing`, { method: 'POST' })).status).toBe(403)
+      expect(await readFile(options.entry, 'utf8')).toContain('timing: 9')
+      const response = await fetch(`${url}update-timing`, {
+        method: 'POST',
+        headers: { Origin: origin },
+      })
+      expect(response.status).toBe(200)
+      expect(await response.json()).toMatchObject({ updatedCount: 2, totalWords: 10, wpm: 100 })
+      expect((await graph()).nodes[0].timing).toBe(0.1)
+      expect(await readFile(join(root, 'imported.md'), 'utf8')).toBe(imported)
+      await rm(options.entry)
+      expect((await fetch(`${url}update-timing`, {
+        method: 'POST',
+        headers: { Origin: origin },
+      })).status).toBe(500)
+      await writeFile(options.entry, '# Restored\n')
+      expect((await fetch(`${url}update-timing`, {
+        method: 'POST',
+        headers: { Origin: origin },
+      })).status).toBe(200)
     }
     finally {
       await server.close()

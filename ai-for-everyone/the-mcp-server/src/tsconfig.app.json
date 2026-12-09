@@ -1,10 +1,5 @@
 {
-  "extends": "@vue/tsconfig/tsconfig.dom.json",
-  "compilerOptions": {
-    "paths": {
-      "@theme/*": ["../../../theme/*"]
-    }
-  },
+  "extends": "slidev-theme-personal/tsconfig.base.json",
   "include": [
     "../../../theme/modules.d.ts",
     "./components/*.vue"

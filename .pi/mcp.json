@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "cloudflare": {
+      "url": "https://mcp.cloudflare.com/mcp"
+    },
+    "inalia": {
+      "url": "https://api.inalia.app/mcp"
+    },
+    "soubiran-admin": {
+      "url": "https://connect.soubiran.dev/admin"
+    }
+  }
+}

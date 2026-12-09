@@ -1,3 +1,1 @@
-Les nouvelles API de Node.js ne répondent pas automatiquement à un besoin. Cette présentation passe en revue `node --watch`, `node:test`, `parseArgs`, `--env-file` et `node:sqlite`, avant d'élargir la réflexion aux frameworks, aux runtimes, aux IDE et aux gestionnaires de paquets.
-
-Le principe YAGNI sert de fil conducteur. Il s'agit de rester curieux tout en évitant d'adopter une nouveauté sans problème concret à résoudre.
+Node.js ajoute sans cesse de nouvelles API natives, mais les adopter par réflexe n'est pas toujours un gain. Passez au crible `node --watch`, `node:test`, `parseArgs`, `--env-file` et `node:sqlite`, puis élargissez la réflexion aux frameworks, aux runtimes, aux IDE et aux gestionnaires de paquets. Avec le principe YAGNI comme repère, vous repartirez avec une règle simple. Restez curieux et n'adoptez un outil que face à un problème concret.

@@ -1,3 +1,1 @@
-Inertia connects a server-side application to a modern frontend without requiring a separate JSON API. This talk demonstrates the approach in Laravel, where server routes return Inertia pages that are rendered by Vue.
-
-The examples cover the `Form` and `Link` components, client-side navigation without duplicating server routes, validation errors, success states, and form resets.
+Want a modern Vue frontend without building and maintaining a separate JSON API? See how Inertia connects a Laravel backend straight to Vue pages so your server keeps owning the routes. Concrete examples walk through the `Form` and `Link` components, client-side navigation without full page reloads, validation errors, success states, and form resets.

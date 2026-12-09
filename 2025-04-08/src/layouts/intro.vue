@@ -1,6 +1,9 @@
 <script lang="ts" setup>
 import VAfter from '@slidev/client/builtin/VAfter.ts'
 import VClick from '@slidev/client/builtin/VClick.ts'
+import maiaspaceLogo from 'slidev-theme-personal/assets/logos/maiaspace.svg'
+import Footer from 'slidev-theme-personal/components/Footer.vue'
+import FooterLink from 'slidev-theme-personal/components/FooterLink.vue'
 import LatestArticles from 'virtual:latest-articles'
 import { socials, technologies, website } from '../contants'
 
@@ -19,7 +22,7 @@ const links = [website, ...socials]
 
             <VClick>
               <p>
-                Avonics Software Engineer at <span class="inline-block size-5 i-custom-maiaspace align-text-top" /> Maiaspace
+                Avonics Software Engineer at <img :src="maiaspaceLogo" alt="" class="inline-block size-5 align-text-top"> Maiaspace
               </p>
             </VClick>
           </div>

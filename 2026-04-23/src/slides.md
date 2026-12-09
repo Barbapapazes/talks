@@ -1,6 +1,7 @@
 ---
+lang: en
 htmlAttrs:
-  lang: fr
+  lang: en
   dir: ltr
 fonts:
   sans: DM Sans
@@ -12,14 +13,15 @@ codeCopy: false
 transition: fade-out
 theme: slidev-theme-personal
 addons:
+  - "@soubiran/slidev-addon-vite"
   - slidev-addon-inalia
-title: "Au cœur d'une pipeline : démystifions Vite et ses plugins"
-titleTemplate: '%s - Estéban Soubiran'
+title: "Inside a pipeline: demystifying Vite and its plugins"
+info: "Follow a Vite request through resolution, loading, and transformation to understand and build plugins, virtual modules, and custom integrations."
+titleTemplate: "%s · Devoxx France - Estéban Soubiran"
 author: Estéban Soubiran
 keywords: vite,bundlers,esm,plugin-development,module-transforms,virtual-modules
 event: Devoxx France
 date: 23 avril 2026
-chooseYourOwnAdventure: true
 ready: true
 timing: 0.2
 ---
@@ -55,7 +57,7 @@ ready: true
 timing: 0.8
 layout: center-card
 img:
-  default: ./vite-background.png
+  default: ./assets/vite-background.png
 transition: slide-up
 ---
 
@@ -156,7 +158,7 @@ name: How Vite Works
 group: Vite Core
 ready: true
 timing: 0.9
-layout: ai
+layout: full
 ---
 
 <ViteExplainedWithAI
@@ -182,7 +184,7 @@ ready: true
 timing: 0.8
 layout: center-card
 img:
-  default: ./vite-background.png
+  default: ./assets/vite-background.png
 clicks: 5
 ---
 
@@ -252,7 +254,7 @@ timing: 0
 layout: center-card
 ready: true
 img:
-  default: ./vite-background.png
+  default: ./assets/vite-background.png
 clicks: 6
 ---
 
@@ -304,7 +306,7 @@ timing: 2
 layout: image
 img:
   brutalism: false
-  default: ./vite-background.png
+  default: ./assets/vite-background.png
 chooseNextSlide: true
 ---
 
@@ -604,8 +606,9 @@ inalia:
   emoji: false
 ---
 
+<h1 v-click class="mx-auto mb-8 w-full max-w-5xl px-6 text-3xl font-semibold tracking-tight text-balance text-white">Vite in 3 Points</h1>
+
 <RecapList
-  title="Vite in 3 Points"
   :items="[
     {
       title: 'A web server for development',
@@ -1247,8 +1250,9 @@ inalia:
   emoji: false
 ---
 
+<h1 v-click class="mx-auto mb-8 w-full max-w-5xl px-6 text-3xl font-semibold tracking-tight text-balance text-white">The Vite Plugin in 3 Points</h1>
+
 <RecapList
-  title="The Vite Plugin in 3 Points"
   :items="[
     {
       title: 'A Vite plugin is a function that returns an object',
@@ -2069,8 +2073,9 @@ inalia:
   emoji: false
 ---
 
+<h1 v-click class="mx-auto mb-8 w-full max-w-5xl px-6 text-3xl font-semibold tracking-tight text-balance text-white">Virtualization in 3 Points</h1>
+
 <RecapList
-  title="Virtualization in 3 Points"
   :items="[
     {
       title: 'Vite can respond to requests with virtual modules',
@@ -2153,7 +2158,7 @@ timing: 0.7
 layout: image
 img:
   brutalism: false
-  default: ./vite-background.png
+  default: ./assets/vite-background.png
 chooseNextSlide: true
 ---
 
@@ -2850,8 +2855,9 @@ inalia:
   emoji: false
 ---
 
+<h1 v-click class="mx-auto mb-8 w-full max-w-5xl px-6 text-3xl font-semibold tracking-tight text-balance text-white">What to Keep in Mind</h1>
+
 <RecapList
-  title="What to Keep in Mind"
   :items="[
     {
       title: 'A pipeline between your files and the browser',
@@ -3117,7 +3123,7 @@ Finalement, en 45 minutes, on a découvert le nécessaire pour réaliser notre p
 name: Outro
 ready: true
 timing: 0.3
-layout: outro2
+layout: outro
 ---
 
 <!--

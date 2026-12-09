@@ -1,4 +1,10 @@
 catalogMode: prefer
+
+minimumReleaseAge: 0
+minimumReleaseAgeExclude:
+  - slidev-addon-inalia@0.2.10
+  - slidev-addon-inalia@0.2.11
+
 trustPolicy: off
 shellEmulator: true
 
@@ -6,6 +12,11 @@ packages:
   - '**/src'
   - '.packages/@soubiran/*'
   - theme
+# The addon imports @slidev/types at runtime but does not declare it.
+packageExtensions:
+  slidev-addon-inalia@0.2.11:
+    dependencies:
+      '@slidev/types': 52.19.0
 
 patchedDependencies:
   slidev-addon-graph: patches/slidev-addon-graph.patch
@@ -55,11 +66,11 @@ catalogs:
     gray-matter: ^4.0.3
     markdown-it: ^14.2.0
     ofetch: ^1.5.1
-    openai: ^6.44.0
+    openai: ^7.0.0
     pathe: ^2.0.3
     playwright-chromium: ^1.61.0
     prompts: ^2.4.2
-    taze: ^19.14.1
+    taze: ^21.0.0
     tiktoken: ^1.0.22
     zod: ^3.25.76
   slidev:
@@ -67,7 +78,7 @@ catalogs:
     '@slidev/theme-default': ^0.25.0
     '@slidev/types': 52.19.0
     slidev-addon-graph: ^1.0.0
-    slidev-addon-inalia: ^0.2.9
+    slidev-addon-inalia: ^0.2.11
   test:
     '@vue/test-utils': ^2.4.11
     happy-dom: ^20.10.6
@@ -93,7 +104,6 @@ catalogs:
     '@vueuse/shared': ^14.3.0
     alien-signals: ^3.2.1
     cobe: ^2.0.1
-    fireworks-js: ^2.10.8
     leaflet: ^1.9.4
     mermaid: ^11.16.0
     reka-ui: ^2.9.7

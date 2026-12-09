@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { useIsSlideActive } from '@slidev/client'
+import ChatAnimation from 'slidev-theme-personal/components/Chat/ChatAnimation.vue'
+import Modal from 'slidev-theme-personal/components/Modal.vue'
 import { computed, nextTick, ref, useId, watch } from 'vue'
-import ChatAnimation from '../../../../theme/components/Chat/ChatAnimation.vue'
-import Modal from '../../../../theme/components/Modal.vue'
 import { buildReviewMessage, defaultReviewArguments, reviewPullRequestPrompt } from '../data/mcp-prompts'
 
 const selected = ref(false)

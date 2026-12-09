@@ -2,7 +2,9 @@
 import type {
   ExplainedVisuallyFileSystemItem,
   ExplainedVisuallyHttpLog,
-} from './ExplainedVisually/types'
+} from '@soubiran/slidev-addon-vite/components/ExplainedVisually/types'
+import ExplainedVisually from '@soubiran/slidev-addon-vite/components/ExplainedVisually.vue'
+import { useHighlight } from '@soubiran/slidev-addon-vite/composables/useHighlight.ts'
 import indexHtml from 'virtual:vite-file-system:index:html'
 import mainTs from 'virtual:vite-file-system:mainAutoImport:ts'
 import packageJson from 'virtual:vite-file-system:package:json'
@@ -12,8 +14,6 @@ import tsconfigNodeJson from 'virtual:vite-file-system:tsconfig:node:json'
 import viteConfigTs from 'virtual:vite-file-system:vite.config:ts'
 import indexHtmlTransformed from 'virtual:vite-transformed-file:index:html'
 import mainTsTransformed from 'virtual:vite-transformed-file:mainAutoImport:ts'
-import { useHighlight } from '../composables/useHighlight'
-import ExplainedVisually from './ExplainedVisually.vue'
 
 const { highlight } = useHighlight()
 

@@ -1,1 +1,1 @@
-This talk has no transcript yet. Please check back later.
+You have five hours and a blank repo, and you need a working demo by the end of the day. See how Nuxt UI, Nuxt Content, and Comark help you skip boilerplate and render customizable interfaces plus streamed AI-generated Markdown with interactive Vue components. You will also get candid hackathon advice on setting ambitious goals, preparing your codebase for AI tools, vibe coding smartly, and planning for things to break.

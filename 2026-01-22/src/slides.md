@@ -1,4 +1,5 @@
 ---
+lang: fr
 htmlAttrs:
   lang: fr
   dir: ltr
@@ -14,7 +15,8 @@ theme: slidev-theme-personal
 addons:
   - slidev-addon-inalia
 title: "Inertia: Un Anneau pour les gouverner tous"
-titleTemplate: '%s - Estéban Soubiran'
+info: "Découvrez comment Inertia.js modernise le monolithe web en associant Laravel à Vue, React ou Svelte pour des interfaces réactives sans API REST séparée."
+titleTemplate: "%s · Vue.js Paris - Estéban Soubiran"
 author: Estéban Soubiran
 keywords: inertiajs,laravel,vue,react,svelte,full-stack,monolith
 event: Vue.js Paris
@@ -104,7 +106,7 @@ Je suis très heureux d'être ici ce soir et en même temps, je suis un peu gên
 
 ---
 name: Dis-m'en plus sur Inertia
-layout: ai
+layout: full
 ---
 
 <TellMeMoreAboutInertia user-prompt="Je suis développeur web et j'ai vu passer un project qui s'appelle Inertia. Tu peux m'en dire plus ?" />
@@ -135,7 +137,7 @@ Mais alors, pourquoi venir m'écouter parler ce soir, pendant 20 minutes ? C'est
 
 ---
 name: Les alternatives à Inertia
-layout: ai
+layout: full
 transition: slide-up
 ---
 
@@ -155,7 +157,7 @@ Par défaut, je partirais sur Inertia. Ensuite, s'il y a des besoins fort en SEO
 
 ---
 name: Spécificités d'Inertia
-layout: ai
+layout: full
 ---
 
 <InertiaSpecificities user-prompt="Tu peux me donner des spécificités Inertia ? Ses grandes features ? Avec du code" />
@@ -224,32 +226,3 @@ img: https://images.unsplash.com/photo-1756489693617-b6586eed7e51?q=80&w=2342&au
 name: Outro
 layout: outro
 ---
-
-<h1 class="text-4xl font-serif">
-  Looking for more?
-</h1>
-
-<ul class="op-80">
-  <li>
-    Check out Inertia website <a href="https://inertiajs.com/" target="_blank">inertiajs.com</a>
-  </li>
-  <li>
-    Explore the <a href="https://inertiajs.com/demo-application" target="_blank">demo application</a>.
-  </li>
-    <li>
-    Learn more about <a href="https://inertiajs.com/the-protocol" target="_blank">the protocol</a>.
-  </li>
-  <li>
-    Join the community on <a href="https://discord.gg/inertiajs"  target="_blank">Discord</a>.
-  </li>
-</ul>
-
-<!--
-Ce que vous venez de découvrir, au travers une tentative nouvelle, ce n'est qu'un aperçu de tout ce qu'il est possible de faire avec Inertia. Je vous invite à aller lire la documentation et à explorer l'application de démonstration pour avoir une vision plus réaliste.
-
-Honnêtement, donnez-lui une chance, vous ne le regretterez pas.
-
-Merci à tous !
-
-C'était Estéban. Et pour laisser un feedback, c'est juste là.
--->

@@ -1,4 +1,5 @@
 ---
+lang: fr
 htmlAttrs:
   lang: fr
   dir: ltr
@@ -12,10 +13,11 @@ codeCopy: false
 transition: fade-out
 theme: slidev-theme-personal
 addons:
+  - "@soubiran/slidev-addon-reactivity"
   - slidev-addon-inalia
-  - slidev-addon-graph
 title: "La réactivité et les signaux : démystifions la magie du frontend"
-titleTemplate: '%s - Estéban Soubiran'
+info: "Décortiquez les mécanismes de réactivité du frontend : propagation des changements, suivi des dépendances, signaux, computed values et effects derrière les frameworks modernes."
+titleTemplate: "%s · DevFest Dijon - Estéban Soubiran"
 author: Estéban Soubiran
 keywords: frontend-reactivity,signals,dependency-tracking,computed-values,effects,vue
 event: DevFest Dijon
@@ -79,7 +81,7 @@ Et en faite, vous l'avez tous déjà vue et manipulée...[click]...avec Excel.
 
 ---
 name: L'Excel
-layout: center-top-card
+layout: top-center-card
 transition: slide-up
 img: https://images.unsplash.com/photo-1533090161767-e6ffed986c88?q=80&w=3538&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
 imgClass: object-bottom
@@ -267,7 +269,7 @@ Deux représentation distinctes pour faciliter la suite.
 ---
 layout: bottom-left-card
 transition: slide-up
-cardClass: w-80
+positionClass: w-80
 img: https://images.unsplash.com/photo-1447433819943-74a20887a81e?q=80&w=2292&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
 ---
 
@@ -525,34 +527,3 @@ C'est d'ailleurs l'un des grands changements dans Vue Vapor où la ganularité d
 ---
 layout: outro
 ---
-
-<h1 class="text-4xl font-serif">
-  Looking for more?
-</h1>
-
-<ul class="op-80">
-  <li>
-    Explore the <a href="https://github.com/stackblitz/alien-signals" target="_blank">Alien Signals</a> source code
-  </li>
-  <li>
-    Watch <a href="https://www.youtube.com/watch?v=XB993rQ-5DY" target="_blank">Reactivity across frameworks</a>
-  </li>
-  <li>
-    Read <a href="https://www.builder.io/blog/reactivity-across-frameworks" target="_blank">Unveiling the Magic: Exploring Reactivity Across Various Frameworks</a>
-  </li>
-  <li>
-    Stay curious and keep learning!
-  </li>
-</ul>
-
-<!--
-
-References:
-
-- https://en.wikipedia.org/wiki/Graph_theory
-- https://en.wikipedia.org/wiki/Reactive_programming
-- https://github.com/stackblitz/alien-signals/pull/19
-- https://juejin.cn/post/7491309861181161511
-- https://www.youtube.com/watch?v=2ZahQhb98-E
-
--->

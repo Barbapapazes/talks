@@ -1,4 +1,5 @@
 ---
+lang: en
 htmlAttrs:
   lang: en
   dir: ltr
@@ -12,260 +13,260 @@ codeCopy: false
 transition: fade-out
 theme: slidev-theme-personal
 title: "The MCP server"
-titleTemplate: '%s - Estéban Soubiran'
+info: "Understand how MCP servers expose tools to LLM applications, how clients discover and call them, and how the protocol relates to APIs and tool calling."
+titleTemplate: "%s · AI for Everyone - Estéban Soubiran"
 author: Estéban Soubiran
 keywords: ai,mcp,tool-calling,json-rpc
 event: AI for Everyone
 name: The MCP server
 group: Introduction
-ready: false
+ready: true
+timing: 0.4
 ---
 
 # The MCP server
 
 <!--
-Contenu attendu :
-Présenter la session AI for Everyone consacrée au serveur MCP.
-Annoncer l'objectif : comprendre comment une application utilisant un LLM accède à des capacités externes.
+Bonjour tout le monde !
 
-Les titres et interfaces seront en anglais, les notes orales en français.
-Un seul serveur MCP GitHub fictif servira d'exemple pendant toute la présentation.
-Objectif de durée pour la présentation complète : environ 15 minutes.
+Aujourd'hui, on va parler des serveurs MCP.
+
+Déjà parce que c'est super intéressant, et puis parce que c'est une brique dont on va avoir besoin pour construire de petits agents.
 -->
 
 ---
 name: A conversation without tools
-group: Demo
-ready: false
-layout: ai
+group: The limits of text
+ready: true
+timing: 1.1
+layout: full
+---
+
+<McpConversationDemo />
+
+<!--
+Imaginons qu'on travaille sur une application de suivi de projets. Ce qu'on veut, c'est éviter que les utilisateurs suppriment des projets par accident. Pour savoir comment faire, je demande à une IA.
+
+[Entrée pour envoyer le message, puis laisser apparaître la réponse]
+
+L'assistant propose de saisir le nom du projet avant de le supprimer. Ça me va.
+
+[Entrée pour passer à la demande de création d'issue, puis l'envoyer]
+
+Du coup, je lui demande d'en faire une issue sur GitHub. Il me rédige le contenu et il s'arrête. Il ne va pas plus loin. Il ne peut pas me créer l'issue.
+
+C'est évidemment un problème, mais on peut le corriger. On va voir comment !
+-->
+
+---
+name: Tokens can request actions
+group: Tool calling
+ready: true
+timing: 0.5
+clicks: 1
+---
+
+<TokenCapabilities reveal-together />
+
+<!--
+Revenons à notre LLM. [click]
+
+Son objectif, c'est de générer le prochain token. Il peut s'en servir pour répondre, raisonner et demander l'appel d'un outil.
+
+Et justement, on pourrait se servir de cette capacité pour lui faire demander un appel à GitHub afin de créer notre issue. Intéressant !
+-->
+
+---
+name: A conversation with a tool
+group: Tool calling
+ready: true
+timing: 0.3
+layout: full
+---
+
+<McpToolConversationDemo />
+
+<!--
+En fait, ce qu'on aimerait, c'est ce workflow.
+
+[Entrée pour saisir le message, puis Entrée pour l'envoyer]
+
+L'agent appelle le tool create_issue pour créer l'issue à notre place.
+-->
+
+---
+name: Who talks to whom
+group: Tool calling
+ready: true
+timing: 0.8
+layout: full
+---
+
+<div class="absolute inset-0 flex items-center justify-center">
+  <McpExchangeMap static />
+</div>
+
+<!--
+Prenons un peu de hauteur sur le système et regardons ce qui se passe.
+
+L'utilisateur échange avec l'application. L'application envoie les messages au modèle et reçoit ses réponses, dont les demandes d'appel d'outil.
+
+Quand la demande contient create_issue, alors l'application appelle l'API de GitHub en HTTP pour faire l'action. L'application transmet le résultat au modèle et la conversation reprend.
+
+Maintenant qu'on a cette vue d'ensemble, on peut se pencher sur quelque chose de plus concret. Les échanges, ils ressemblent à quoi ?
+-->
+
+---
+name: 'The model asks, the application calls'
+group: Tool calling
+ready: true
+timing: 1.6
+layout: full
+clicks: 5
+---
+
+<McpToolCallWalkthrough />
+
+<!--
+En bas, on retrouve le graphe qu'on a vu juste avant. Il va nous permettre de visualiser les interactions entre les systèmes. À gauche, on a le chat de notre application et, à droite, le contenu des échanges entre les systèmes. C'est ça qui va nous intéresser.
+
+Le premier truc qui se passe, c'est que l'application envoie une requête avec notre message au provider. Dans cette requête, on trouve le modèle, le message et surtout la définition d'un tool qu'on met à disposition de l'IA pour qu'elle puisse l'appeler.
+
+[click] Ensuite, le modèle nous répond justement avec une demande de tool call pour create_issue. D'ailleurs, on y voit les différents paramètres du tool call. [click] Notre application l'intercepte et exécute une fonction qui va appeler l'API de GitHub. [click] L'API de GitHub nous retourne une réponse [click] qu'on vient réintégrer dans une nouvelle requête à notre LLM. [click] Il peut alors nous répondre que l'issue a bien été créée.
+-->
+
+---
+name: A shared interface for tools
+group: MCP servers
+ready: true
+timing: 1.2
+clicks: 1
+---
+
+<McpSharedInterface />
+
+<!--
+Imaginons que je développe ChatGPT. Je dois écrire mon tool et son implémentation pour que mon application puisse se connecter à GitHub. Et si je développe Claude, ou même Cursor, je dois aussi le faire. En fait, ça veut dire que chaque application doit développer sa propre intégration.
+
+On sent bien que c'est pas optimal.
+
+Et c'est précisément là que [click] MCP, le Model Context Protocol, fait son apparition !
+
+L'idée, c'est d'avoir une interface commune entre les applications et les serveurs. Le serveur est développé une fois, souvent par le service qui veut se faire appeler, et les applications n'ont plus qu'à se connecter.
+
+D'ailleurs, on l'a vu, la responsabilité de développer l'intégration est passée des applications au service.
+-->
+
+---
+name: The same action through MCP
+group: MCP servers
+timing: 1.4
+layout: full
+clicks: 5
+---
+
+<McpToolCallWalkthrough with-mcp />
+
+<!--
+De retour sur notre visualisation avec le même scénario que tout à l'heure.
+
+Cette fois, on va regarder comment le système se comporte quand on place un serveur MCP.
+
+Dans un premier temps, l'application demande au serveur MCP quels tools il peut mettre à sa disposition. [click] Le serveur lui répond, et on le voit ici, avec un tool create_issue.
+
+[click] Ensuite, le modèle demande à appeler le tool et donc l'application transmet la demande au serveur. On y retrouve bien le nom du tool et les paramètres fournis par le modèle.
+
+[click] Le serveur MCP s'occupe de faire un appel à l'API de GitHub.
+
+[click] Le serveur MCP renvoie la réponse de l'API à l'application, [click] qui vient la réinjecter dans la conversation. Ça permet au modèle de nous répondre que c'est bon, l'issue est créée.
+-->
+
+---
+name: A local server over stdio
+group: MCP servers
+ready: true
+timing: 0.4
 transition: slide-up
 ---
 
-<McpGitHubDemo />
+<McpServerConnection transport="stdio" />
 
 <!--
-Contenu attendu :
-Première moitié de la démo, avec le composant de chat existant.
-Prévoir de revoir son architecture et de l'affiner si nécessaire pour les deux slides.
+Le serveur MCP peut tourner sur notre machine. Avec stdio, l'application le lance comme un programme local et communique directement avec lui via l'entrée et la sortie standard.
 
-1. L'utilisateur demande une nouvelle fonctionnalité pour éviter les suppressions accidentelles de projets.
-2. L'assistant propose une modale de confirmation où saisir le nom du projet avant sa suppression.
-3. L'utilisateur accepte la proposition et demande d'en faire une issue sur GitHub.
-4. L'assistant explique qu'il peut rédiger l'issue, mais ne peut pas la créer sans accès à GitHub.
-
-Faire progresser la conversation par étapes, sans serveur MCP ni outil disponible.
-Aucun appel réseau, token ou écriture GitHub réelle.
-
-Transition orale : ajoutons l'accès à GitHub, puis reprenons exactement la même conversation.
+C'est l'ancienne manière de faire. Elle n'est plus trop utilisée.
 -->
 
 ---
-name: From conversation to action
-group: Demo
-ready: false
-layout: ai
+name: A remote server over Streamable HTTP
+group: MCP servers
+ready: true
+timing: 0.6
 ---
 
-<McpGitHubDemo with-server />
+<McpServerConnection transport="http" />
 
 <!--
-Contenu attendu :
-Seconde moitié de la démo, avec le même composant de chat.
-Commencer par la configuration interactive d'un serveur MCP GitHub fictif.
+La nouvelle manière de faire, c'est avec Streamable HTTP. L'application se connecte à l'URL du serveur et c'est tout !
 
-Proposition de setup à affiner lors de l'implémentation :
-1. Ouvrir un panneau Integrations dans l'application, puis cliquer sur Add MCP server.
-2. Saisir le nom GitHub et une URL fictive, par exemple https://github-mcp.example.com/mcp.
-3. Cliquer sur Connect et afficher l'état Connected, puis la disponibilité de create_issue.
-   C'est l'application, via son client MCP, qui découvre l'outil, pas le modèle.
-   Cette simulation ne représente pas un parcours réel d'authentification à GitHub.
-4. Fermer le panneau et commencer un nouveau chat, sans reprendre l'historique de la première slide.
+L'avantage, c'est que l'application n'a plus besoin d'avoir une machine à disposition. [click]
 
-Rejouer la même conversation que sur la première slide :
-1. L'utilisateur demande la même fonctionnalité pour éviter les suppressions accidentelles.
-2. L'assistant propose la même modale de confirmation.
-3. L'utilisateur accepte et demande d'en faire une issue sur GitHub.
-4. Afficher un indicateur compact d'appel à create_issue, avec un état en cours puis terminé.
-5. L'assistant confirme la création de l'issue fictive #42, Require confirmation before deleting a project.
+Ça veut dire qu'une application comme ChatGPT peut l'utiliser !
 
-Garder les mêmes messages utilisateur et la même proposition de fonctionnalité sur les deux slides.
-Seule la capacité à créer l'issue change après la connexion au serveur.
-Utiliser une présentation compacte de l'appel d'outil, inspirée de https://ui.nuxt.com/docs/components/chat-tool.
-Les arguments et le résultat restent masqués par défaut. Cliquer sur l'appel d'outil pour les afficher en JSON, puis cliquer à nouveau pour les masquer.
-Pour la suite, conserver le titre ci-dessus et le contenu de l'issue :
-Before deleting a project, show a confirmation dialog requiring the user to type the project's name.
-
-Distinguer la disponibilité de l'outil après connexion et son appel dans la conversation.
-Aucun appel réseau, token ou écriture GitHub réelle, même lors de la saisie de l'URL.
-Prévoir environ 3 à 4 minutes pour l'ensemble des deux slides.
-
-Transition orale : comment l'application a-t-elle découvert cet outil, puis exécuté la demande du modèle ?
+Après, dans les deux cas, via stdio ou Streamable HTTP, ça fonctionne de la même manière.
 -->
 
 ---
-name: Why MCP?
-group: Connect
-ready: false
+name: Discovering an MCP server
+group: MCP servers
+ready: true
+timing: 1.2
+clicks: 1
 ---
 
-# Why MCP?
+<McpDiscovery />
 
 <!--
-Contenu attendu :
-Montrer plusieurs applications et services reliés par des intégrations spécifiques.
-Faire évoluer le visuel vers une interface MCP commune entre applications et serveurs.
-Expliquer ce que le protocole standardise et le travail d'intégration qui reste nécessaire.
+Avant de pouvoir commencer à utiliser un serveur MCP, il faut que le client et le serveur se disent bonjour.
 
-Comparer brièvement MCP, API REST et CLI.
-Ces interfaces sont complémentaires : notre serveur MCP peut appeler l'API GitHub ou une CLI.
-MCP ne remplace ni l'API GitHub, ni le mécanisme de tool calling du modèle.
-Ne pas ajouter de slide d'architecture dédiée.
--->
+Dans la première requête, le client appelle la méthode server/discover et la communication avec le serveur est en RPC, donc un seul endpoint à taper, et on précise la méthode dans le JSON.
 
-<!--
+[click] Ensuite, le serveur va répondre avec ses différentes capacités. On y voit les tools et deux nouvelles capacités, les resources et les prompts. L'intérêt, c'est que ça permet au client d'adapter son interface en fonction de ce que prend en charge le serveur MCP.
 
-faut d'abort comprendre comment on ajouter des tools à un llm (mettre du code) et ensuite passer via un mcp et donc on uniform les interfaces et on permet à n'importe qui d'ajouter un mcp, on l'a vu dans l'example d'avant, en quelques clicks, vous avez connecté un mcp
-
-le problème du cli c'est qu'il faut un interpreteur donc un computer et ça couter cher, c'est aussi beaucoup de complexité
-
- -->
-
----
-name: Connecting to a server
-group: Connect
-ready: false
----
-
-# Connecting to a server
-
-<!--
-Contenu attendu :
-Deux variantes d'un schéma simple pour situer les transports.
-L'application hôte contient le client MCP, qui communique avec le serveur MCP.
-
-Variante locale : un processus serveur, avec échanges via stdio.
-Variante distante : un serveur accessible via Streamable HTTP.
-Présenter les différences de déploiement et de gestion de connexion sans détailler HTTP.
-Le serveur GitHub peut ensuite appeler l'API GitHub dans les deux cas.
-Le modèle ne parle pas directement MCP.
--->
-
-<!--
-
-là, on rentre dans de la technique et faut montrer tout ce qu'on peut faire avec, dans les grandes lignes
-
- -->
-
----
-name: The first exchange
-group: Connect
-ready: false
----
-
-# The first exchange
-
-<!--
-Contenu attendu :
-Introduire l'enveloppe JSON-RPC 2.0 à partir de l'initialisation de la connexion.
-Révéler progressivement la requête initialize, la réponse et notifications/initialized.
-Mettre en évidence la version du protocole et les capacités échangées.
-
-Identifier jsonrpc, id, method, params et result ou error.
-Expliquer qu'une notification n'attend pas de réponse et n'a pas d'id.
-Annoncer la capacité tools ne transmet pas la liste des outils : la découverte vient ensuite.
-Une capacité annoncée ne constitue pas une autorisation d'accès à GitHub.
-
-Les exemples JSON seront ajoutés après vérification de la spécification MCP en vigueur.
--->
-
-<!-- mettre en place l'inspector pour voir ce qu'ily a dedans -->
-
----
-name: 'Tools: expose operations'
-group: Primitives
-ready: false
----
-
-# Tools: expose operations
-
-<!--
-Contenu attendu :
-Reprendre l'outil create_issue découvert dans la démo.
-Expliquer son usage, son nom, sa description et le schéma de ses paramètres.
-Montrer tools/list et sa réponse avec la définition de create_issue.
-Relier cette découverte à l'apparition de l'outil dans l'application.
-
-Garder le même serveur, le même dépôt fictif et les mêmes noms pendant toute la session.
-Les descriptions et schémas permettent à l'application de présenter les outils au modèle.
-Le serveur expose une opération qui peut avoir des effets sur un système externe.
--->
-
-<!-- les différentes étapes possible, avec le visuel et le code (ou les call réseaux), avec une slide un peu comme les différentes capacités des outils -->
-
----
-name: Calling a tool
-group: Primitives
-ready: false
-layout: ai
-transition: slide-up
----
-
-<McpToolDemo />
-
-<!--
-Reprendre create_issue et l'issue fictive #42 de la démo.
-Le modèle demande une opération, l'application l'exécute via son client MCP.
-Une confirmation utilisateur peut précéder l'exécution selon l'hôte et l'opération.
-Simulation uniquement, aucune écriture GitHub réelle.
-Appuyer sur Entrée pour envoyer le message, puis pour terminer l'animation.
+On y découvre aussi la version prise en charge. Ça, c'est pour s'assurer qu'on parle bien le même langage.
 -->
 
 ---
-name: 'Behind the scenes: tools/call'
-group: Primitives
-ready: false
-img: https://images.unsplash.com/photo-1579792685643-a4bb28186899?auto=format&fit=crop&w=2340&q=80
----
-
-<BackgroundImage />
-
-<McpProtocolInspector kind="tools" class="absolute top-20 left-40 -right-px -bottom-px" />
-
-<!--
-L'inspecteur s'ouvre sur tools/call. Sélectionner Request ou Response à la souris.
-Cliquer sur tools/list pour montrer la découverte si besoin. Les onglets restent sélectionnables à la souris.
-Le nom repository est un paramètre de notre outil fictif, pas un champ imposé par MCP.
-Distinguer la demande structurée du modèle de la requête JSON-RPC du client.
-Le serveur appelle ensuite l'API GitHub, puis renvoie le résultat à l'application.
-L'id relie la réponse à la requête. MCP utilise JSON-RPC, pas gRPC.
--->
-
----
-name: 'Resources: expose content'
-group: Primitives
-ready: false
-layout: ai
-transition: slide-up
+name: Resources provide context
+group: Beyond tools
+ready: true
+timing: 1.2
+layout: full
 ---
 
 <McpResourceDemo />
 
 <!--
-Cliquer sur Add context au-dessus de la saisie, puis sélectionner Project brief dans la liste.
-Les documents sélectionnés apparaissent à côté du bouton sous forme de pièces jointes amovibles.
-On peut ajouter plusieurs documents. Utiliser Project brief pour cet exemple, puis lancer la conversation avec Entrée.
-L'application lit la ressource sélectionnée et ajoute son contenu au contexte.
-La ressource n'est pas automatiquement injectée dans le contexte du modèle.
-Le document produit Project brief décrit Project Dashboard, une application de suivi de projets.
-Les autres ressources donnent la politique de suppression et des retours clients, pas des fichiers du dépôt.
-Lire ce fichier pourrait aussi être exposé comme un outil, selon le serveur et l'hôte.
+On l'a découvert dans la slide précédente. Un serveur MCP peut mettre à disposition des ressources.
+
+Ce qu'on peut faire, c'est donner à notre chat le brief du projet pour qu'il tienne compte des besoins du produit, puis lui poser une question sur le projet.
+
+[Cliquer sur Add context, puis sélectionner Project brief]
+
+[Entrée pour lancer la conversation]
+
+Le document qu'on a ajouté apporte du contexte pour que l'IA donne une réponse plus pertinente.
+
+Ce qui est intéressant avec ça, c'est qu'on peut imaginer un serveur MCP centralisé, à disposition d'une équipe. Chacun peut alors accéder aux mêmes documents et garder une source de vérité commune, plutôt que d'avoir des documents un peu partout, potentiellement dans différents dépôts ou dossiers.
 -->
 
 ---
 name: 'Behind the scenes: resources/read'
-group: Primitives
-ready: false
-img: https://images.unsplash.com/photo-1579792685643-a4bb28186899?auto=format&fit=crop&w=2340&q=80
+group: Beyond tools
+ready: true
+timing: 0.7
+img: >-
+  https://images.unsplash.com/photo-1579792685643-a4bb28186899?auto=format&fit=crop&w=2340&q=80
 ---
 
 <BackgroundImage />
@@ -273,39 +274,40 @@ img: https://images.unsplash.com/photo-1579792685643-a4bb28186899?auto=format&fi
 <McpProtocolInspector kind="resources" class="absolute top-20 left-40 -right-px -bottom-px" />
 
 <!--
-L'inspecteur s'ouvre sur resources/read. Sélectionner Request ou Response à la souris.
-resources/list reste accessible dans la liste à gauche.
-resources/list renvoie une liste resources avec uri, name et éventuellement mimeType.
-L'URI docs:// est un choix de notre serveur fictif, pas un format universel MCP.
-resources/read renvoie contents au pluriel, contrairement à content pour les outils.
-La lecture seule ne lance pas le modèle. C'est l'application qui prépare le contexte.
+Du point de vue du protocole, ça fonctionne exactement comme le tool call.
+
+On va commencer par demander au serveur toutes les ressources disponibles avec resources/list. Ça permet de les afficher dans le menu déroulant qu'on a vu dans notre chat. Et puis, dès qu'on en utilise une, on fait une demande au serveur avec resources/read et le serveur nous retourne le contenu du fichier.
 -->
 
 ---
-name: 'Prompts: expose templates'
-group: Primitives
-ready: false
-layout: ai
-transition: slide-up
+name: Prompts provide reusable messages
+group: Beyond tools
+ready: true
+timing: 1.1
+layout: full
 ---
 
 <McpPromptDemo />
 
 <!--
-Saisir / dans la saisie, puis sélectionner /review_pull_request dans les suggestions, ou appuyer sur Entrée.
-La commande ouvre une modale avec Repository et Pull request, préremplis pour la démo et modifiables.
-Cancel ou Échap ferme la modale sans préparer de message.
-Cliquer sur Use prompt pour récupérer le message à partir de ces arguments.
-Le texte apparaît dans la saisie sans lancer le modèle. Appuyer ensuite sur Entrée pour l'envoyer.
-Le prompt ne lit pas la pull request et n'exécute aucune action à lui seul.
-L'assistant demande le diff, car le modèle de demande ne le contient pas.
+Le serveur MCP peut aussi exposer des prompts. Là où la ressource permet d'ajouter du contexte, le prompt fournit des instructions. Dans l'interface, ça apparaît comme les commandes, avec le slash.
+
+[Entrer /, puis sélectionner review_pull_request et renseigner les paramètres]
+
+[Entrée pour lancer la conversation]
+
+Ce qu'on voit, c'est que le prompt apparaît dans le champ de saisie, avec les paramètres que j'avais passés, et l'IA s'est du coup mise en action. Trop pratique.
+
+Et là, comme pour les ressources, ça peut permettre de partager des prompts avec toute une équipe ou une organisation, pour éviter d'avoir à les dupliquer dans tous les projets et pour tous les utilisateurs.
 -->
 
 ---
 name: 'Behind the scenes: prompts/get'
-group: Primitives
-ready: false
-img: https://images.unsplash.com/photo-1579792685643-a4bb28186899?auto=format&fit=crop&w=2340&q=80
+group: Beyond tools
+ready: true
+timing: 0.5
+img: >-
+  https://images.unsplash.com/photo-1579792685643-a4bb28186899?auto=format&fit=crop&w=2340&q=80
 ---
 
 <BackgroundImage />
@@ -313,78 +315,76 @@ img: https://images.unsplash.com/photo-1579792685643-a4bb28186899?auto=format&fi
 <McpProtocolInspector kind="prompts" class="absolute top-20 left-40 -right-px -bottom-px" />
 
 <!--
-L'inspecteur s'ouvre sur prompts/get. Sélectionner Request ou Response à la souris.
-prompts/list reste accessible dans la liste à gauche.
-prompts/list décrit les prompts disponibles et leurs arguments.
-Les valeurs des arguments de prompts/get sont des chaînes, y compris le numéro de PR.
-La réponse contient des messages prêts à utiliser, pas une réponse du modèle.
-Le serveur n'a ni exécuté la revue ni démarré une génération.
+Là, pour le coup, c'est exactement comme ce qu'on a vu juste avant. On demande au serveur tous les prompts disponibles. Il nous les renvoie.
+
+Ensuite, quand on a besoin de l'un d'eux, on envoie les différents paramètres demandés et il nous renvoie le prompt !
 -->
 
 ---
-name: MCP Apps
-group: Apps
-ready: false
-layout: ai
+name: More MCP capabilities
+group: Beyond tools
+ready: true
+timing: 0.3
+img: >-
+  https://images.unsplash.com/photo-1579792685643-a4bb28186899?auto=format&fit=crop&w=2340&q=80
 ---
 
-<McpAppsDemo />
+<BackgroundImage />
+
+<McpCapabilities />
 
 <!--
-Contenu attendu :
-Demander les issues ouvertes de acme/project-dashboard et montrer l'appel list_issues.
-Une interface interactive apparaît dans le chat à la place d'une liste en texte.
-Filtrer sur enhancement, puis ouvrir l'issue #42 créée dans la première démo.
-Revenir à la liste avec Back to issues. Ces interactions ne nécessitent pas de nouveau message au modèle.
-Il s'agit d'une illustration fictive en Vue, pas d'une intégration MCP Apps réelle.
-Expliquer comment une ressource UI et son rendu par l'hôte permettent cette expérience.
-
-Situer MCP Apps parmi les extensions du protocole.
-Distinguer ce qui est standardisé, proposé ou spécifique à un hôte.
-Vérifier la documentation MCP Apps et son statut avant de préparer les visuels et exemples.
-Rester sur une présentation courte, sans détailler l'implémentation d'une app.
+Nous, on a vu trois des capacités de MCP, les trois principales, mais il en existe plein d'autres comme la complétion, l'authentification, les MCP Apps, les tâches et même les skills.
 -->
 
 ---
 name: What to remember
-group: Recap
-ready: false
+group: Key takeaways
+ready: true
+timing: 0.1
 layout: recap
 ---
 
+<h1 v-click class="mx-auto mb-8 w-full max-w-5xl px-6 text-3xl font-semibold tracking-tight text-balance text-white">What to remember</h1>
+
 <RecapList
-  title="What to remember"
   :items="[
     {
-      title: 'A shared protocol for external capabilities',
-      description: 'MCP standardizes exchanges between applications and servers.'
+      title: 'The model asks. Code executes.',
+      description: 'The application handles tool requests and sends the results back.'
     },
     {
-      title: 'The model asks, the app acts',
-      description: 'The app calls tools on behalf of the model.'
+      title: 'MCP provides a shared interface',
+      description: 'Compatible clients discover and call tools through the same protocol.'
     },
     {
-      title: 'Tools, resources and prompts',
-      description: 'Share more than tools. Offer content and ready-to-use prompts too.'
+      title: 'Servers can share context and messages too',
+      description: 'Resources provide content. Prompts provide reusable messages.'
     }
   ]"
 />
 
 <!--
-Contenu attendu :
-Récapituler le rôle de MCP et les trois primitives exposées par le serveur.
-MCP standardise les échanges entre une application et des capacités externes.
-L'application orchestre les interactions avec le modèle et le serveur MCP.
-Tools expose des opérations, resources du contenu et prompts des modèles de demande.
+Qu'est-ce qu'on retient ?
 
-Reprendre les exemples create_issue, Project brief et review_pull_request.
-Ne pas ajouter de slide questions/pratique, de slide dédiée aux limites ou de construction de serveur.
-Réserver sampling, elicitation et roots à la session sur le client MCP.
-Ne pas développer Code Mode dans cette session.
+[Lire le contenu]
 -->
 
 ---
-name: outro
-layout: outro2
-ready: false
+name: Thank you
+group: Closing
+ready: true
+timing: 0.4
+layout: outro
+additionalContentLabel: Get the next episodes
+additionalContentUrl: 'https://beta.soubiran.dev/newsletter'
+customFeedbackUrl: 'https://api.inalia.app/f/QDA48c'
 ---
+
+<!--
+Merci à tous, c'était Estéban.
+
+Pour me faire un retour, vous pouvez scanner le premier QR code. Le second vous permet de vous abonner à la newsletter pour suivre les prochains épisodes !
+
+Merci !
+-->

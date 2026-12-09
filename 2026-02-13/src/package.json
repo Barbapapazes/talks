@@ -26,6 +26,68 @@
     }
   },
   "recording": "https://youtu.be/nCRJlW_Zjm8",
+  "gallery": [
+    {
+      "file": "gallery/01.webp",
+      "timestamp": 146,
+      "alt": {
+        "en": "Live audience poll 'Qui a déjà installé is-string ?' showing 2 Yes and 15 No votes alongside Estéban Soubiran on stage at Touraine Tech 2026.",
+        "fr": "Sondage en direct « Qui a déjà installé is-string ? » affichant 2 Oui et 15 Non, avec Estéban Soubiran sur scène à Touraine Tech 2026."
+      },
+      "caption": {
+        "en": "Asking the Touraine Tech audience who has knowingly installed is-string.",
+        "fr": "Sondage à Touraine Tech : qui a déjà installé is-string volontairement ?"
+      }
+    },
+    {
+      "file": "gallery/02.webp",
+      "timestamp": 326,
+      "alt": {
+        "en": "Node Modules Inspector displaying the 15 transitive packages installed by is-string, with Estéban presenting at Touraine Tech 2026.",
+        "fr": "Node Modules Inspector affichant les 15 paquets transitifs installés par is-string, avec Estéban sur scène à Touraine Tech 2026."
+      },
+      "caption": {
+        "en": "Inspecting the full transitive dependency tree of is-string live.",
+        "fr": "Inspection en direct de l'arbre complet des dépendances transitives de is-string."
+      }
+    },
+    {
+      "file": "gallery/03.webp",
+      "timestamp": 355,
+      "alt": {
+        "en": "Slide introducing e18e — Ecosystem Performance over a running track background, alongside the Touraine Tech 2026 stage view.",
+        "fr": "Diapositive présentant e18e — Ecosystem Performance sur fond de piste d'athlétisme, avec la vue scène de Touraine Tech 2026."
+      },
+      "caption": {
+        "en": "Introducing e18e, the community initiative for JavaScript ecosystem performance.",
+        "fr": "Présentation d'e18e, l'initiative communautaire pour la performance de l'écosystème JavaScript."
+      }
+    },
+    {
+      "file": "gallery/04.webp",
+      "timestamp": 475,
+      "alt": {
+        "en": "pkg-size breakdown showing 270 KB across 15 packages for is-string, with Estéban presenting on stage.",
+        "fr": "Analyse pkg-size montrant 270 Ko sur 15 paquets pour is-string, présentée par Estéban sur scène."
+      },
+      "caption": {
+        "en": "Measuring the true install size of micro-packages with pkg-size.",
+        "fr": "Mesurer la véritable taille d'installation des micro-paquets avec pkg-size."
+      }
+    },
+    {
+      "file": "gallery/05.webp",
+      "timestamp": 684,
+      "alt": {
+        "en": "npmgraph visualization rendering a multi-level dependency graph alongside Estéban on stage at Touraine Tech 2026.",
+        "fr": "Visualisation npmgraph d'un graphe de dépendances multi-niveaux, avec Estéban sur scène à Touraine Tech 2026."
+      },
+      "caption": {
+        "en": "Exploring nested dependency graphs and cleanup opportunities with npmgraph.",
+        "fr": "Explorer les graphes de dépendances imbriquées et les pistes d'allègement avec npmgraph."
+      }
+    }
+  ],
   "private": true,
   "scripts": {
     "dev": "slidev",

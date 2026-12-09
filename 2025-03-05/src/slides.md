@@ -1,4 +1,5 @@
 ---
+lang: fr
 htmlAttrs:
   lang: fr
   dir: ltr
@@ -13,8 +14,9 @@ transition: fade-out
 theme: slidev-theme-personal
 addons:
   - slidev-addon-inalia
-title: Vous n'avez pas besoin de ces nouvelles API Node.js
-titleTemplate: '%s - Estéban Soubiran'
+title: "Vous n'avez pas besoin de ces nouvelles API Node.js"
+info: "Prenez du recul sur les nouvelles API Node.js, de --watch et node:test à parseArgs, .env et SQLite, pour adopter les outils dont vos projets ont réellement besoin."
+titleTemplate: "%s · Node.js Paris - Estéban Soubiran"
 author: Estéban Soubiran
 keywords: nodejs,nodejs-apis,yagni,developer-tooling,package-managers,runtimes
 event: Node.js Paris
@@ -174,11 +176,3 @@ La réalité, c'est que la fidélité paie en programmation.
 name: Restez focus
 layout: outro
 ---
-
-# Restez focus
-
-<v-click>
-
-Tout en restant curieux
-
-</v-click>

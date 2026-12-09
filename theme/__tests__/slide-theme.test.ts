@@ -61,10 +61,10 @@ describe('useTheme slide theme state', () => {
 
   it('prefers the current theme over configured defaultTheme', () => {
     mockSlideContext.value!.$slidev.configs.defaultTheme = 'space'
-    theme.setCurrentTheme('futuristic')
+    theme.setCurrentTheme('custom-theme')
 
     expect(slideTheme.defaultTheme.value).toBe('space')
-    expect(slideTheme.activeTheme.value).toBe('futuristic')
+    expect(slideTheme.activeTheme.value).toBe('custom-theme')
     expect(slideTheme.visualTheme.value).toBe('default')
   })
 

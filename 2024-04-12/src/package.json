@@ -27,6 +27,68 @@
   },
   "private": true,
   "recording": "https://youtu.be/mPcJXqaBLFM",
+  "gallery": [
+    {
+      "file": "gallery/01.webp",
+      "timestamp": 30,
+      "alt": {
+        "en": "Wide stage view at Stras.js with Estéban Soubiran standing in front of the projected title slide 'Découvrons ensemble l'écosystème UnJS'.",
+        "fr": "Vue large de la scène à Stras.js avec Estéban Soubiran devant la diapositive de titre « Découvrons ensemble l'écosystème UnJS »."
+      },
+      "caption": {
+        "en": "Introducing the UnJS ecosystem at Stras.js in Strasbourg.",
+        "fr": "Introduction à l'écosystème UnJS lors du meetup Stras.js à Strasbourg."
+      }
+    },
+    {
+      "file": "gallery/02.webp",
+      "timestamp": 436,
+      "alt": {
+        "en": "Live audience poll bar chart titled 'De quoi on parle ce soir ?' showing votes across UnJS packages like nitro, unstorage, unplugin, and h3.",
+        "fr": "Graphique en barres du vote en direct du public « De quoi on parle ce soir ? » montrant les choix parmi les paquets UnJS comme nitro, unstorage, unplugin et h3."
+      },
+      "caption": {
+        "en": "The audience votes live to choose which UnJS packages to explore during the meetup.",
+        "fr": "Le public vote en direct pour choisir les paquets UnJS à explorer pendant la soirée."
+      }
+    },
+    {
+      "file": "gallery/03.webp",
+      "timestamp": 725,
+      "alt": {
+        "en": "Estéban on stage at Stras.js presenting h3, a lightweight and runtime-agnostic HTTP framework, with an event handler example projected behind him.",
+        "fr": "Estéban sur scène à Stras.js présentant h3, un framework HTTP léger et indépendant du runtime, avec un exemple de code projeté derrière lui."
+      },
+      "caption": {
+        "en": "Exploring h3: a minimal, composable HTTP server framework.",
+        "fr": "Découverte de h3 : un framework serveur HTTP minimal et composable."
+      }
+    },
+    {
+      "file": "gallery/04.webp",
+      "timestamp": 1015,
+      "alt": {
+        "en": "Estéban presenting Nitro on stage at Stras.js with the Nitro server engine slide projected on the large screen.",
+        "fr": "Estéban présentant Nitro sur scène à Stras.js devant la diapositive dédiée au moteur serveur Nitro."
+      },
+      "caption": {
+        "en": "Diving into Nitro, the universal server engine powering Nuxt and standalone APIs.",
+        "fr": "Plongée dans Nitro, le moteur serveur universel derrière Nuxt et les API autonomes."
+      }
+    },
+    {
+      "file": "gallery/05.webp",
+      "timestamp": 1536,
+      "alt": {
+        "en": "Estéban on stage at Stras.js in front of the closing 'Votre paquet préféré ?' audience poll listing the full UnJS package catalog.",
+        "fr": "Estéban sur scène à Stras.js devant le sondage final « Votre paquet préféré ? » affichant l'ensemble des paquets UnJS."
+      },
+      "caption": {
+        "en": "Closing poll: attendees vote for their favorite UnJS package from the tour.",
+        "fr": "Sondage final : le public élit son paquet UnJS préféré de la soirée."
+      }
+    }
+  ],
   "article": "https://soubiran.dev/posts/my-first-meetup-talk-a-dive-into-the-large-unjs-ecosystem",
   "scripts": {
     "dev": "slidev",

@@ -1,1 +1,1 @@
-Cette présentation montre comment construire une application full-stack avec Nuxt et Nitro. Elle aborde l'ajout d'une base de données, de l'authentification, du déploiement sur Cloudflare et d'un tableau de bord pour gérer les données.
+Envie de livrer une application web complète sans assembler cinq services différents ? Suivez la construction d'un projet full-stack avec Nuxt et Nitro jusqu'au déploiement sur Cloudflare. Vous verrez comment ajouter une base de données, brancher l'authentification et gérer vos données depuis un tableau de bord dédié.

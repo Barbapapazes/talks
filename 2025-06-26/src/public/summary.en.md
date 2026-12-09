@@ -1,3 +1,1 @@
-JavaScript projects often depend on packages that developers never install directly. Using `is-string` as an example, this talk examines transitive dependencies and the contents of `node_modules`, where metadata and small utilities can account for much of what gets downloaded.
-
-It introduces `node-modules.dev`, `pkg-size`, `deptree`, and `npmgraph`, then presents e18e, or Ecosystem Performance, and its focus on cleaning up, speeding up, and improving the JavaScript ecosystem.
+Most of the packages inside your `node_modules` folder were never chosen by your team. Using `is-string` as a case study, inspect what actually gets downloaded and see how metadata and tiny helpers pile up through transitive dependencies. You will test `node-modules.dev`, `pkg-size`, `deptree`, and `npmgraph`, then meet e18e, the Ecosystem Performance initiative working to clean up, speed up, and modernize JavaScript packages.

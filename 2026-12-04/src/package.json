@@ -1,0 +1,53 @@
+{
+  "name": "devfest-lyon",
+  "date": "2026-12-04",
+  "sourceLanguage": "fr",
+  "topics": ["frontend-reactivity", "signals", "dependency-tracking", "computed-values", "effects", "vue"],
+  "locales": {
+    "en": {
+      "id": "b46d9f21-c432-40d6-99df-7a73b7323a1d",
+      "title": "Reactivity and signals: demystifying frontend magic",
+      "description": "Unpack frontend reactivity: change propagation, dependency tracking, signals, computed values, and effects in modern frameworks."
+    },
+    "fr": {
+      "id": "f0916731-92b1-460d-86b8-0e05d7a1abc4",
+      "title": "La réactivité et les signaux : démystifions la magie du frontend",
+      "description": "Décortiquez les mécanismes de réactivité du frontend : propagation des changements, suivi des dépendances, signaux, computed values et effects derrière les frameworks modernes."
+    }
+  },
+  "event": {
+    "name": "DevFest Lyon 2026",
+    "url": "https://devfest.gdglyon.com/",
+    "location": {
+      "city": "Lyon",
+      "country": "France",
+      "latitude": 45.7639291,
+      "longitude": 4.8363531
+    }
+  },
+  "private": true,
+  "scripts": {
+    "dev": "slidev",
+    "build": "slidev build --base /2026-12-04/devfest-lyon/ --out ../../dist/2026-12-04/devfest-lyon",
+    "export": "slidev export --per-slide --output ../2026-12-04-devfest-lyon.pdf",
+    "thumbnail:cp": "ffmpeg -y -i slides-export/01.png -vf scale=-1:720 -compression_level 100 ./public/thumbnail.png",
+    "thumbnail": "slidev export --per-slide --range 1 --format png",
+    "thumbnail:dark": "slidev export --per-slide --range 1 --dark --format png",
+    "thumbnail:cp:dark": "ffmpeg -y -i slides-export/01.png -vf scale=-1:720 -compression_level 100 ./public/thumbnail-dark.png",
+    "optimize:thumbnails": "optipng -o2 -quiet ./public/thumbnail*.png"
+  },
+  "dependencies": {
+    "@soubiran/slidev-addon-reactivity": "workspace:*",
+    "@vueuse/core": "catalog:ui",
+    "@vueuse/shared": "catalog:ui",
+    "reka-ui": "catalog:ui",
+    "slidev-addon-inalia": "catalog:slidev",
+    "slidev-theme-personal": "workspace:*",
+    "vue-demi": "catalog:ui"
+  },
+  "devDependencies": {
+    "@slidev/cli": "catalog:build",
+    "alien-signals": "catalog:ui",
+    "vite": "catalog:build"
+  }
+}

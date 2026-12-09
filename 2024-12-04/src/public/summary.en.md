@@ -1,3 +1,1 @@
-This talk explores Nuxt as a full-stack framework and introduces NuxtHub as a way to use Cloudflare services from a Nuxt application. It covers databases, key-value storage, blob storage, queues, deployment, remote storage, and an administration dashboard.
-
-The presentation also explains how NuxtHub connects local development and production, while providing a module, a CLI, and tools for managing deployed applications.
+Keep your frontend, backend API, and cloud services inside one Nuxt workflow instead of splitting your stack. This session shows how NuxtHub brings Cloudflare databases, key-value storage, blob storage, queues, and remote storage straight into Nuxt. You will see the NuxtHub module, CLI deployment commands, and administration dashboard in action, with local development matching production.

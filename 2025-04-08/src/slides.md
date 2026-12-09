@@ -1,6 +1,7 @@
 ---
+lang: en
 htmlAttrs:
-  lang: fr
+  lang: en
   dir: ltr
 fonts:
   sans: Noto Sans
@@ -12,22 +13,23 @@ colorSchema: dark
 transition: slide-left
 addons:
   - slidev-addon-inalia
-title: Ship Nuxt apps that scale
-titleTemplate: '%s - Estéban Soubiran'
+title: "Ship Nuxt apps that scale"
+info: "Learn how NuxtHub uses Cloudflare to deploy full-stack Nuxt applications, manage data, and scale without infrastructure overhead."
+titleTemplate: "%s · HumanTalks Paris - Estéban Soubiran"
 author: Estéban Soubiran
 keywords: nuxt,nitro,nuxthub,full-stack,cloudflare,edge-computing
 ---
 
-<div class="relative">
-  <h1 class="text-center font-serif pb-36">Ship <span class="text-primary">Nuxt</span> apps that scale.</h1>
-  <p class="absolute left-1/2 transform translate -translate-x-1/2 top-24 op-60">
+<div class="absolute inset-x-14 top-20 z-10 flex flex-col items-center text-center">
+  <h1 class="font-serif">Ship <span class="text-[var(--slidev-theme-primary)]">Nuxt</span> apps that scale.</h1>
+  <p class="op-60">
     Presented by Estéban
   </p>
 </div>
 
-<Globe class="absolute z-10 left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/5" :size="1000" :speed="0.001" :markers="[{ location: [44.833328, -0.56667], size: 0.02 }]" />
+<Globe class="absolute z-0 left-1/2 top-20 -translate-x-1/2" :size="1000" :speed="0.001" :markers="[{ location: [44.833328, -0.56667], size: 0.02 }]" />
 
-<div class="absolute right-6 bottom-6 flex flex-col gap-4 items-end">
+<div class="absolute z-10 right-6 bottom-6 flex flex-col gap-4 items-end">
   <span class="text-sm op-40">HumanTalks Paris</span>
   <span class="text-xs op-20 mt--4">April, 08 2025</span>
 </div>
@@ -297,20 +299,6 @@ layout: outro
 class: relative
 ---
 
-<h1 class="text-4xl font-serif">
-  Looking for more?
-</h1>
-
-<ul class="op-80">
-  <li>Check out the docs on <a href="https://hub.nuxt.com" target="_blank">hub.nuxt.com</a></li>
-  <li>Deploy your first app in minutes on <a href="https://admin.hub.nuxt.com" target="_blank">admin.hub.nuxt.com</a></li>
-  <li>Follow <a href="https://twitter.com/atinux" target="_blank">Sébastien (@atinux)</a> on X</li>
-  <li>Join the <a href="https://discord.gg/vW89dsVqBF" target="_blank">Nuxt Hub Discord</a></li>
-</ul>
-
-<!--
-Thank you! I really hope you enjoyed this presentation. And if you have any questions, feel free to ask in the chat.
--->
 
 ---
 layout: inalia-feedback

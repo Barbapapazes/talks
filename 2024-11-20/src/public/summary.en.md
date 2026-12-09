@@ -1,3 +1,1 @@
-A user interface needs to explain what happened after an action. This talk compares loading indicators, optimistic UI, and skeleton fallbacks, then looks at when each approach fits based on the next state, error handling, response time, and the importance of the data.
-
-The examples use Vue and Pinia Colada to implement optimistic interactions and data fetching.
+Every click leaves a user waiting for an answer, and the wrong loading pattern makes a fast app feel sluggish. Compare loaders, optimistic UI, and skeleton fallbacks to pick the right pattern based on response time, error handling, data importance, and the next screen state. You will see practical Vue and Pinia Colada examples that turn data fetching and mutations into responsive interactions.

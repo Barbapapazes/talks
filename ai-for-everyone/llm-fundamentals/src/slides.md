@@ -1,4 +1,5 @@
 ---
+lang: en
 htmlAttrs:
   lang: en
   dir: ltr
@@ -12,7 +13,8 @@ codeCopy: false
 transition: fade-out
 theme: slidev-theme-personal
 title: "LLM fundamentals"
-titleTemplate: '%s - Estéban Soubiran'
+info: "Understand how LLMs predict tokens, learn from data, and use transformers, reasoning, and tools, with examples of their capabilities and limitations."
+titleTemplate: "%s · AI for Everyone - Estéban Soubiran"
 author: Estéban Soubiran
 keywords: llm,ai,machine-learning,tokens,transformer,reasoning,tool-calling,agents
 event: AI for Everyone
@@ -22,12 +24,6 @@ group: Introduction
 ready: true
 timing: 0.5
 ---
-
-<!--
-TODO: Restructurer tout outro2. Je n'aime pas l'organisation avec le titre, for X, presented by, ni les trop nombreuses parenthèses. Avoir des liens de feedback via Inalia, réfléchir à comment le faire. Avoir un lien vers la newsletter pour ne rien manquer des prochains épisodes.
-
-TODO: Revoir la partie sur le chat dans la mesure où on peut unifier ça et avoir un chat pour le coup.
- -->
 
 # LLM fundamentals
 
@@ -132,7 +128,7 @@ Donc, on est parti d'une phrase, on l'a découpée en tokens, et maintenant, on 
 ---
 name: From Transformer to probabilities
 group: Generate
-ready: false
+ready: true
 timing: 2
 clicks: 5
 ---
@@ -158,7 +154,7 @@ Et donc, à partir de là, en vulgarisant le plus possible, Paris et 78% chance 
 ---
 name: Autoregressive generation
 group: Generate
-ready: false
+ready: true
 timing: 0.7
 clicks: 4
 ---
@@ -176,7 +172,7 @@ Et cette opération, on la recommence [click] jusqu'à ce que le LLM décide de 
 ---
 name: Model capabilities
 group: Generate
-ready: false
+ready: true
 timing: 0.6
 clicks: 4
 transition: slide-up
@@ -197,7 +193,7 @@ Ce qui est intéressant, c'est qu'à partir de cette propriété, on peut lui fa
 ---
 name: Reasoning
 group: Reason
-ready: false
+ready: true
 timing: 0.9
 clicks: 4
 ---
@@ -228,7 +224,7 @@ Et puis, une fois qu'il a suffsament réfléchi [click], il génère le texte po
 ---
 name: Tool calling
 group: Act
-ready: false
+ready: true
 timing: 0.6
 clicks: 3
 ---
@@ -258,13 +254,14 @@ Le point intéressant c'est que c'est de la donnée qu'est structurée.
 ---
 name: Key takeaways
 group: Recap
-ready: false
+ready: true
 layout: recap
 timing: 0.8
 ---
 
+<h1 v-click class="mx-auto mb-8 w-full max-w-5xl px-6 text-3xl font-semibold tracking-tight text-balance text-white">What to remember</h1>
+
 <RecapList
-  title="What to remember"
   :items="[
     {
       title: 'Learned patterns, not handwritten rules',
@@ -290,7 +287,7 @@ Ok, trop chouette ! On a vu beaucoup de choses. Qu'est ce qu'on en retiens ?
 ---
 name: Reading a model card
 group: Bonus
-ready: false
+ready: true
 layout: image
 img: https://images.unsplash.com/photo-1575573560187-ea323357d550?q=80&w=2340&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
 timing: 0.6
@@ -311,14 +308,18 @@ Donc là, vous avez 3 cartes d'identité. La question, c'est : comment ça se li
 ---
 name: Thank you
 group: Closing
-layout: outro2
+layout: outro
+customFeedbackUrl: https://api.inalia.app/f/QiA48c
+additionalContentUrl: https://beta.soubiran.dev/newsletter
+additionalContentLabel: Get the next episodes
 timing: 0.9
+ready: true
 ---
 
 <!--
 Merci à tous, c'était Estéban.
 
-Si vous avez un feedback, c'est sur le premier QR code que ça se passe ! Vous pouvez aussi choisir la prochaine thématique ou simplement vous abonner à la newsletter pour ne rien manquer !
+Si vous avez un feedback, c'est sur le premier QR code que ça se passe ! Le second QR code vous permet de vous abonner à la newsletter pour ne rien manquer des prochains épisodes !
 
 Merci !
 -->

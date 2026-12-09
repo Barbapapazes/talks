@@ -9,11 +9,18 @@ Utility scripts used to maintain talk metadata, assets, and deployment helpers.
 - `_utils.ts` — Shared utilities to discover talk `package.json` files and interactively select a deck.
 - `_paths.ts` — Resolves deck folders and deployed prefixes, including `ai-for-everyone/<deck>`.
 - `_recordings.ts` — Resolves localized recordings with a global fallback, audio filenames, and independent transcription jobs.
-- `_redirects.ts` — Builds each deck's asset and recording redirects.
+- `_redirects.ts` — Builds each deck's asset/recording redirects and explicit Slidev application rewrites.
+- `_seo.ts` — Loads decks with Slidev's parser, resolves main-site reading URLs, and builds presentation metadata, JSON-LD, and no-JavaScript fallbacks.
 - `_meta.ts` — Builds README metadata and localized public metadata from a talk's `src/package.json`.
 - `_readme.ts` — Generates README content and statistics (global README + per-talk README helpers).
 
 ## Scripts
+
+- `build-decks.ts` — Builds shared packages, then builds or restores each deck with bounded concurrency. Hashes source files, dependencies, configuration, build environment, and a single latest-articles snapshot consumed by every deck. AI for Everyone decks are invalidated together because they import sibling components. Reassembles `dist` from scratch to remove stale assets and deleted decks; metadata, redirects, and SEO still run afterward through `pnpm run build`.
+  - Uses `node_modules/.cache/talks-build/v2` locally and the pnpm store on CI, unless `TALKS_BUILD_CACHE_DIR` overrides the location.
+  - GitHub Actions restores/saves a dedicated deck cache, independently of pnpm's dependency cache. Unique run keys allow updates to immutable caches; unchanged runs skip saving. Source hashes validate restored outputs even across branches. GitHub's cache scoping isolates pull-request caches from the default branch.
+  - Keeps one output per deck, uses copy-on-write copies where supported, and defaults to half the available CPUs (at least one worker, at most four). Set `TALKS_BUILD_CONCURRENCY` to a positive integer to override.
+  - If articles cannot be fetched, builds with an empty snapshot without reading or writing deck cache entries for that run.
 
 - `select-deck.ts` — Prompts for a talk folder, then runs `pnpm run <args...>` in that deck's `src` folder.
   - Special case: with `dev`, opens the selected `slides.md` in VS Code before starting.
@@ -40,9 +47,20 @@ Utility scripts used to maintain talk metadata, assets, and deployment helpers.
 
 - `generate-talk-readme.ts` — Regenerates each talk folder's `README.md` from metadata, including `ai-for-everyone/<deck>/README.md`. This does not add these decks to the root README.
 
-- `generate-redirects.ts` — Builds `dist/_redirects` for talk routes (`pdf`, `src`, and optional `recording/audio/transcript/article`) and appends root `_redirects` entries.
+- `generate-redirects.ts` — Builds `dist/_redirects` for talk routes (`pdf`, `src`, and optional `recording/audio/transcript/article`), valid numbered slides and aliases, and enabled Slidev utility views. Appends root `_redirects` entries and fails before exceeding Cloudflare's static/dynamic redirect limits.
 
-- `generate-thumbnails.ts` — Loops through all talks and runs each deck's thumbnail generation/copy commands (light + dark).
+- `generate-seo.ts` — Runs after all decks and metadata have been built. Run `npm run generate:seo` from the repository root to regenerate:
+  - initial-HTML titles, descriptions, canonical URLs, Open Graph/Twitter previews, and `PresentationDigitalDocument` JSON-LD for every deck
+  - a no-JavaScript description linking to the reading page on `beta.soubiran.dev` for now (implemented in the sibling `../beta.soubiran.dev` repository), without duplicating its summaries or transcripts
+  - `dist/sitemap.xml`, with one self-canonical URL per presentation and modification dates from Git history when available
+  - `dist/robots.txt`, `dist/_headers`, and a real site-wide `404.html`
+  - `noindex` metadata for visualization pages
+
+  Removes Slidev's per-deck 404 pages and catch-all redirects so unknown content paths do not load a presentation. Utility views and raw JSON/Markdown artifacts receive `X-Robots-Tag: noindex, follow` through the root `_headers` file. These URLs are not blocked in `robots.txt`, allowing crawlers to read the directive. Numbered slides share the deck entry's canonical; only actual localized reading pages on the main website advertise `hreflang` alternates.
+
+  New slides are English, but historical decks that actually contain French retain `fr`. Declare the actual slide language in both top-level `lang` (initial HTML) and `htmlAttrs.lang` (Slidev client), independently of the recording's `sourceLanguage`. SEO metadata and the reading-page link use that locale. Keep the deck's `title`, `info`, and event-specific `titleTemplate` consistent with the matching package metadata. A missing thumbnail fails the SEO build rather than publishing broken social images.
+
+- `generate-thumbnails.ts` — Loops through all talks and runs each deck's thumbnail generation/copy commands (light + dark), with an extra two-second wait before each capture to allow CSS and fonts to settle.
 
 - `optimize-thumbnails.ts` — Runs `optipng` on generated thumbnails and prints per-file + total size savings.
 
@@ -60,6 +78,11 @@ Utility scripts used to maintain talk metadata, assets, and deployment helpers.
   - writes `src/public/transcript.<locale>.md` only after every chunk for that recording succeeds
   - uses `<date>-<name>.<locale>.mp3` for localized recordings, keeping the old `<date>-<name>.mp3` for a global recording
   - preserves each existing transcript unless run with `--force`
+
+- `extract-gallery.ts` — Extracts candidate frames and final optimized WebP gallery images from a talk's recording:
+  - `pnpm run extract:gallery <talk-folder> [--locale en|fr] [--count 30]` downloads the recording to a temp cache, extracts candidate frames, and builds a labeled contact sheet
+  - `pnpm run extract:gallery <talk-folder> [--locale en|fr] --timestamps <t1,t2,...>` saves selected frames as WebP images under `src/public/gallery/` (or `src/public/gallery/<locale>/` for localized recordings) and prints a `package.json` `gallery` snippet
+  - `pnpm run extract:gallery <talk-folder> [--locale en|fr] --clean` removes the cached video and candidates
 
 - `redeploy-worker.ts` — Uses Cloudflare API to re-trigger the currently active worker build/deployment.
 
@@ -81,6 +104,15 @@ For each locale, `locales.<locale>.recording` takes priority over the global `re
 
 AI for Everyone decks use `ai-for-everyone/<deck>` as their prefix, without appending the deck name again. Their dates are validated as calendar dates, but need not match the folder name. `event.location` is optional for content without a physical venue; such entries are omitted from city statistics.
 
+## Gallery images
+
+Any talk (with or without a recording) can declare an optional `gallery` array in `src/package.json` pointing to image files inside `src/public/` (typically `gallery/01.webp` … `05.webp`):
+
+- Top-level `gallery` items use `{ file, alt: { en, fr }, caption?: { en, fr }, timestamp? }`.
+- Locale-specific overrides under `locales.<locale>.gallery` use `{ file, alt, caption?, timestamp? }` and take priority over top-level `gallery` for that locale.
+- `timestamp` is an optional non-negative integer in seconds used to link to that moment in the YouTube recording.
+- `validateTalkArtifacts` verifies that every referenced `file` exists in `src/public/`, and `generate-meta.ts` resolves each `file` to its public `https://talks.soubiran.dev/<prefix>/<file>` URL in `talks.<locale>.json` and `<prefix>/meta.<locale>.json`.
+
 ## Article resources
 
 Set `"publication": "article-resource"` in the deck's `src/package.json` when its canonical content is an article on soubiran.dev. Omit `locales.en.id` and `locales.fr.id`: validation rejects UUIDs for article resources. Standalone talks (the default, or explicit `"standalone"`) still require globally unique locale UUIDs.
@@ -93,6 +125,8 @@ Deploy these resource catalogs before deploying a website version that consumes 
 
 ## Environment variables
 
+- `TALKS_BUILD_CACHE_DIR` — optional deck-build cache directory (relative to the repository root or absolute).
+- `TALKS_BUILD_CONCURRENCY` — optional positive integer controlling concurrent deck builds.
 - `OPENAI_API_KEY` — required by `download-recordings.ts`.
 - `CF_API_TOKEN` — required by `redeploy-worker.ts`.
 
@@ -102,5 +136,6 @@ Some scripts call external tools directly; ensure these are installed when neede
 
 - `yt-dlp`
 - `ffmpeg` / `ffprobe`
+- `cwebp`
 - `optipng`
 - `rclone` (for the final manual upload command)

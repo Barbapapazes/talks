@@ -1,1 +1,1 @@
-This presentation introduces agency as a way to keep moving and make decisions in an unstable world.
+When tools, teams, and plans shift every quarter, waiting for certainty stalls your progress. Discover agency as a practical skill you can train to make deliberate choices and act even when the outcome is unclear. You will learn how to stay adaptable and keep moving forward in an unstable environment.

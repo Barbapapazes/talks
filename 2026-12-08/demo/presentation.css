@@ -1,0 +1,67 @@
+/* Recording-only sizing. No content, model responses, or tool behavior is replaced. */
+html {
+  font-size: 24px !important;
+}
+
+body {
+  overflow: hidden;
+}
+
+#__nuxt {
+  display: flex !important;
+  flex-direction: row !important;
+  height: 100vh;
+}
+
+main > div:first-child {
+  width: calc(100% - 64px) !important;
+  max-width: 1080px !important;
+}
+
+main > div:first-child > div.absolute {
+  max-width: 1080px !important;
+  bottom: 48px !important;
+}
+
+[data-code-image] {
+  padding: 48px !important;
+}
+
+[data-code-image] code,
+[data-code-image] textarea {
+  font-size: 30px !important;
+  line-height: 1.6 !important;
+}
+
+[data-code-image] .font-sofia {
+  font-size: 26px !important;
+  min-height: 66px !important;
+  height: auto !important;
+}
+
+aside {
+  --sidebar-width: 640px !important;
+}
+
+aside [data-slot='inner'] {
+  background: var(--ui-bg);
+}
+
+aside article {
+  font-size: 24px !important;
+  line-height: 1.55 !important;
+}
+
+aside form textarea {
+  font-size: 24px !important;
+  line-height: 1.5 !important;
+}
+
+aside article p {
+  margin-block: 0.35em !important;
+}
+
+aside [data-slot='body'] {
+  scroll-behavior: auto;
+  overflow-anchor: none;
+}

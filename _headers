@@ -1,0 +1,41 @@
+/:group/:deck/presenter
+  X-Robots-Tag: noindex, follow
+
+/:group/:deck/presenter/*
+  X-Robots-Tag: noindex, follow
+
+/:group/:deck/entry
+  X-Robots-Tag: noindex, follow
+
+/:group/:deck/overview
+  X-Robots-Tag: noindex, follow
+
+/:group/:deck/notes
+  X-Robots-Tag: noindex, follow
+
+/:group/:deck/notes-edit
+  X-Robots-Tag: noindex, follow
+
+/:group/:deck/print
+  X-Robots-Tag: noindex, follow
+
+/:group/:deck/export
+  X-Robots-Tag: noindex, follow
+
+/:group/:deck/export/*
+  X-Robots-Tag: noindex, follow
+
+/:group/:deck/_visualize
+  X-Robots-Tag: noindex, follow
+
+/:group/:deck/_visualize/*
+  X-Robots-Tag: noindex, follow
+
+/*.json
+  X-Robots-Tag: noindex, follow
+
+/*.md
+  X-Robots-Tag: noindex, follow
+
+/404.html
+  X-Robots-Tag: noindex, follow

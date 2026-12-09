@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import InspectRpc from '../../../../theme/components/Inspect/InspectRpc.vue'
+import InspectRpc from 'slidev-theme-personal/components/Inspect/InspectRpc.vue'
 import { mcpExchanges } from '../data/mcp-exchanges'
 
 defineProps<{
   kind: keyof typeof mcpExchanges
 }>()
 
-const mainCalls = { tools: 'tools/call', resources: 'resources/read', prompts: 'prompts/get' }
+const mainCalls = { resources: 'resources/read', prompts: 'prompts/get' }
 </script>
 
 <template>

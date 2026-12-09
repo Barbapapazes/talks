@@ -27,6 +27,68 @@
   },
   "private": true,
   "recording": "https://youtu.be/0BApl8r1VWc",
+  "gallery": [
+    {
+      "file": "gallery/01.webp",
+      "timestamp": 156,
+      "alt": {
+        "en": "Slide presenting ofetch with TypeScript code examples alongside Estéban Soubiran speaking on stage at Devoxx France 2024.",
+        "fr": "Diapositive présentant ofetch avec des exemples de code TypeScript, aux côtés d'Estéban Soubiran sur la scène de Devoxx France 2024."
+      },
+      "caption": {
+        "en": "Introducing ofetch, a universal fetch wrapper across Node.js, browsers, and workers.",
+        "fr": "Présentation d'ofetch, une API fetch universelle pour Node.js, navigateurs et workers."
+      }
+    },
+    {
+      "file": "gallery/02.webp",
+      "timestamp": 283,
+      "alt": {
+        "en": "Slide presenting unbuild with package.json inference and CJS, ESM, and TypeScript output generation, with Estéban on stage at Devoxx France 2024.",
+        "fr": "Diapositive présentant unbuild avec l'inférence du package.json et la génération CJS, ESM et types, avec Estéban sur scène à Devoxx France 2024."
+      },
+      "caption": {
+        "en": "Zero-config library bundling with unbuild and automatic package.json inference.",
+        "fr": "Bundling de bibliothèques sans configuration avec unbuild et l'inférence du package.json."
+      }
+    },
+    {
+      "file": "gallery/03.webp",
+      "timestamp": 441,
+      "alt": {
+        "en": "Slide presenting h3 with a defineEventHandler code snippet alongside Estéban speaking at Devoxx France 2024.",
+        "fr": "Diapositive présentant h3 avec un extrait de code defineEventHandler, aux côtés d'Estéban sur scène à Devoxx France 2024."
+      },
+      "caption": {
+        "en": "Building lightweight, runtime-agnostic HTTP handlers with h3.",
+        "fr": "Construire des handlers HTTP légers et indépendants du runtime avec h3."
+      }
+    },
+    {
+      "file": "gallery/04.webp",
+      "timestamp": 568,
+      "alt": {
+        "en": "Slide presenting std-env with logos for AWS, Azure, Cloudflare, Netlify, Vercel, CircleCI, and GitLab, alongside Estéban on stage.",
+        "fr": "Diapositive présentant std-env avec les logos AWS, Azure, Cloudflare, Netlify, Vercel, CircleCI et GitLab, aux côtés d'Estéban sur scène."
+      },
+      "caption": {
+        "en": "Detecting runtimes, CI providers, and environments uniformly with std-env.",
+        "fr": "Détecter les runtimes, fournisseurs CI et environnements de façon uniforme avec std-env."
+      }
+    },
+    {
+      "file": "gallery/05.webp",
+      "timestamp": 727,
+      "alt": {
+        "en": "Live audience poll 'Votre paquet préféré ?' displaying the UnJS package grid while Estéban gestures on stage at Devoxx France 2024.",
+        "fr": "Sondage en direct « Votre paquet préféré ? » affichant la grille des paquets UnJS pendant qu'Estéban échange avec la salle à Devoxx France 2024."
+      },
+      "caption": {
+        "en": "Audience poll wrapping up the UnJS ecosystem tour at Devoxx France 2024.",
+        "fr": "Vote du public en conclusion du tour d'horizon UnJS à Devoxx France 2024."
+      }
+    }
+  ],
   "article": "https://soubiran.dev/posts/speaking-at-devoxx-france-2024-insights-and-highlights",
   "scripts": {
     "dev": "slidev",

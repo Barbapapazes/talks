@@ -1,1 +1,1 @@
-Nuxt brings Vue and Nitro together to build full-stack applications. This talk follows an application as it gains a database, authentication, deployment on Cloudflare's edge, and a dashboard for managing data.
+Want to build and ship a complete web app without gluing five separate services together? Follow a Nuxt and Nitro project as it grows into a full-stack application on Cloudflare's edge. You will see how to add a database, wire up authentication, deploy globally, and manage live data from a built-in dashboard.

@@ -1,3 +1,1 @@
-Cette présentation explique la réactivité frontend avec un système minimal fondé sur les signaux. Elle part de `ui = fn(state)` et utilise `alien-signals` pour relier les signaux, les computed et les effects dans un graphe de dépendances.
-
-Les graphes orientés, les listes doublement chaînées et les propagations push et pull permettent de comprendre les mises à jour réactives. La conclusion relie ce modèle à `ReactiveEffect` et aux scopes de composants dans Vue.
+Démystifiez la réactivité frontend avec un système minimal fondé sur `ui = fn(state)` et `alien-signals`. Vous suivrez comment signaux, `computed` et `effect` s'organisent dans des graphes orientés et des listes doublement chaînées, et comment les propagations push et pull déclenchent les mises à jour. En conclusion, `ReactiveEffect` et les scopes de composants de Vue deviendront beaucoup plus clairs.
