@@ -6,6 +6,7 @@ import { dirname, isAbsolute, join, resolve } from 'node:path'
 import process from 'node:process'
 import { execa } from 'execa'
 import { fetchLatestArticles } from '../theme/utils/latest-articles.ts'
+import { createDependencyFingerprinter, isBuildSource, stableJSON } from './deck-dependencies.ts'
 
 function log(message: string) {
   process.stdout.write(`${message}\n`)
@@ -13,7 +14,7 @@ function log(message: string) {
 
 async function main() {
   const root = process.cwd()
-  const cacheVersion = 'v2'
+  const cacheVersion = 'v3'
   const localCache = join(root, 'node_modules/.cache/talks-build', cacheVersion)
   const ci = process.env.CI && process.env.CI !== 'false' && process.env.CI !== '0'
   let cacheRoot = process.env.TALKS_BUILD_CACHE_DIR
@@ -54,6 +55,7 @@ async function main() {
   ].sort()
   const deckPath = /^(?:\d{4}-[^/]+|ai-for-everyone\/[^/]+)\//
   const packages = files.filter(file => deckPath.test(file) && file.endsWith('/src/package.json'))
+  const workspaceManifests = new Set(files.filter(file => /^(?:theme|\.packages\/@soubiran\/[^/]+)\/package\.json$/.test(file)).concat(packages))
   const decks: { directory: string, output: string }[] = []
   for (const file of packages) {
     const pkg = JSON.parse(await readFile(file, 'utf8'))
@@ -80,8 +82,22 @@ async function main() {
   async function hashFile(file: string) {
     const hash = createHash('sha256')
     try {
-      for await (const chunk of createReadStream(file)) {
-        hash.update(chunk)
+      if (workspaceManifests.has(file)) {
+        const manifest = JSON.parse(await readFile(file, 'utf8'))
+        // Resolved dependencies are fingerprinted separately; export/thumbnail/
+        // test commands and catalog range edits cannot affect a Slidev build.
+        manifest.buildScripts = Object.fromEntries(['prebuild', 'build', 'postbuild']
+          .filter(name => manifest.scripts?.[name] !== undefined)
+          .map(name => [name, manifest.scripts[name]]))
+        for (const key of ['dependencies', 'devDependencies', 'optionalDependencies', 'scripts']) {
+          delete manifest[key]
+        }
+        hash.update(stableJSON(manifest))
+      }
+      else {
+        for await (const chunk of createReadStream(file)) {
+          hash.update(chunk)
+        }
       }
       return hash.digest('hex')
     }
@@ -120,10 +136,13 @@ async function main() {
     return hash.digest('hex')
   }
 
-  // Shared source, dependencies, configuration and build-tool changes invalidate all decks.
-  const sharedFiles = files.filter(file => !deckPath.test(file)
-    && !file.startsWith('.github/')
-    && !(file.endsWith('.md') && !file.includes('/')))
+  const fingerprintDependencies = await createDependencyFingerprinter(files)
+  // Shared inputs are build configuration, not release tooling, agents, metadata
+  // generators or unrelated workspace packages. Reachable workspace sources are
+  // added per deck below, rather than invalidating every deck on any addon edit.
+  const sharedFiles = files.filter(file => /^\.scripts\/(?:build-decks|deck-dependencies)\.ts$/.test(file)
+    || /^(?:(?:vite|uno|postcss)\.config\.[^/]+|tsconfig[^/]*\.json|\.npmrc|\.pnpmfile\.[^/]+)$/.test(file))
+  const rootPackage = JSON.parse(await readFile('package.json', 'utf8'))
   const environment = Object.fromEntries(Object.entries(process.env)
     .filter(([key]) => key.startsWith('VITE_') || key === 'NODE_ENV')
     .sort(([a], [b]) => a.localeCompare(b)))
@@ -135,11 +154,13 @@ async function main() {
     '.env.production.local',
   ]
   sharedFiles.push(...envNames, ...envNames.map(name => `theme/${name}`))
-  const sharedHash = await hashFiles(sharedFiles, JSON.stringify({
+  const sharedHash = await hashFiles(sharedFiles, stableJSON({
     node: process.version,
     platform: process.platform,
     arch: process.arch,
     environment,
+    type: rootPackage.type,
+    imports: rootPackage.imports,
   }))
 
   // Fetch once; the exact same normalized snapshot is hashed and consumed by Vite.
@@ -152,20 +173,33 @@ async function main() {
     console.warn('[deck-cache] Articles unavailable; building without caching this run.', error)
     cacheable = false
   }
-  const snapshot = JSON.stringify(articles)
+  const snapshot = stableJSON(articles)
+  const articlesHash = createHash('sha256').update(snapshot).digest('hex')
   const temporary = await mkdtemp(join(tmpdir(), 'talks-build-'))
   const snapshotPath = join(temporary, 'articles.json')
   await writeFile(snapshotPath, snapshot)
 
   async function buildDeck(deck: typeof decks[number]) {
-    // AI for Everyone decks import sibling components. Hash this small source
-    // group together rather than silently reusing stale importer outputs.
-    const sourceRoot = deck.directory.startsWith('ai-for-everyone/')
-      ? 'ai-for-everyone/'
-      : `${deck.directory}/`
-    const sourceFiles = files.filter(file => file.startsWith(sourceRoot))
-    sourceFiles.push(...envNames.map(name => join(deck.directory, name)))
-    const hash = await hashFiles(sourceFiles, `${sharedHash}\0${snapshot}`)
+    // AI decks import siblings. Include their sources AND dependency graphs,
+    // while leaving presentations in unrelated series entirely independent.
+    const directories = deck.directory.startsWith('ai-for-everyone/')
+      ? decks.filter(item => item.directory.startsWith('ai-for-everyone/')).map(item => item.directory)
+      : [deck.directory]
+    const graph = fingerprintDependencies(directories)
+    const sourceFiles = graph.sources.filter(file => deckPath.test(file) && isBuildSource(file))
+    const workspaceSources = graph.sources.filter(file => !deckPath.test(file))
+    const workspaceRoots = workspaceSources.filter(file => file.endsWith('/package.json')).map(dirname)
+    for (const directory of new Set([...directories, ...workspaceRoots])) {
+      sourceFiles.push(...envNames.map(name => join(directory, name)))
+    }
+    const fingerprints = {
+      configuration: sharedHash,
+      dependencies: graph.dependencies,
+      sharedSources: await hashFiles(workspaceSources, ''),
+      deckSources: await hashFiles(sourceFiles, ''),
+      articles: articlesHash,
+    }
+    const hash = createHash('sha256').update(stableJSON(fingerprints)).digest('hex')
     const deckCache = join(cacheRoot, deck.directory)
     const entry = join(deckCache, hash)
     if (cacheable) {
@@ -185,7 +219,18 @@ async function main() {
     }
     await rm(deck.output, { recursive: true, force: true })
     builds++
-    log(`[deck-cache] BUILD ${deck.directory}`)
+    let reason = cacheable ? 'no previous entry' : 'articles unavailable'
+    if (cacheable) {
+      try {
+        const previous = JSON.parse(await readFile(join(deckCache, 'last.json'), 'utf8'))
+        const changed = Object.entries(fingerprints).filter(([key, value]) => previous[key] !== value).map(([key]) => key)
+        reason = changed.length ? `changed: ${changed.join(', ')}` : 'entry missing or incomplete'
+      }
+      catch {
+        // A cold cache has no previous fingerprints to compare.
+      }
+    }
+    log(`[deck-cache] BUILD ${deck.directory} (${reason})`)
     await execa('pnpm', ['run', 'build'], {
       cwd: deck.directory,
       stdio: 'inherit',
@@ -199,10 +244,11 @@ async function main() {
       await mkdir(deckCache, { recursive: true })
       staging = await mkdtemp(join(deckCache, '.tmp-'))
       await cp(deck.output, join(staging, 'dist'), { recursive: true, mode: constants.COPYFILE_FICLONE })
-      await writeFile(join(staging, 'manifest.json'), JSON.stringify({ hash }))
+      await writeFile(join(staging, 'manifest.json'), JSON.stringify({ hash, fingerprints }))
       await rm(entry, { recursive: true, force: true })
       await rename(staging, entry)
       staging = undefined
+      await writeFile(join(deckCache, 'last.json'), JSON.stringify(fingerprints))
       saved++
       // Keep only the current output for each deck to bound cache growth.
       for (const old of await readdir(deckCache)) {
@@ -242,13 +288,15 @@ async function main() {
         await buildDeck(deck)
       }
     }))
+    log(`[deck-cache] ${hits} restored, ${builds} built, ${saved} saved`)
+    if (process.env.GITHUB_OUTPUT) {
+      // Preserve successful entries even when another deck or a later metadata
+      // generator fails. Each entry is only published after a successful build.
+      await appendFile(process.env.GITHUB_OUTPUT, `cache-updated=${saved > 0}\n`)
+    }
     const failure = results.find(result => result.status === 'rejected')
     if (failure?.status === 'rejected') {
       throw failure.reason
-    }
-    log(`[deck-cache] ${hits} restored, ${builds} built, ${saved} saved`)
-    if (process.env.GITHUB_OUTPUT) {
-      await appendFile(process.env.GITHUB_OUTPUT, `cache-updated=${saved > 0}\n`)
     }
   }
   finally {

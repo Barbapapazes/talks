@@ -71,6 +71,7 @@
     "unocss": "catalog:build",
     "vite": "catalog:build",
     "vitest": "catalog:test",
+    "yaml": "catalog:scripts",
     "zod": "catalog:scripts"
   }
 }

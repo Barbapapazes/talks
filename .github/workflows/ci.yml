@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      TALKS_BUILD_CACHE_DIR: node_modules/.cache/talks-build/v2
+      TALKS_BUILD_CACHE_DIR: node_modules/.cache/talks-build/v3
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Set up pnpm, Node.js and dependencies
@@ -35,14 +35,15 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ env.TALKS_BUILD_CACHE_DIR }}
-          key: decks-v2-${{ runner.os }}-${{ runner.arch }}-node24-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: decks-v3-${{ runner.os }}-${{ runner.arch }}-node24-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            decks-v2-${{ runner.os }}-${{ runner.arch }}-node24-${{ hashFiles('pnpm-lock.yaml') }}-
+            decks-v3-${{ runner.os }}-${{ runner.arch }}-node24-${{ hashFiles('pnpm-lock.yaml') }}-
+            decks-v3-${{ runner.os }}-${{ runner.arch }}-node24-
       - name: Build site
         id: build
         run: pnpm run build
       - name: Save deck builds
-        if: steps.build.outputs.cache-updated == 'true'
+        if: ${{ !cancelled() && steps.build.outputs.cache-updated == 'true' }}
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ env.TALKS_BUILD_CACHE_DIR }}
