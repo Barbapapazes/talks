@@ -73,7 +73,7 @@ catalogs:
     slidev-addon-inalia: ^0.2.11
   test:
     '@vue/test-utils': ^2.4.11
-    happy-dom: ^20.10.6
+    happy-dom: ^21.0.0
     vitest: ^4.1.9
     vue: ^3.6.0-beta.16
   ui:
