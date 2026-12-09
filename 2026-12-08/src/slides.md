@@ -1095,7 +1095,6 @@ name: Outro
 group: Closing
 ready: true
 layout: outro
-customFeedbackUrl: https://api.inalia.app/f/48Olu6
 feedbackPlaceholder: false
 timing: 0.5
 ---
