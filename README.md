@@ -204,11 +204,11 @@ Unpoly pour reprendre le contrôle !, Devoxx France (2023-04-12)
 
 | Year | With Recording | Without Recording | Coverage |
 |------|----------------|-------------------|----------|
-| 2026 | 7 | 11 | 39% |
+| 2026 | 8 | 10 | 44% |
 | 2025 | 6 | 13 | 32% |
 | 2024 | 3 | 3 | 50% |
 | 2023 | 1 | 0 | 100% |
-| **Total** | **17** | **27** | **39%** |
+| **Total** | **18** | **26** | **41%** |
 
 ### Talks per City
 

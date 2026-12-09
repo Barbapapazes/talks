@@ -33,6 +33,69 @@
       "longitude": 2.3522
     }
   },
+  "recording": "https://youtu.be/Acn2y-SoyEY",
+  "gallery": [
+    {
+      "file": "gallery/01.webp",
+      "timestamp": 321,
+      "alt": {
+        "en": "Estéban Soubiran presenting two diagrams of human–agent interaction with the web.",
+        "fr": "Estéban Soubiran présentant deux schémas d’interaction entre humains, agents et web."
+      },
+      "caption": {
+        "en": "Delegating a task and working alongside an agent are complementary ways to use the web.",
+        "fr": "Déléguer une tâche et travailler en tandem avec un agent sont deux usages complémentaires du web."
+      }
+    },
+    {
+      "file": "gallery/02.webp",
+      "timestamp": 554,
+      "alt": {
+        "en": "Estéban Soubiran beside a slide listing screenshots, the DOM, and the accessibility tree over a coastal lighthouse photograph.",
+        "fr": "Estéban Soubiran à côté d’une diapositive listant captures d’écran, DOM et arbre d’accessibilité sur une photo de phare."
+      },
+      "caption": {
+        "en": "Giving agents eyes starts with choosing a useful representation of the page.",
+        "fr": "Donner des yeux aux agents commence par choisir une représentation pertinente de la page."
+      }
+    },
+    {
+      "file": "gallery/03.webp",
+      "timestamp": 786,
+      "alt": {
+        "en": "Estéban Soubiran presenting JavaScript that registers an add_to_cart tool with document.modelContext.registerTool.",
+        "fr": "Estéban Soubiran présentant le code JavaScript d’un outil add_to_cart enregistré avec document.modelContext.registerTool."
+      },
+      "caption": {
+        "en": "WebMCP exposes application actions as structured tools instead of reconstructing a sequence of clicks.",
+        "fr": "WebMCP expose les actions de l’application sous forme d’outils structurés plutôt que de reconstruire une suite de clics."
+      }
+    },
+    {
+      "file": "gallery/04.webp",
+      "timestamp": 1135,
+      "alt": {
+        "en": "Estéban Soubiran beside a Prompt API code example using LanguageModel.create, session.prompt, and session.destroy.",
+        "fr": "Estéban Soubiran à côté d’un exemple de Prompt API utilisant LanguageModel.create, session.prompt et session.destroy."
+      },
+      "caption": {
+        "en": "The Prompt API brings language model inference onto the user’s device.",
+        "fr": "La Prompt API rapproche l’inférence du modèle de langage en l’exécutant sur l’appareil de l’utilisateur."
+      }
+    },
+    {
+      "file": "gallery/05.webp",
+      "timestamp": 1252,
+      "alt": {
+        "en": "Estéban Soubiran demonstrating a local assistant changing a TypeScript code image’s title and blue gradient.",
+        "fr": "Estéban Soubiran montrant un assistant local qui modifie le titre et le dégradé bleu d’une image de code TypeScript."
+      },
+      "caption": {
+        "en": "A local agent reuses the page’s tools to edit code, adjust its presentation, and capture an image.",
+        "fr": "Un agent local réutilise les outils de la page pour modifier le code, ajuster sa présentation et capturer une image."
+      }
+    }
+  ],
   "private": true,
   "scripts": {
     "dev": "slidev",
