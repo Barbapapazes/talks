@@ -2,6 +2,13 @@
 
 Utility scripts used to maintain talk metadata, assets, and deployment helpers.
 
+## Deployment
+
+- `pnpm run build` runs the deck, redirect, metadata, and SEO pipeline into `dist`.
+- After building, `pnpm run deploy` uses `cf deploy ./dist` to deploy the static directory without framework autodetection or rebuilding the Slidev decks. Add `--dry-run` to validate without uploading or changing traffic.
+- Cloudflare Workers Builds uses `pnpm run build` as its build command and `pnpm run deploy` as its deploy command. Repository, branch filters, caching, and credentials remain managed in Workers Builds, not `cloudflare.config.ts`.
+- `cloudflare.config.ts` owns the account, Worker name, custom domain, compatibility date, and runtime asset settings. The deploy command selects `dist` as the asset source; no Wrangler adapter or CLI patch is needed.
+
 ## Helpers
 
 - `_types.ts` — Shared TypeScript types for talk packages, localized public metadata, and event/location models.

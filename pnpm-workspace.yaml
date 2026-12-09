@@ -28,10 +28,12 @@ patchedDependencies:
 
 allowBuilds:
   '@tsparticles/engine': false
+  esbuild: true
   maplibre-gl: false
   playwright-chromium: false
   puppeteer: false
   vue-demi: false
+  workerd: true
 
 catalogs:
   build:
@@ -40,6 +42,7 @@ catalogs:
     '@types/node': ^25.9.4
     '@vitejs/plugin-vue': ^6.0.7
     '@vue/tsconfig': ^0.9.1
+    cf: 1.0.0
     tsdown: ^0.22.14
     typescript: ^6.0.3
     unocss: ^66.6.8

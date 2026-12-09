@@ -1,5 +1,6 @@
 *.log
 node_modules
+.cloudflare/
 *-export*
 dist
 .DS_Store

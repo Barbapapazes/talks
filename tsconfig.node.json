@@ -27,6 +27,7 @@
     "noUncheckedSideEffectImports": true
   },
   "include": [
+    "cloudflare.config.ts",
     "vite.config.ts",
     "uno.config.ts",
     "eslint.config.ts",
