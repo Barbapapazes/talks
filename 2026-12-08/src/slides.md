@@ -533,7 +533,6 @@ https://ai-sdk.dev/docs/agents/overview
 name: Outro
 group: Closing
 layout: outro2
-customFeedbackUrl: https://api.inalia.app/f/48Olu6
 feedbackPlaceholder: false
 ---
 
