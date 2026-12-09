@@ -10,6 +10,10 @@ packages:
   - '**/src'
   - '.packages/@soubiran/*'
   - theme
+overrides:
+  # Comark 0.4 no longer imports markdown-it internals removed from v15 exports.
+  '@comark/markdown-it': ^0.4.0
+
 patchedDependencies:
   slidev-addon-graph: patches/slidev-addon-graph.patch
 

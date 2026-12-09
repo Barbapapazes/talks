@@ -243,6 +243,9 @@ catalogs:
       specifier: 11.3.3
       version: 11.3.3
 
+overrides:
+  '@comark/markdown-it': ^0.4.0
+
 packageExtensionsChecksum: sha256-rojJD+9/zASK8d5w5HhoG4Twt71HrEZtuZxIK7zsJ6A=
 
 patchedDependencies:
@@ -2288,8 +2291,8 @@ packages:
     resolution: {integrity: sha512-EYlRokl8szrP9Z25qT5aepMdBjzBvHF9ZEhzIiUBc9guz/T31EqRgvD0QSgZcpE93xiwrr+OkB4nz0BZyF6fSA==}
     engines: {node: '>= 20.12.0'}
 
-  '@comark/markdown-it@0.3.4':
-    resolution: {integrity: sha512-btB+klvBi08qRZGeSLbykfD2ROxhLLQJ4+uDI7FjL560ztlzTtBlGmqe6zP49mW/Yp9y39kSWeRS46iEFpGa0w==}
+  '@comark/markdown-it@0.4.0':
+    resolution: {integrity: sha512-GsNpVqjaYgq7x7DSG7VHP3Y8A9HRrsPCVwmhvR4M9jqMiC9bkmcMN5EHc9SEvpRwMXP02HIKA6C8y6KLUkUtPQ==}
     peerDependencies:
       '@types/markdown-it': '*'
       markdown-it: ^14.0.0
@@ -9831,7 +9834,7 @@ snapshots:
       fast-wrap-ansi: 0.2.2
       sisteransi: 1.0.5
 
-  '@comark/markdown-it@0.3.4(@types/markdown-it@14.1.2)(markdown-it@15.0.3)':
+  '@comark/markdown-it@0.4.0(@types/markdown-it@14.1.2)(markdown-it@15.0.3)':
     dependencies:
       '@types/markdown-it': 14.1.2
       js-yaml: 4.3.0
@@ -10955,7 +10958,7 @@ snapshots:
     dependencies:
       '@antfu/ni': 30.5.0
       '@antfu/utils': 9.3.0
-      '@comark/markdown-it': 0.3.4(@types/markdown-it@14.1.2)(markdown-it@15.0.3)
+      '@comark/markdown-it': 0.4.0(@types/markdown-it@14.1.2)(markdown-it@15.0.3)
       '@iconify-json/carbon': 1.2.27
       '@iconify-json/ph': 1.2.2
       '@iconify-json/svg-spinners': 1.2.4
@@ -11085,7 +11088,7 @@ snapshots:
     dependencies:
       '@antfu/ni': 30.5.0
       '@antfu/utils': 9.3.0
-      '@comark/markdown-it': 0.3.4(@types/markdown-it@14.1.2)(markdown-it@15.0.3)
+      '@comark/markdown-it': 0.4.0(@types/markdown-it@14.1.2)(markdown-it@15.0.3)
       '@iconify-json/carbon': 1.2.27
       '@iconify-json/ph': 1.2.2
       '@iconify-json/svg-spinners': 1.2.4
@@ -11215,7 +11218,7 @@ snapshots:
     dependencies:
       '@antfu/ni': 30.5.0
       '@antfu/utils': 9.3.0
-      '@comark/markdown-it': 0.3.4(@types/markdown-it@14.1.2)(markdown-it@15.0.3)
+      '@comark/markdown-it': 0.4.0(@types/markdown-it@14.1.2)(markdown-it@15.0.3)
       '@iconify-json/carbon': 1.2.27
       '@iconify-json/ph': 1.2.2
       '@iconify-json/svg-spinners': 1.2.4
@@ -11345,7 +11348,7 @@ snapshots:
     dependencies:
       '@antfu/ni': 30.5.0
       '@antfu/utils': 9.3.0
-      '@comark/markdown-it': 0.3.4(@types/markdown-it@14.1.2)(markdown-it@15.0.3)
+      '@comark/markdown-it': 0.4.0(@types/markdown-it@14.1.2)(markdown-it@15.0.3)
       '@iconify-json/carbon': 1.2.27
       '@iconify-json/ph': 1.2.2
       '@iconify-json/svg-spinners': 1.2.4
@@ -11475,7 +11478,7 @@ snapshots:
     dependencies:
       '@antfu/ni': 30.5.0
       '@antfu/utils': 9.3.0
-      '@comark/markdown-it': 0.3.4(@types/markdown-it@14.1.2)(markdown-it@15.0.3)
+      '@comark/markdown-it': 0.4.0(@types/markdown-it@14.1.2)(markdown-it@15.0.3)
       '@iconify-json/carbon': 1.2.27
       '@iconify-json/ph': 1.2.2
       '@iconify-json/svg-spinners': 1.2.4
