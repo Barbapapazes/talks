@@ -9,7 +9,7 @@ export async function fetchLatestArticles(): Promise<Article[]> {
   }
   const articles = await response.json() as Article[]
   return articles
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
     .filter(article => !article.uri.startsWith('/fr/'))
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
     .slice(0, 4)
 }

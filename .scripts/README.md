@@ -16,6 +16,12 @@ Utility scripts used to maintain talk metadata, assets, and deployment helpers.
 
 ## Scripts
 
+- `build-decks.ts` — Builds shared packages, then builds or restores each deck with bounded concurrency. Hashes source files, dependencies, configuration, build environment, and a single latest-articles snapshot consumed by every deck. AI for Everyone decks are invalidated together because they import sibling components. Reassembles `dist` from scratch to remove stale assets and deleted decks; metadata, redirects, and SEO still run afterward through `pnpm run build`.
+  - Uses `node_modules/.cache/talks-build/v2` locally and the pnpm store on CI, unless `TALKS_BUILD_CACHE_DIR` overrides the location.
+  - GitHub Actions restores/saves a dedicated deck cache, independently of pnpm's dependency cache. Unique run keys allow updates to immutable caches; unchanged runs skip saving. Source hashes validate restored outputs even across branches. GitHub's cache scoping isolates pull-request caches from the default branch.
+  - Keeps one output per deck, uses copy-on-write copies where supported, and defaults to half the available CPUs (at least one worker, at most four). Set `TALKS_BUILD_CONCURRENCY` to a positive integer to override.
+  - If articles cannot be fetched, builds with an empty snapshot without reading or writing deck cache entries for that run.
+
 - `select-deck.ts` — Prompts for a talk folder, then runs `pnpm run <args...>` in that deck's `src` folder.
   - Special case: with `dev`, opens the selected `slides.md` in VS Code before starting.
 
@@ -119,6 +125,8 @@ Deploy these resource catalogs before deploying a website version that consumes 
 
 ## Environment variables
 
+- `TALKS_BUILD_CACHE_DIR` — optional deck-build cache directory (relative to the repository root or absolute).
+- `TALKS_BUILD_CONCURRENCY` — optional positive integer controlling concurrent deck builds.
 - `OPENAI_API_KEY` — required by `download-recordings.ts`.
 - `CF_API_TOKEN` — required by `redeploy-worker.ts`.
 
