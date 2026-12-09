@@ -25,7 +25,7 @@
   "scripts": {
     "dev": "slidev",
     "build": "slidev build --base /ai-for-everyone/llm-fundamentals/ --out ../../../dist/ai-for-everyone/llm-fundamentals",
-    "export": "slidev export --per-slide --wait-until none --output ../2026-10-29-llm-fundamentals.pdf",
+    "export": "slidev export --per-slide --wait-until none --output ../2026-10-29-llm-fundamentals.pdf && node ../../../.scripts/optimize-pdfs.ts ../2026-10-29-llm-fundamentals.pdf",
     "thumbnail": "slidev export --per-slide --range 1 --format png",
     "thumbnail:dark": "slidev export --per-slide --range 1 --dark --format png",
     "thumbnail:cp": "mkdir -p ./public && ffmpeg -y -i slides-export/01.png -vf scale=-1:720 -compression_level 100 ./public/thumbnail.png",

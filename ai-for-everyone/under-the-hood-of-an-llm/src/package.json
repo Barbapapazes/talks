@@ -30,7 +30,7 @@
   "scripts": {
     "dev": "slidev",
     "build": "slidev build --base /ai-for-everyone/under-the-hood-of-an-llm/ --out ../../../dist/ai-for-everyone/under-the-hood-of-an-llm",
-    "export": "slidev export --per-slide --wait-until none --output ../under-the-hood-of-an-llm.pdf",
+    "export": "slidev export --per-slide --wait-until none --output ../2026-11-18-under-the-hood-of-an-llm.pdf && node ../../../.scripts/optimize-pdfs.ts ../2026-11-18-under-the-hood-of-an-llm.pdf",
     "thumbnail": "slidev export --per-slide --range 1 --format png",
     "thumbnail:dark": "slidev export --per-slide --range 1 --dark --format png",
     "thumbnail:cp": "mkdir -p ./public && ffmpeg -y -i slides-export/01.png -vf scale=-1:720 -compression_level 100 ./public/thumbnail.png",

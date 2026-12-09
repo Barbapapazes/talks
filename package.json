@@ -5,7 +5,9 @@
   "scripts": {
     "build": "node .scripts/build-decks.ts && pnpm run generate:redirects && pnpm run generate:meta && pnpm run generate:seo",
     "deploy": "cf deploy ./dist",
-    "export": "pnpm -r run --workspace-concurrency=1 export",
+    "export": "pnpm -r --workspace-concurrency=1 run export",
+    "optimize:pdfs": "node .scripts/optimize-pdfs.ts",
+    "check:assets": "node .scripts/check-assets.ts",
     "thumbnail": "pnpm -r --workspace-concurrency=1 run thumbnail",
     "thumbnail:dark": "pnpm -r --workspace-concurrency=1 run thumbnail:dark",
     "thumbnail:cp": "pnpm -r --workspace-concurrency=-1 run thumbnail:cp",

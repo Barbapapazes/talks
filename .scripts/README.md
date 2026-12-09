@@ -36,7 +36,7 @@ Utility scripts used to maintain talk metadata, assets, and deployment helpers.
   1. removes local `.env` in `src`
   2. generates light + dark thumbnails
   3. optimizes thumbnails
-  4. exports the deck
+  4. exports the deck and optimizes its PDF
   5. prints the `rclone` copy command
 
 - `generate-meta.ts` — Validates every talk package, then generates:
@@ -71,6 +71,10 @@ Utility scripts used to maintain talk metadata, assets, and deployment helpers.
 
 - `optimize-thumbnails.ts` — Runs `optipng` on generated thumbnails and prints per-file + total size savings.
 
+- `optimize-pdfs.ts` / `optimize-pdf.py` — Runs automatically after every Slidev PDF export, including individual deck exports and `ready`. Recompresses supported raster images at JPEG quality 85, caps them at 2000 pixels per edge, resizes transparency masks together, and deduplicates identical image streams. Leaves page content, fonts, vector art, links, and unsupported image encodings untouched. Uses `uv` with pinned Python dependencies (`pikepdf` and Pillow); Python 3.12 is selected automatically. Uses temporary output and compares extracted text, link destinations, page count, and geometry with Poppler before replacing the original, and only when smaller. Errors fail the export without replacing the original. Avoids Ghostscript because it can corrupt Chromium font Unicode mappings. Run `npm run optimize:pdfs` for all existing talk PDFs, or `npm run optimize:pdfs -- <pdf-or-talk-folder> [...]` for specific files/folders. This is lossy image optimization: keep originals for print-quality images and avoid repeatedly optimizing the same file.
+
+- `check-assets.ts` — Run `npm run check:assets` after uploading to verify that every PDF and global/localized MP3 referenced by talk metadata exists and is nonempty in `perso:talks-soubiran-dev`. An optional first argument overrides the bucket. Exits nonzero on missing assets.
+
 - `sort-slides-frontmatter.ts` — Reorders Slidev slide frontmatter keys:
   - leaves the top-level `slides.md` frontmatter block untouched
   - sorts each slide frontmatter block with this priority: `name`, `group`, `ready`, `timing`, `choices`, `layout`, `img`, `click`/`clicks`, `transition`
@@ -92,6 +96,19 @@ Utility scripts used to maintain talk metadata, assets, and deployment helpers.
   - `pnpm run extract:gallery <talk-folder> [--locale en|fr] --clean` removes the cached video and candidates
 
 - `redeploy-worker.ts` — Uses Cloudflare API to re-trigger the currently active worker build/deployment.
+
+## Publish PDF and audio assets
+
+From the repository root:
+
+```sh
+rclone copy . perso:talks-soubiran-dev --filter-from ./copy-assets.txt --dry-run
+rclone copy . perso:talks-soubiran-dev --filter-from ./copy-assets.txt
+npm run check:assets
+rclone check . perso:talks-soubiran-dev --filter-from ./copy-assets.txt --one-way --download
+```
+
+The metadata check covers older assets that exist only in the bucket, while `rclone check` verifies uploaded local files byte-for-byte. The filter excludes dependencies, build output, transcription intermediates, and temporary optimization outputs. `copy` preserves remote-only assets; do not use `sync` here.
 
 ## Editorial prompts
 
@@ -145,4 +162,6 @@ Some scripts call external tools directly; ensure these are installed when neede
 - `ffmpeg` / `ffprobe`
 - `cwebp`
 - `optipng`
+- `uv` (runs the PDF optimizer with pinned Python dependencies)
+- `pdfinfo` and `pdftotext` (Poppler, for PDF validation)
 - `rclone` (for the final manual upload command)

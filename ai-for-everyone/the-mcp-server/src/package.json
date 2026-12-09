@@ -23,7 +23,7 @@
   "scripts": {
     "dev": "slidev",
     "build": "slidev build --base /ai-for-everyone/the-mcp-server/ --out ../../../dist/ai-for-everyone/the-mcp-server",
-    "export": "slidev export --per-slide --wait-until none --output ../the-mcp-server.pdf",
+    "export": "slidev export --per-slide --wait-until none --output ../2026-11-05-the-mcp-server.pdf && node ../../../.scripts/optimize-pdfs.ts ../2026-11-05-the-mcp-server.pdf",
     "thumbnail": "slidev export --per-slide --range 1 --format png",
     "thumbnail:dark": "slidev export --per-slide --range 1 --dark --format png",
     "thumbnail:cp": "mkdir -p ./public && ffmpeg -y -i slides-export/01.png -vf scale=-1:720 -compression_level 100 ./public/thumbnail.png",
