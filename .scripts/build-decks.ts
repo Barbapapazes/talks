@@ -89,7 +89,12 @@ async function main() {
         manifest.buildScripts = Object.fromEntries(['prebuild', 'build', 'postbuild']
           .filter(name => manifest.scripts?.[name] !== undefined)
           .map(name => [name, manifest.scripts[name]]))
-        for (const key of ['dependencies', 'devDependencies', 'optionalDependencies', 'scripts']) {
+        for (const key of [
+          'dependencies',
+          'devDependencies',
+          'optionalDependencies',
+          'scripts',
+        ]) {
           delete manifest[key]
         }
         hash.update(stableJSON(manifest))
@@ -189,7 +194,10 @@ async function main() {
     const sourceFiles = graph.sources.filter(file => deckPath.test(file) && isBuildSource(file))
     const workspaceSources = graph.sources.filter(file => !deckPath.test(file))
     const workspaceRoots = workspaceSources.filter(file => file.endsWith('/package.json')).map(dirname)
-    for (const directory of new Set([...directories, ...workspaceRoots])) {
+    for (const directory of new Set([
+      ...directories,
+      ...workspaceRoots,
+    ])) {
       sourceFiles.push(...envNames.map(name => join(directory, name)))
     }
     const fingerprints = {
@@ -224,7 +232,9 @@ async function main() {
       try {
         const previous = JSON.parse(await readFile(join(deckCache, 'last.json'), 'utf8'))
         const changed = Object.entries(fingerprints).filter(([key, value]) => previous[key] !== value).map(([key]) => key)
-        reason = changed.length ? `changed: ${changed.join(', ')}` : 'entry missing or incomplete'
+        reason = changed.length
+          ? `changed: ${changed.join(', ')}`
+          : 'entry missing or incomplete'
       }
       catch {
         // A cold cache has no previous fingerprints to compare.

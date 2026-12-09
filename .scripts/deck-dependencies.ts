@@ -3,10 +3,10 @@ import { readFile } from 'node:fs/promises'
 import { posix } from 'node:path'
 import { parse } from 'yaml'
 
-type Dependency = { specifier: string, version: string }
+interface Dependency { specifier: string, version: string }
 type Importer = Partial<Record<'dependencies' | 'devDependencies' | 'optionalDependencies', Record<string, Dependency>>>
-type Snapshot = { dependencies?: Record<string, string>, optionalDependencies?: Record<string, string> }
-type Lockfile = {
+interface Snapshot { dependencies?: Record<string, string>, optionalDependencies?: Record<string, string> }
+interface Lockfile {
   lockfileVersion: string
   settings: unknown
   importers: Record<string, Importer>
@@ -20,8 +20,7 @@ export function stableJSON(value: unknown): string {
     return `[${value.map(stableJSON).join(',')}]`
   }
   if (value && typeof value === 'object') {
-    return `{${Object.entries(value).sort(([a], [b]) => a.localeCompare(b))
-      .map(([key, item]) => `${JSON.stringify(key)}:${stableJSON(item)}`).join(',')}}`
+    return `{${Object.entries(value).sort(([a], [b]) => a.localeCompare(b)).map(([key, item]) => `${JSON.stringify(key)}:${stableJSON(item)}`).join(',')}}`
   }
   return JSON.stringify(value) ?? 'null'
 }
@@ -46,7 +45,13 @@ export async function createDependencyFingerprinter(files: string[]) {
   }
   // Everything else remains included by default. These catalogs/tools only run
   // outside Slidev; theme/deck dependencies still include them if actually needed.
-  const rootExcluded = new Set(['cf', '@soubiran/talks', 'vitest', 'happy-dom', '@vue/test-utils'])
+  const rootExcluded = new Set([
+    'cf',
+    '@soubiran/talks',
+    'vitest',
+    'happy-dom',
+    '@vue/test-utils',
+  ])
   const rootDependencies = Object.entries({
     ...lock.importers['.'].dependencies,
     ...lock.importers['.'].devDependencies,
@@ -67,7 +72,9 @@ export async function createDependencyFingerprinter(files: string[]) {
       }
       // pnpm aliases use references such as string-width@4.2.3 rather than
       // just a version; the alias name is preserved in the parent's edges.
-      const key = lock.snapshots[`${name}@${version}`] ? `${name}@${version}` : version
+      const key = lock.snapshots[`${name}@${version}`]
+        ? `${name}@${version}`
+        : version
       if (visited.has(key)) {
         return
       }
@@ -86,7 +93,10 @@ export async function createDependencyFingerprinter(files: string[]) {
         packageFingerprints.set(key, fingerprint)
       }
       records.set(key, fingerprint)
-      for (const [child, reference] of Object.entries({ ...snapshot.dependencies, ...snapshot.optionalDependencies })) {
+      for (const [child, reference] of Object.entries({
+        ...snapshot.dependencies,
+        ...snapshot.optionalDependencies,
+      })) {
         visitPackage(child, reference, importer)
       }
     }
@@ -103,7 +113,11 @@ export async function createDependencyFingerprinter(files: string[]) {
       for (const file of workspaceFiles.get(directory) ?? []) {
         sources.add(file)
       }
-      for (const [name, dependency] of Object.entries({ ...importer.dependencies, ...importer.devDependencies, ...importer.optionalDependencies })) {
+      for (const [name, dependency] of Object.entries({
+        ...importer.dependencies,
+        ...importer.devDependencies,
+        ...importer.optionalDependencies,
+      })) {
         // Tests must not drag vitest/happy-dom into the build graph. Unknown
         // dependencies are included, even devDependencies, to fail conservatively.
         if (/^(?:vitest|happy-dom|@vue\/test-utils)$/.test(name)) {
@@ -133,6 +147,9 @@ export async function createDependencyFingerprinter(files: string[]) {
       shellEmulator: workspace.shellEmulator,
       packageManager: rootPackage.packageManager,
     })).digest('hex')
-    return { dependencies, sources: [...sources] }
+    return {
+      dependencies,
+      sources: [...sources],
+    }
   }
 }
