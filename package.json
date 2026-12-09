@@ -3,7 +3,7 @@
   "private": true,
   "packageManager": "pnpm@11.8.0",
   "scripts": {
-    "build": "pnpm -r run --workspace-concurrency=-1 build && pnpm run generate:redirects && pnpm run generate:meta && pnpm run generate:seo",
+    "build": "node .scripts/build-decks.ts && pnpm run generate:redirects && pnpm run generate:meta && pnpm run generate:seo",
     "export": "pnpm -r run --workspace-concurrency=1 export",
     "thumbnail": "pnpm -r --workspace-concurrency=1 run thumbnail",
     "thumbnail:dark": "pnpm -r --workspace-concurrency=1 run thumbnail:dark",
