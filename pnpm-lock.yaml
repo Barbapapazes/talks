@@ -209,11 +209,11 @@ catalogs:
       specifier: ^1.48.2
       version: 1.48.2
     '@vueuse/core':
-      specifier: ^14.3.0
-      version: 14.4.0
+      specifier: ^15.0.0
+      version: 15.1.0
     '@vueuse/shared':
-      specifier: ^14.3.0
-      version: 14.4.0
+      specifier: ^15.0.0
+      version: 15.1.0
     alien-signals:
       specifier: ^3.2.1
       version: 3.2.1
@@ -454,7 +454,7 @@ importers:
         version: 1.48.2(vue@3.6.0-beta.17(typescript@6.0.3))
       '@vueuse/core':
         specifier: catalog:ui
-        version: 14.4.0(vue@3.6.0-beta.17(typescript@6.0.3))
+        version: 15.1.0(vue@3.6.0-beta.17(typescript@6.0.3))
       reka-ui:
         specifier: catalog:ui
         version: 2.10.1(vue@3.6.0-beta.17(typescript@6.0.3))
@@ -1372,10 +1372,10 @@ importers:
         version: link:../../.packages/@soubiran/slidev-addon-reactivity
       '@vueuse/core':
         specifier: catalog:ui
-        version: 14.4.0(vue@3.6.0-beta.17(typescript@6.0.3))
+        version: 15.1.0(vue@3.6.0-beta.17(typescript@6.0.3))
       '@vueuse/shared':
         specifier: catalog:ui
-        version: 14.4.0(vue@3.6.0-beta.17(typescript@6.0.3))
+        version: 15.1.0(vue@3.6.0-beta.17(typescript@6.0.3))
       reka-ui:
         specifier: catalog:ui
         version: 2.10.1(vue@3.6.0-beta.17(typescript@6.0.3))
@@ -1490,10 +1490,10 @@ importers:
         version: link:../../.packages/@soubiran/slidev-addon-reactivity
       '@vueuse/core':
         specifier: catalog:ui
-        version: 14.4.0(vue@3.6.0-beta.17(typescript@6.0.3))
+        version: 15.1.0(vue@3.6.0-beta.17(typescript@6.0.3))
       '@vueuse/shared':
         specifier: catalog:ui
-        version: 14.4.0(vue@3.6.0-beta.17(typescript@6.0.3))
+        version: 15.1.0(vue@3.6.0-beta.17(typescript@6.0.3))
       reka-ui:
         specifier: catalog:ui
         version: 2.10.1(vue@3.6.0-beta.17(typescript@6.0.3))
@@ -1625,7 +1625,7 @@ importers:
         version: 4.3.0(@tsparticles/plugin-interactivity@4.3.0(@tsparticles/engine@4.3.0))
       '@vueuse/core':
         specifier: catalog:ui
-        version: 14.4.0(vue@3.6.0-beta.17(typescript@6.0.3))
+        version: 15.1.0(vue@3.6.0-beta.17(typescript@6.0.3))
       mermaid:
         specifier: catalog:ui
         version: 11.16.0
@@ -4415,6 +4415,9 @@ packages:
   '@types/web-bluetooth@0.0.21':
     resolution: {integrity: sha512-oIQLCGWtcFZy2JW77j9k8nHzAOpqMHLQejDA48XXMWH6tjCQHz5RCFz1bzsmROyL6PUm+LLnUiI4BCn221inxA==}
 
+  '@types/web-bluetooth@0.0.22':
+    resolution: {integrity: sha512-4O7kU0Ut0irZvFyk3EvgDrzFYBQI80Puhkb65I7eV6WTZX4iOo5zoDrEfjDBRB7x5Stz31csoHO4hAjSiRTALw==}
+
   '@types/whatwg-mimetype@3.0.2':
     resolution: {integrity: sha512-c2AKvDT8ToxLIOUlN51gTiHXflsfIFisS4pO7pDPoKouJCESkhZnEy623gwP9laCy5lnLDAw1vAzu2vM2YLOrA==}
 
@@ -4877,6 +4880,12 @@ packages:
     peerDependencies:
       vue: ^3.5.0
 
+  '@vueuse/core@15.1.0':
+    resolution: {integrity: sha512-OuZ5ecLw/sikX0HFjlJM/p/PkfL0567Ntfov9G0jYlw92QqZpPVikZOoB1Mpe4unZ+7E/QQ+uFpEgAjj2FYRbw==}
+    engines: {node: '>=22'}
+    peerDependencies:
+      vue: ^3.5.0
+
   '@vueuse/math@14.4.0':
     resolution: {integrity: sha512-MYB3WYHFs5dQNFdCgw7h9SZsCpcOL0Hd8iyd9Ri3bLwcEfVG2smazmm3g72zRwgrKoWdOlkQFTXwxYIE4sxa/Q==}
     peerDependencies:
@@ -4890,6 +4899,10 @@ packages:
 
   '@vueuse/metadata@14.4.0':
     resolution: {integrity: sha512-swx/255R6JyHZFJhx845iz5CRWDZdCfvkZOpACWc5+c5WHcG24mv8gUT1WIdFQaHt6dq79rvILd9QnCWiyVm9g==}
+
+  '@vueuse/metadata@15.1.0':
+    resolution: {integrity: sha512-yHKFelRTdQdp7vdjXXEw68Wh9v8OgyxWm1v1aHbGM6Z4qbqHhB6QgB8MTNB76pZYh22wPeALCdr8qjShlxPBHA==}
+    engines: {node: '>=22'}
 
   '@vueuse/motion@3.0.3':
     resolution: {integrity: sha512-4B+ITsxCI9cojikvrpaJcLXyq0spj3sdlzXjzesWdMRd99hhtFI6OJ/1JsqwtF73YooLe0hUn/xDR6qCtmn5GQ==}
@@ -4906,6 +4919,12 @@ packages:
 
   '@vueuse/shared@14.4.0':
     resolution: {integrity: sha512-JRgY90Sz8DDtPMsaDflvPMp9xYk69JZAmbuDvAquUVXKr2gEjqtzGNTTthLfckH0BzBqvnu31gb4a8TGLRe79g==}
+    peerDependencies:
+      vue: ^3.5.0
+
+  '@vueuse/shared@15.1.0':
+    resolution: {integrity: sha512-JAbQLO+vOULt8MPR4oRbvstBuztTTMIX4LOfCGeBvp9JSgj5OppZDing3gKDrmlyUQvYYFSPIX4dxkfJgdsxWQ==}
+    engines: {node: '>=22'}
     peerDependencies:
       vue: ^3.5.0
 
@@ -13067,6 +13086,8 @@ snapshots:
 
   '@types/web-bluetooth@0.0.21': {}
 
+  '@types/web-bluetooth@0.0.22': {}
+
   '@types/whatwg-mimetype@3.0.2': {}
 
   '@types/ws@8.18.1':
@@ -14138,6 +14159,13 @@ snapshots:
       '@vueuse/shared': 14.4.0(vue@3.6.0-beta.17(typescript@6.0.3))
       vue: 3.6.0-beta.17(typescript@6.0.3)
 
+  '@vueuse/core@15.1.0(vue@3.6.0-beta.17(typescript@6.0.3))':
+    dependencies:
+      '@types/web-bluetooth': 0.0.22
+      '@vueuse/metadata': 15.1.0
+      '@vueuse/shared': 15.1.0(vue@3.6.0-beta.17(typescript@6.0.3))
+      vue: 3.6.0-beta.17(typescript@6.0.3)
+
   '@vueuse/math@14.4.0(vue@3.5.42(typescript@6.0.3))':
     dependencies:
       '@vueuse/shared': 14.4.0(vue@3.5.42(typescript@6.0.3))
@@ -14148,6 +14176,8 @@ snapshots:
   '@vueuse/metadata@13.9.0': {}
 
   '@vueuse/metadata@14.4.0': {}
+
+  '@vueuse/metadata@15.1.0': {}
 
   '@vueuse/motion@3.0.3(vue@3.5.42(typescript@6.0.3))':
     dependencies:
@@ -14183,6 +14213,10 @@ snapshots:
       vue: 3.5.42(typescript@6.0.3)
 
   '@vueuse/shared@14.4.0(vue@3.6.0-beta.17(typescript@6.0.3))':
+    dependencies:
+      vue: 3.6.0-beta.17(typescript@6.0.3)
+
+  '@vueuse/shared@15.1.0(vue@3.6.0-beta.17(typescript@6.0.3))':
     dependencies:
       vue: 3.6.0-beta.17(typescript@6.0.3)
 
