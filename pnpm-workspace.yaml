@@ -119,7 +119,7 @@ catalogs:
     reka-ui: ^2.9.7
     seedrandom: ^3.0.5
     shiki: 4.4.3
-    tailwind-variants: ^3.2.2
+    tailwind-variants: ^4.0.0
     vue-demi: ^0.14.10
   vite-talk:
     vite-plugin-info: ^0.4.1
