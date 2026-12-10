@@ -115,7 +115,7 @@ catalogs:
     alien-signals: ^3.2.1
     cobe: ^2.0.1
     leaflet: ^1.9.4
-    mermaid: ^11.16.0
+    mermaid: ^12.0.0
     reka-ui: ^2.9.7
     seedrandom: ^3.0.5
     shiki: 4.4.3
