@@ -25,7 +25,8 @@ jobs:
               "deploy_hook_url": "${{ secrets.CLOUDFLARE_BETA_SOUBIRAN_DEV_DEPLOY_HOOK_URL }}",
               "cloudflare": {
                 "to_wait": {
-                  "worker": "talks"
+                  "worker": "talks",
+                  "commit_hash": "${{ github.sha }}"
                 }
               }
             }'
